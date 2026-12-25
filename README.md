@@ -22,6 +22,7 @@ npx astro preview &            # serves dist/ on :4321
 npm run check:site             # links, one H1, unique titles, canonical, sitemap ↔ noindex
 npm run check:a11y             # axe WCAG 2.2 AA on every page at 360px and 1280px
 npm run check:journeys         # patient journeys with JavaScript disabled
+npm run preview:file           # one offline HTML with every page: docs/review/site-preview.html
 ```
 
 ## Editing content (no code changes needed)
