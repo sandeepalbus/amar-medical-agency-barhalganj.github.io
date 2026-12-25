@@ -1,7 +1,7 @@
 # Amar Medical Agency — Discovery & Design Proposal (Phase 1)
 
 Status: **For owner approval. Nothing here is built or deployed yet.**
-Prepared: 25 Dec 2026 · Rev. 2 (CV + schedules + phone added) · Source of truth: `Amar_Medical_Agency_Claude_Handoff.md` v1.1
+Prepared: 25 Dec 2026 · Rev. 3 (both venues, phone, spelling confirmed) · Source of truth: `Amar_Medical_Agency_Claude_Handoff.md` v1.1
 
 ---
 
@@ -33,9 +33,9 @@ Prepared: 25 Dec 2026 · Rev. 2 (CV + schedules + phone added) · Source of trut
 |---|---|---|---|
 | Business name | Amar Medical Agency | Supplied-current | — |
 | Address | College Tiraha, College Road, Barhalganj, Gorakhpur, UP | Supplied-current | Exact wording + map pin |
-| PIN | 273402 appears in the old zip site | Unverified (old SEO copy) | Yes |
-| Hindi spelling of town | Old site uses "बढ़लगंज"; the common form is "बड़हलगंज" | **Conflict** | Yes |
-| Public phone | **8887527372** (owner-supplied 25 Dec 2026) | Supplied-current — confirm whose line (agency/doctor) and whether WhatsApp works | Confirm |
+| PIN (Barhalganj) | 273402 | Owner-confirmed 25 Dec 2026 | — |
+| Hindi spelling of town | **बड़हलगंज** | Owner-confirmed 25 Dec 2026 | — |
+| Public phone | **8887527372**, used site-wide for both venues | Owner-confirmed 25 Dec 2026 | WhatsApp support not yet stated (button hidden) |
 | Google Maps pin | GBP short link `share.google/Z5QG…` not yet resolved | Unknown | Yes (Directions button) |
 | Pharmacy business hours | — | Unknown | No (hide until given) |
 | Dr. Avinash Singh — MBBS, MS (Orthopaedics) | MBBS: VCSG Govt Medical Science & Research Institute, Srinagar (Pauri Garhwal) 2010–15; MS: HIMS, SRHU Dehradun | CV | Doctor sign-off |
@@ -44,9 +44,9 @@ Prepared: 25 Dec 2026 · Rev. 2 (CV + schedules + phone added) · Source of trut
 | Key skills: trauma surgery, clinical research, arthroplasty, arthroscopy, robotic knee replacement | | CV | See risk R3 |
 | Research articles (3 titles: ACL graft technique; meniscal repair all-inside vs inside-out; PHN in proximal humerus fracture) | **No journal/year/DOI in CV** | CV (titles only) | Listed as "research work", not "publications", until citations given |
 | Registration: Delhi Medical Council DMC-82676 | | CV | See risk R4 |
-| OPD Barhalganj: **Sunday 10:30 AM–6:00 PM** (supersedes brief's 10:30–2:00) | owner, 25 Dec 2026 | Supplied-current | Confirm venue = Amar Medical Agency |
-| OPD Gorakhpur: **Mon–Sat 2:00–7:00 PM** | owner, 25 Dec 2026 | Supplied-current — **venue/address unknown** | Yes, for that card |
-| Possible Chargawan Justdial listing | | Unconfirmed — **do not merge** | — |
+| OPD Barhalganj: **Sunday 10:30 AM–6:00 PM** at Amar Medical Agency, College Tiraha, College Road, Barhalganj, Gorakhpur 273402 | owner, 25 Dec 2026 | Owner-confirmed | Map pin |
+| OPD Gorakhpur: **Mon–Sat 2:00–7:00 PM** at **Dr Avinash Singh Clinic**, Medical College Road, Rail Vihar Phase-2 Colony, Chargawa(n), Gorakhpur 273004 | owner, 25 Dec 2026 | Owner-confirmed | Map pin; spelling Chargawa vs Chargawan |
+| Chargawan listing | Now identified as the doctor's own Gorakhpur clinic (owner, 25 Dec 2026) | Resolved | Check the Justdial listing details match |
 | Dr. B. P. Singh (ENT), Friday 2–6 PM | | Historical | Not published |
 | Dr. Supriya Gautam / K.G. (Dermatology), Thursday 2–5 PM | | Historical | Not published |
 | Consultation fee, nursing services, staff | — | Unknown | Sections hidden |
@@ -208,7 +208,8 @@ Design idea, following the frontend-design skill ("open with the most characteri
 │ │ ───────────────────────────────  │ │  perforated top edge, ruled lines
 │ │ बड़हलगंज  रविवार  10:30 AM – 6:00 PM │ │  times in tabular numerals, 22px
 │ │   अमर मेडिकल एजेंसी, College Tiraha  │ │
-│ │ गोरखपुर  सोम–शनि  2:00 – 7:00 PM    │ │  second row, venue TODO
+│ │ गोरखपुर  सोम–शनि  2:00 – 7:00 PM    │ │  second row
+│ │   डॉ. अविनाश सिंह क्लिनिक, चरगांवा  │ │
 │ │ 📞 8887527372                     │ │
 │ │ ✓ समय की पुष्टि: [तारीख़ TODO]     │ │  green verified line (real date only)
 │ │ [ प्रोफ़ाइल देखें ]  [ सभी OPD ]     │ │
@@ -388,7 +389,7 @@ Open items to verify in code: focus never hidden behind the bottom bar, real-dev
 | R2 | Old SEO pharmacy site may be live and indexed; keyword-heavy content could hurt trust | Get its URL; plan 301s/retirement; don't reuse its copy |
 | R3 | "Robotic knee replacement" or "arthroplasty" may read as if done **at this OPD** | Phrase as "clinical interests". Name the hospital where procedures happen only if confirmed. The OPD card says "consultation only" |
 | R4 | Registration shown is **Delhi** Medical Council while practising in UP | Ask the doctor which registration to display, and verify it on the NMC Indian Medical Register. Not a legal opinion; owner and doctor decide |
-| R5 | Possible Chargawan listing conflated with Barhalganj | Not mentioned anywhere until the doctor confirms |
+| R5 | ~~Chargawan listing conflated with Barhalganj~~ Resolved: it is the separate Gorakhpur clinic; shown as its own OPD card | Keep the two venues as separate records |
 | R6 | Agency hours confused with OPD hours | Separate fields, separate labels ("दुकान का समय" vs "OPD समय") |
 | R7 | Emergency wording errors | `/emergency/` and red-flag boxes go out only after clinician review; the draft wording is marked as such |
 | R8 | Hindi spelling of the town inconsistent | Confirm "बड़हलगंज", then use one constant site-wide |

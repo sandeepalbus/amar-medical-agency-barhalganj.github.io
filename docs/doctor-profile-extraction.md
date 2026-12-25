@@ -51,10 +51,11 @@ These will be labelled "शोध कार्य (Research work)". They will be
 - Delegate: UPOA Mid-Term Symposium 2024 (Gorakhpur); 48th UPOA annual conference, Prayagraj 2024; 47th UPORTHOCON, Gorakhpur 2023; ORTHO Edge 2025 Hip Masterclass; MINI-IOACON 2021 Jaipur; 39th NZOA conference, AIIMS Rishikesh 2020; Narayana Superspeciality Hospital Kolkata 2023; Arthroscopy Academy meeting 2026 *(CV says "conducted by Maharashtra Medical Council"; confirm organiser before publishing)*
 - Courses: Miller's Review Course, Delhi 2024; ICD-10 & ICF orientation, Regional Office of Health & FW, Lucknow 2025; Basic Course in Medical Education, BRD (NMC Nodal Centre IMS-BHU); Live operative course, degenerative spine, Lilavati Hospital, Sep 2021; Basic Fixation Principles saw-bone workshop, SRHU, Sep 2018
 
-## Owner-supplied schedule and contact (25 Dec 2026)
-| Venue | Days | Time | Gaps |
+## Owner-confirmed schedule and contact (25 Dec 2026)
+| Venue | Address | Days | Time |
 |---|---|---|---|
-| Barhalganj, presumed Amar Medical Agency, College Tiraha | Sunday | 10:30 AM – 6:00 PM | Confirm venue; replaces the brief's 10:30–2:00 |
-| Gorakhpur | Mon – Sat | 2:00 PM – 7:00 PM | **Clinic name and address needed** |
+| Amar Medical Agency | College Tiraha, College Road, Barhalganj (बड़हलगंज), Gorakhpur, UP 273402 | Sunday | 10:30 AM – 6:00 PM |
+| Dr Avinash Singh Clinic | Medical College Road, Rail Vihar Phase-2 Colony, Chargawa, Gorakhpur, UP 273004 | Mon – Sat | 2:00 PM – 7:00 PM |
 
-Public phone: **8887527372**. Confirm whether it belongs to the agency or the doctor, and whether it takes WhatsApp.
+Public phone for both venues: **8887527372**.
+Still open: map pins for both venues, WhatsApp on this number (yes/no), and spelling "Chargawa" vs "Chargawan".
