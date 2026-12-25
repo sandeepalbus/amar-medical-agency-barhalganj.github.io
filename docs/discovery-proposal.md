@@ -1,7 +1,7 @@
 # Amar Medical Agency — Discovery & Design Proposal (Phase 1)
 
 Status: **For owner approval. Nothing here is built or deployed yet.**
-Prepared: 25 Dec 2026 · Source of truth: `Amar_Medical_Agency_Claude_Handoff.md` v1.1
+Prepared: 25 Dec 2026 · Rev. 2 (CV + schedules + phone added) · Source of truth: `Amar_Medical_Agency_Claude_Handoff.md` v1.1
 
 ---
 
@@ -10,12 +10,12 @@ Prepared: 25 Dec 2026 · Source of truth: `Amar_Medical_Agency_Claude_Handoff.md
 | Item | Found? | Notes |
 |---|---|---|
 | Handoff brief (v1.1) | Yes | Read in full. |
-| **Dr. Avinash Singh CV** | **No** | Not in the uploads or the repository. Only the brief's *second-hand* extraction exists. |
+| **Dr. Avinash Singh CV** | **Yes (rev. 2)** | 9-page PDF supplied 25 Dec 2026. Extraction in `docs/doctor-profile-extraction.md` (private contact/referee data excluded). The CV file itself is **not** committed to the repo. |
 | Doctor/clinic photos, logo | No | None supplied. |
 | `amar-medical-agency-website-20260612-205243.zip` (in repo) | Yes | An older static **pharmacy SEO site** (June 2026, 13 files). Details in §1.3. |
 | Repo `README.md` | Yes | Describes the pharmacy (prescription/OTC medicines, surgical products, home delivery). |
 
-**Consequence:** the doctor profile cannot be marked verified. Every CV-derived field below is "brief extraction, not seen by me".
+**Update (rev. 2):** the CV has now been inspected. CV-backed fields are marked *CV* below; they still need the doctor's sign-off before the profile goes from `draft` to `verified`.
 
 ---
 
@@ -35,16 +35,17 @@ Prepared: 25 Dec 2026 · Source of truth: `Amar_Medical_Agency_Claude_Handoff.md
 | Address | College Tiraha, College Road, Barhalganj, Gorakhpur, UP | Supplied-current | Exact wording + map pin |
 | PIN | 273402 appears in the old zip site | Unverified (old SEO copy) | Yes |
 | Hindi spelling of town | Old site uses "बढ़लगंज"; the common form is "बड़हलगंज" | **Conflict** | Yes |
-| Public phone / WhatsApp | — | Unknown (none in old site either) | **Yes** (Call button) |
+| Public phone | **8887527372** (owner-supplied 25 Dec 2026) | Supplied-current — confirm whose line (agency/doctor) and whether WhatsApp works | Confirm |
 | Google Maps pin | GBP short link `share.google/Z5QG…` not yet resolved | Unknown | Yes (Directions button) |
 | Pharmacy business hours | — | Unknown | No (hide until given) |
-| Dr. Avinash Singh — MBBS, MS (Orthopaedics) | | Second-hand | Yes |
-| Assistant Professor, BRD Medical College (from Jan 2025) | | Second-hand | Yes |
-| Senior Resident, BRD; earlier HIMS Dehradun | dates unknown | Second-hand | Timeline only |
-| Interests: trauma, arthroplasty, arthroscopy, robotic knee replacement | | Second-hand | See risk R3 |
-| Research: ACL reconstruction, arthroscopic meniscal repair, proximal humerus fracture outcomes | titles/journals unknown | Second-hand | Publications section |
-| Registration: Delhi Medical Council DMC-82676 | | Second-hand | See risk R4 |
-| OPD: Sunday 10:30 AM–2:00 PM at Amar Medical Agency | | Supplied-current | Reconfirm + date |
+| Dr. Avinash Singh — MBBS, MS (Orthopaedics) | MBBS: VCSG Govt Medical Science & Research Institute, Srinagar (Pauri Garhwal) 2010–15; MS: HIMS, SRHU Dehradun | CV | Doctor sign-off |
+| Assistant Professor, BRD Medical College (from Jan 2025) | "Jan 2025–till date" | CV — reconfirm current | Doctor sign-off |
+| Timeline | SR BRD Nov 2022–Dec 2024; SR HIMS Jul 2021–Jul 2022; PG JR HIMS May 2018–May 2021; Internship Mar 2015–Mar 2016 | CV (row mapping inferred from broken PDF table) | Confirm mapping |
+| Key skills: trauma surgery, clinical research, arthroplasty, arthroscopy, robotic knee replacement | | CV | See risk R3 |
+| Research articles (3 titles: ACL graft technique; meniscal repair all-inside vs inside-out; PHN in proximal humerus fracture) | **No journal/year/DOI in CV** | CV (titles only) | Listed as "research work", not "publications", until citations given |
+| Registration: Delhi Medical Council DMC-82676 | | CV | See risk R4 |
+| OPD Barhalganj: **Sunday 10:30 AM–6:00 PM** (supersedes brief's 10:30–2:00) | owner, 25 Dec 2026 | Supplied-current | Confirm venue = Amar Medical Agency |
+| OPD Gorakhpur: **Mon–Sat 2:00–7:00 PM** | owner, 25 Dec 2026 | Supplied-current — **venue/address unknown** | Yes, for that card |
 | Possible Chargawan Justdial listing | | Unconfirmed — **do not merge** | — |
 | Dr. B. P. Singh (ENT), Friday 2–6 PM | | Historical | Not published |
 | Dr. Supriya Gautam / K.G. (Dermatology), Thursday 2–5 PM | | Historical | Not published |
@@ -190,7 +191,7 @@ articles: z.object({
 
 ## 5. Mobile-first homepage wireframe (360 px)
 
-Design idea, following the frontend-design skill ("open with the most characteristic element of the subject"): the most useful local fact here is **"हड्डी रोग OPD — हर रविवार, 10:30–2:00, College Tiraha"**. So the hero **is the OPD slip** (OPD पर्ची), styled like a clean, printed token or appointment slip. It does not use a stock "smiling doctor" banner. This is the one memorable element; the rest of the page stays quiet.
+Design idea, following the frontend-design skill ("open with the most characteristic element of the subject"): the most useful local fact here is **"हड्डी रोग OPD — हर रविवार, 10:30–6:00, College Tiraha (plus Mon–Sat Gorakhpur)"**. So the hero **is the OPD slip** (OPD पर्ची), styled like a clean, printed token or appointment slip. It does not use a stock "smiling doctor" banner. This is the one memorable element; the rest of the page stays quiet.
 
 ```
 ┌────────────────────────────────────┐
@@ -205,8 +206,10 @@ Design idea, following the frontend-design skill ("open with the most characteri
 │ │ हड्डी रोग (Orthopaedics)          │ │
 │ │ डॉ. अविनाश सिंह · MBBS, MS (Ortho) │ │
 │ │ ───────────────────────────────  │ │  perforated top edge, ruled lines
-│ │ हर रविवार   10:30 AM – 2:00 PM    │ │  times in tabular numerals, 22px
-│ │ स्थान  अमर मेडिकल एजेंसी, College…  │ │
+│ │ बड़हलगंज  रविवार  10:30 AM – 6:00 PM │ │  times in tabular numerals, 22px
+│ │   अमर मेडिकल एजेंसी, College Tiraha  │ │
+│ │ गोरखपुर  सोम–शनि  2:00 – 7:00 PM    │ │  second row, venue TODO
+│ │ 📞 8887527372                     │ │
 │ │ ✓ समय की पुष्टि: [तारीख़ TODO]     │ │  green verified line (real date only)
 │ │ [ प्रोफ़ाइल देखें ]  [ सभी OPD ]     │ │
 │ └──────────────────────────────────┘ │
@@ -389,3 +392,5 @@ Open items to verify in code: focus never hidden behind the bottom bar, real-dev
 | R6 | Agency hours confused with OPD hours | Separate fields, separate labels ("दुकान का समय" vs "OPD समय") |
 | R7 | Emergency wording errors | `/emergency/` and red-flag boxes go out only after clinician review; the draft wording is marked as such |
 | R8 | Hindi spelling of the town inconsistent | Confirm "बड़हलगंज", then use one constant site-wide |
+| R9 | Doctor is a government medical college faculty member; advertising private OPD hours next to the BRD designation may be subject to UP government service / NPA rules | Doctor to confirm he is permitted to advertise private practice and wants the designation shown. Not a legal opinion |
+| R10 | Stock imagery can make the site look like a generic hospital template, or imply a stock person is the doctor/clinic | Stock only for contextual scenes (X-ray, knee support, physiotherapy), licence logged in `public/images/CREDITS.md`, never captioned as the doctor/clinic; doctor slot uses a monogram placeholder until a real photo arrives |
