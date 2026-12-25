@@ -56,7 +56,7 @@ const sections = pages.map(([r, label], i) => {
 const index = `<details class="pv-index" open>
   <summary>पूर्वावलोकन फ़ाइल: सभी ${pages.length} पेज (यहाँ से चुनें)</summary>
   <ol>${pages.map(([r, l]) => `<li><a href="#${pid(r)}">${l}</a></li>`).join('')}</ol>
-  <p>यह समीक्षा के लिए बनी एक फ़ाइल है, असली वेबसाइट नहीं। कॉल, WhatsApp और रास्ता बटन असली नंबर/मैप खोलते हैं।</p>
+  <p>यह समीक्षा के लिए बनी एक फ़ाइल है, असली वेबसाइट नहीं। कॉल, WhatsApp और रास्ता बटन असली नंबर/मैप खोलते हैं। Claude के अंदर देखने पर कॉल बटन शायद न चले; नंबर 88875 27372 हर पेज पर लिखा है।</p>
 </details>`;
 
 const previewCss = `
@@ -81,6 +81,7 @@ const out = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>पूर्वावलोकन: अमर मेडिकल एजेंसी वेबसाइट (सभी पेज)</title>
+<meta name="claude:search" content="Review preview of a Hindi-first, mobile-first website for a pharmacy and an orthopaedic doctor's OPD. Pick any of its 14 pages from an index: home, OPD timings, doctor profile, symptom finder by body area, emergency guidance, contact and policies. Blue-and-white clinic style with a printed OPD slip.">
 <style>${allCss}\n${previewCss}</style>
 </head>
 <body>
