@@ -66,4 +66,33 @@ const opd = defineCollection({
   }),
 });
 
-export const collections = { doctors, opd };
+const categorySlugs = ['knee', 'spine-back', 'shoulder', 'hip', 'hand-wrist', 'foot-ankle', 'fractures-trauma', 'bone-health', 'sports-injuries', 'paediatric'] as const;
+const illustrations = ['knee', 'knee-oa', 'spine-disc', 'neck', 'lifting', 'shoulder', 'hip', 'wrist', 'heel', 'ankle', 'bone-density', 'legs', 'cast'] as const;
+
+const articles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/articles' }),
+  schema: z
+    .object({
+      title: z.string(),            // H1, phrased as the patient's question
+      navTitle: z.string(),         // short label for cards and lists
+      description: z.string().max(170),
+      category: z.enum(categorySlugs),
+      alsoIn: z.array(z.enum(categorySlugs)).default([]),
+      illustration: z.enum(illustrations).nullable().default(null),
+      shortAnswer: z.string(),
+      redFlags: z.array(z.string()).min(1),
+      whom: z.string(),
+      faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
+      sources: z.array(z.object({ title: z.string(), publisher: z.string(), url: z.url() })).min(2),
+      author: z.string(),
+      reviewer: z.object({ doctor: reference('doctors'), reviewedOn: isoDate }).nullable().default(null),
+      publishedOn: isoDate.nullable().default(null),
+      updatedOn: isoDate,
+      featured: z.boolean().default(false),
+      order: z.number().default(50),
+      status,
+    })
+    .refine((a) => a.status !== 'verified' || a.reviewer !== null, { message: 'A verified article needs a reviewer' }),
+});
+
+export const collections = { doctors, opd, articles };

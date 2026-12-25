@@ -1,34 +1,49 @@
 ---
-import { site, telHref } from '../data/site';
-const year = 2026;
+import Logo from './Logo.astro';
+import { site, telHref, waHref } from '../data/site';
+import { allVenues } from '../data/queries';
+import { daysLabel, time12 } from '../data/format';
+const venues = await allVenues();
+const cols = [
+  { h: 'जानकारी', links: [['/orthopaedics/', 'हड्डी रोग जानकारी'], ['/symptoms/', 'कहाँ तकलीफ़ है?'], ['/emergency/', 'इमरजेंसी में क्या करें'], ['/faq/', 'आम सवाल']] },
+  { h: 'हमारे बारे में', links: [['/doctors/dr-avinash-singh/', 'डॉ. अविनाश सिंह'], ['/pharmacy/', 'दवा दुकान'], ['/about/', 'हमारे बारे में'], ['/contact/', 'संपर्क व रास्ता']] },
+  { h: 'नीतियाँ', links: [['/editorial-policy/', 'संपादकीय नीति'], ['/medical-disclaimer/', 'चिकित्सा अस्वीकरण'], ['/privacy-policy/', 'गोपनीयता नीति'], ['/corrections-policy/', 'सुधार नीति']] },
+];
 ---
 <footer class="ft">
-  <div class="wrap ft-in">
-    <div>
-      <p class="ft-name">{site.nameHi}</p>
-      <p class="small">{site.address.lineHi}, {site.address.localityHi} {site.address.pin}</p>
-      <p class="small">फ़ोन / WhatsApp: <a href={telHref} class="nums">{site.phone.display}</a></p>
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-id">
+        <Logo light />
+        <p class="small">{site.address.lineHi}, {site.address.localityHi} {site.address.pin}</p>
+        <p class="ft-phone"><a href={telHref} class="nums">{site.phone.display}</a> <span class="small">(कॉल / <a href={waHref} rel="noopener">WhatsApp</a>)</span></p>
+        <ul class="ft-opd small" role="list">
+          {venues.map((v) => <li><strong>{v.data.areaHi}:</strong> <span class="nums">{daysLabel(v.data.days)}, {time12(v.data.start)}–{time12(v.data.end)}</span></li>)}
+        </ul>
+      </div>
+      {cols.map((c) => (
+        <nav aria-label={c.h} class="ft-col">
+          <p class="ft-h">{c.h}</p>
+          <ul role="list">{c.links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </nav>
+      ))}
     </div>
-    <nav aria-label="नीतियाँ" class="small">
-      <ul role="list">
-        <li><a href="/about/">हमारे बारे में</a></li>
-        <li><a href="/editorial-policy/">संपादकीय नीति</a></li>
-        <li><a href="/medical-disclaimer/">चिकित्सा अस्वीकरण</a></li>
-        <li><a href="/privacy-policy/">गोपनीयता नीति</a></li>
-        <li><a href="/corrections-policy/">सुधार नीति</a></li>
-      </ul>
-    </nav>
-    <p class="small ft-disc">यह वेबसाइट सामान्य स्वास्थ्य जानकारी देती है। यह डॉक्टर की सलाह, जाँच या इलाज का विकल्प नहीं है। © {year} <span lang="en" translate="no">{site.name}</span></p>
+    <p class="small ft-disc">यह वेबसाइट सामान्य स्वास्थ्य जानकारी देती है; यह डॉक्टर की सलाह, जाँच या इलाज का विकल्प नहीं है। इमरजेंसी में 108 पर कॉल करें। © 2026 <span lang="en" translate="no">{site.name}</span></p>
   </div>
 </footer>
 <style>
-  .ft { background: var(--ink); color: #e8eef6; margin-top: var(--s8); padding-block: var(--s6); }
+  .ft { background: var(--deep-2); color: #e3ebf5; padding-block: var(--s7) var(--s5); }
   .ft a { color: #fff; }
-  .ft-in { display: grid; gap: var(--s5); }
-  .ft-name { font-weight: 700; font-size: var(--fs-h3); margin-bottom: var(--s2); }
-  .ft p { margin-bottom: var(--s2); }
-  .ft ul { list-style: none; margin: 0; padding: 0; display: grid; }
-  .ft ul a { display: inline-flex; align-items: center; min-height: 44px; }
-  .ft-disc { color: #c3d0df; border-top: 1px solid #2a4562; padding-top: var(--s4); }
-  @media (min-width: 960px) { .ft-in { grid-template-columns: 1fr 1fr; } .ft-disc { grid-column: 1 / -1; } }
+  .ft-top { display: grid; gap: var(--s6); }
+  @media (min-width: 720px) { .ft-top { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1040px) { .ft-top { grid-template-columns: 1.6fr 1fr 1fr 1fr; } }
+  .ft-id p { margin: var(--s3) 0 0; }
+  .ft-phone { font-size: 1.375rem; font-weight: 800; }
+  .ft-phone a { text-decoration: none; }
+  .ft-opd { list-style: none; padding: 0; margin: var(--s3) 0 0; color: var(--sky); }
+  .ft-h { font-weight: 800; margin-bottom: var(--s2); }
+  .ft-col ul { list-style: none; margin: 0; padding: 0; }
+  .ft-col a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: #d6e2f1; }
+  .ft-col a:hover { color: #fff; text-decoration: underline; }
+  .ft-disc { color: #b9c9dc; border-top: 1px solid #23456f; padding-top: var(--s4); margin: var(--s6) 0 0; }
 </style>

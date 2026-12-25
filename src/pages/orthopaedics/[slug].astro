@@ -1,0 +1,179 @@
+---
+// One route for both article pages (/orthopaedics/<article>/) and category pages (/orthopaedics/<category>/).
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import ShortAnswer from '../../components/ShortAnswer.astro';
+import RedFlagBox from '../../components/RedFlagBox.astro';
+import Illustration from '../../components/Illustration.astro';
+import MedicalReviewNote from '../../components/MedicalReviewNote.astro';
+import OpdCta from '../../components/OpdCta.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import BodyFigure from '../../components/BodyFigure.astro';
+import Icon from '../../components/Icon.astro';
+import { buildableArticles } from '../../data/queries';
+import { categories, categoryBySlug, type Category } from '../../data/categories';
+import { getEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const arts = await buildableArticles();
+  const inCat = (c: string) => arts.filter((a) => a.data.category === c || a.data.alsoIn.includes(c as never));
+  return [
+    ...arts.map((a) => ({ params: { slug: a.id }, props: { kind: 'article' as const, article: a, related: inCat(a.data.category).filter((r) => r.id !== a.id).slice(0, 3) } })),
+    ...categories.filter((c) => inCat(c.slug).length > 0).map((c) => ({ params: { slug: c.slug }, props: { kind: 'category' as const, category: c, list: inCat(c.slug) } })),
+  ];
+}
+type Props =
+  | { kind: 'article'; article: CollectionEntry<'articles'>; related: CollectionEntry<'articles'>[] }
+  | { kind: 'category'; category: Category; list: CollectionEntry<'articles'>[] };
+const p = Astro.props;
+const hub = { label: 'हड्डी रोग जानकारी', href: '/orthopaedics/' };
+
+let art: null | { a: CollectionEntry<'articles'>['data']; Content: any; toc: { slug: string; text: string }[]; reviewer: { name: string; href: string; on: Date } | null; cat: Category } = null;
+if (p.kind === 'article') {
+  const { Content, headings } = await render(p.article);
+  const a = p.article.data;
+  let reviewer = null;
+  if (a.reviewer) {
+    const doc = await getEntry(a.reviewer.doctor);
+    reviewer = doc ? { name: doc.data.nameHi ?? doc.data.name, href: `/doctors/${doc.id}/`, on: a.reviewer.reviewedOn } : null;
+  }
+  art = { a, Content, toc: headings.filter((h) => h.depth === 2), reviewer, cat: categoryBySlug[a.category] };
+}
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const crumbs: { label: string; href?: string }[] = p.kind === 'article'
+  ? [{ label: 'होम', href: '/' }, hub, { label: art!.cat.title, href: `/orthopaedics/${art!.cat.slug}/` }, { label: art!.a.navTitle }]
+  : [{ label: 'होम', href: '/' }, hub, { label: p.category.title }];
+const crumbLd = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, ...(c.href ? { item: new URL(c.href, Astro.site).href } : {}) })) };
+// Medical structured data only once a doctor has reviewed the article.
+const articleLd = art && art.reviewer ? {
+  '@context': 'https://schema.org', '@type': 'MedicalWebPage', name: art.a.title, description: art.a.description, url: pageUrl, inLanguage: 'hi',
+  lastReviewed: art.a.reviewer!.reviewedOn.toISOString().slice(0, 10), reviewedBy: { '@type': 'Physician', name: art.reviewer.name },
+  dateModified: art.a.updatedOn.toISOString().slice(0, 10),
+} : null;
+const indexable = p.kind === 'article' ? p.article.data.status === 'verified' : p.list.every((a) => a.data.status === 'verified');
+---
+{p.kind === 'article' && art ? (
+<BaseLayout title={`${art.a.title} | अमर मेडिकल एजेंसी`} description={art.a.description} noindex={!indexable}>
+  <JsonLd data={crumbLd} />
+  {articleLd && <JsonLd data={articleLd} />}
+  <div class="wrap art-wrap">
+    <Breadcrumbs items={crumbs} />
+    <div class="art-grid">
+      <article class="art">
+        <header class="art-head">
+          <p class="art-cat"><a href={`/orthopaedics/${art.cat.slug}/`}>{art.cat.title}</a></p>
+          <h1>{art.a.title}</h1>
+          <p class="lead">{art.a.description}</p>
+        </header>
+        <ShortAnswer><p>{art.a.shortAnswer}</p></ShortAnswer>
+        {art.a.illustration && <Illustration name={art.a.illustration} />}
+        {art.toc.length > 2 && (
+          <nav class="toc" aria-labelledby="toc-h">
+            <h2 id="toc-h" class="toc-h">इस लेख में</h2>
+            <ol>{art.toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}<li><a href="#red-flags-h">कब तुरंत अस्पताल जाएँ</a></li><li><a href="#faq-h">आम सवाल</a></li></ol>
+          </nav>
+        )}
+        <div class="prose"><art.Content /></div>
+        <RedFlagBox items={art.a.redFlags} draft={false} title="इन लक्षणों में तुरंत अस्पताल जाएँ" />
+        <section class="whom" aria-labelledby="whom-h">
+          <h2 id="whom-h"><Icon name="stethoscope" size={22} /> किस डॉक्टर को दिखाएँ</h2>
+          <p>{art.a.whom}</p>
+        </section>
+        {art.a.faq.length > 0 && (
+          <section class="faq" aria-labelledby="faq-h">
+            <h2 id="faq-h">आम सवाल</h2>
+            {art.a.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+          </section>
+        )}
+        <section class="src" aria-labelledby="src-h">
+          <h2 id="src-h">स्रोत</h2>
+          <p class="small muted">यह लेख इन भरोसेमंद अंतरराष्ट्रीय स्वास्थ्य स्रोतों के आधार पर आसान हिंदी में लिखा गया है (स्रोत अंग्रेज़ी में):</p>
+          <ol class="small">{art.a.sources.map((s) => <li><a href={s.url} rel="noopener">{s.title}</a>, {s.publisher}</li>)}</ol>
+        </section>
+        <MedicalReviewNote author={art.a.author} reviewer={art.reviewer} updated={art.a.updatedOn} />
+        <p class="small muted disc">यह जानकारी सामान्य जागरूकता के लिए है, डॉक्टर की जाँच और सलाह का विकल्प नहीं। कोई भी दवा डॉक्टर की सलाह के बिना न लें। <a href="/medical-disclaimer/">चिकित्सा अस्वीकरण</a></p>
+      </article>
+      <div class="art-side"><div class="sticky"><OpdCta /></div></div>
+    </div>
+    {p.related.length > 0 && (
+      <section class="rel" aria-labelledby="rel-h">
+        <h2 id="rel-h">इससे जुड़े लेख</h2>
+        <ul class="grid3" role="list">{p.related.map((r) => <li><ArticleCard article={r} /></li>)}</ul>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+) : p.kind === 'category' ? (
+<BaseLayout title={`${p.category.title} (${p.category.titleEn}) की समस्याएँ: आसान हिंदी जानकारी | अमर मेडिकल एजेंसी`} description={`${p.category.title} से जुड़ी आम समस्याएँ, कारण, घर पर देखभाल, खतरे के लक्षण और हड्डी रोग विशेषज्ञ को कब दिखाएँ।`} noindex={!indexable}>
+  <JsonLd data={crumbLd} />
+  <section class="band band-mist cat-hero">
+    <div class="wrap cat-hero-in">
+      <div>
+        <Breadcrumbs items={crumbs} />
+        <h1>{p.category.title} <span class="en">{p.category.titleEn}</span></h1>
+        <p class="lead">{p.category.intro}</p>
+        <p class="small muted">इस विषय की आम समस्याएँ: {p.category.problems.join(' · ')}</p>
+      </div>
+      <div class="cat-fig" aria-hidden="true"><BodyFigure region={p.category.region} size={200} /></div>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="sec" aria-labelledby="list-h">
+      <h2 id="list-h">{p.list.length} लेख</h2>
+      <ul class="grid3" role="list">{p.list.map((a) => <li><ArticleCard article={a} /></li>)}</ul>
+    </section>
+    <div class="cat-bottom">
+      <RedFlagBox draft={false} compact />
+      <OpdCta id="cat-cta" />
+    </div>
+  </div>
+</BaseLayout>
+) : null}
+<style>
+  .art-wrap { padding-top: var(--s4); padding-bottom: var(--s7); }
+  .art-grid { display: grid; gap: var(--s6); }
+  @media (min-width: 1040px) { .art-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: var(--s7); } .sticky { position: sticky; top: var(--s5); } }
+  .art { max-width: 720px; min-width: 0; }
+  .art-head { margin-bottom: var(--s5); }
+  .art-cat { margin: 0 0 var(--s2); font-weight: 700; font-size: var(--fs-small); }
+  .art-cat a { text-decoration: none; }
+  .lead { font-size: 1.125rem; color: var(--muted); }
+  .toc { border: 1px solid var(--rule); border-radius: var(--radius-card); padding: var(--s4) var(--s5); margin-bottom: var(--s6); }
+  .toc-h { font-size: var(--fs-body); margin: 0 0 var(--s2); }
+  .toc ol { margin: 0; padding-left: 1.3em; }
+  .toc li { margin: 0; }
+  .toc a { display: inline-block; padding: 6px 0; min-height: 24px; }
+  .prose :global(h2) { margin-top: var(--s7); scroll-margin-top: var(--s4); }
+  .prose :global(p), .prose :global(li) { max-width: 68ch; }
+  .prose :global(li) { margin-bottom: var(--s2); }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; margin-bottom: var(--s5); }
+  .prose :global(strong) { color: var(--ink); }
+  .art :global(.rf) { margin: var(--s7) 0 var(--s6); }
+  .whom { border: 1px solid var(--rule); border-left: 4px solid var(--green); border-radius: 0 var(--radius-card) var(--radius-card) 0; padding: var(--s4) var(--s5); margin-bottom: var(--s6); }
+  .whom h2 { font-size: var(--fs-h3); display: flex; align-items: center; gap: var(--s2); color: var(--green); margin: 0 0 var(--s2); }
+  .whom p { margin: 0; }
+  .faq { margin-bottom: var(--s6); }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq summary { cursor: pointer; font-weight: 700; padding: var(--s3) 0; min-height: 44px; list-style-position: outside; margin-left: 1.1em; }
+  .faq details p { margin: 0 0 var(--s4); }
+  .src { margin-bottom: var(--s5); }
+  .src h2 { font-size: var(--fs-h3); }
+  .src ol { padding-left: 1.3em; }
+  .src li { margin-bottom: var(--s2); overflow-wrap: anywhere; }
+  .disc { margin-top: var(--s4); }
+  .rel { margin-top: var(--s7); }
+  .grid3 { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+  @media (min-width: 640px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
+  .cat-hero { padding-block: var(--s5) var(--s6); }
+  .cat-hero-in { display: grid; gap: var(--s5); align-items: center; }
+  @media (min-width: 840px) { .cat-hero-in { grid-template-columns: 1fr 220px; } }
+  .cat-fig { display: none; }
+  @media (min-width: 840px) { .cat-fig { display: block; } }
+  .en { font-weight: 600; color: var(--muted); font-size: 0.6em; }
+  .sec { margin-block: var(--s6); }
+  .cat-bottom { display: grid; gap: var(--s5); margin-bottom: var(--s7); }
+  @media (min-width: 900px) { .cat-bottom { grid-template-columns: 1fr 1fr; align-items: start; } }
+</style>

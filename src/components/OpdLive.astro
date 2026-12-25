@@ -1,0 +1,21 @@
+---
+// Live status line ("अभी OPD चल रहा है…"). Hidden without JS; the timetable next to it is the source of truth.
+import type { CollectionEntry } from 'astro:content';
+interface Props { sessions: CollectionEntry<'opd'>[]; tone?: 'light' | 'dark' }
+const { sessions, tone = 'light' } = Astro.props;
+const data = JSON.stringify(sessions.map((s) => ({ area: s.data.areaHi, days: s.data.days, start: s.data.start, end: s.data.end })));
+---
+<p class:list={['live', `live-${tone}`]} data-opd={data} hidden aria-live="polite">
+  <span class="dot" aria-hidden="true"></span><span data-opd-text></span>
+  <span class="live-note">छुट्टी या बदलाव संभव है, दूर से आ रहे हों तो पहले कॉल करें।</span>
+</p>
+<script is:inline src="/js/opd-status.js" defer></script>
+<style>
+  .live { display: grid; grid-template-columns: auto 1fr; column-gap: var(--s2); align-items: center; margin: 0; font-weight: 700; }
+  .live[hidden] { display: none; }
+  .live-note { grid-column: 2; font-weight: 400; font-size: var(--fs-small); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; opacity: .5; }
+  .is-live .dot { background: #2fbf71; opacity: 1; box-shadow: 0 0 0 4px rgba(47, 191, 113, .25); }
+  .live-light { color: var(--ink); } .live-light .live-note { color: var(--muted); }
+  .live-dark { color: #fff; } .live-dark .live-note { color: var(--sky); }
+</style>

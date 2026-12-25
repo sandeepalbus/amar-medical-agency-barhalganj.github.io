@@ -45,7 +45,14 @@ const check = (name, ok, info = '') => results.push([ok, name, info]);
   // Draft profile is noindex
   await p.goto(base + '/doctors/dr-avinash-singh/');
   check('Draft doctor profile is noindex', (await p.locator('meta[name="robots"]').getAttribute('content'))?.startsWith('noindex'));
-  check('Profile shows draft notice', await p.locator('.dn').isVisible());
+  // Articles: unreviewed drafts are noindex, carry red flags, and name no reviewer.
+  await p.goto(base + '/orthopaedics/slip-disc-sciatica/');
+  check('Draft article is noindex', (await p.locator('meta[name="robots"]').getAttribute('content') || '').includes('noindex'));
+  check('Article shows red flags incl. 108', (await p.locator('.rf').innerText()).includes('108'));
+  check('Article shows review pending, no reviewer name', await p.locator('.mrn .pending').isVisible());
+  check('Article links to OPD call', await p.locator('.cta a[href="tel:+918887527372"]').count() > 0);
+  await p.goto(base + '/pharmacy/');
+  check('Pharmacy page lists home delivery', (await p.locator('main').innerText()).includes('होम डिलीवरी'));
 
   await b.close();
   for (const [ok, n, i] of results) console.log(`${ok ? '✓' : '✗'} ${n}${!ok && i ? ` (${i})` : ''}`);

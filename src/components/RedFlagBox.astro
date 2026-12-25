@@ -1,18 +1,18 @@
 ---
 import Icon from './Icon.astro';
-interface Props { draft?: boolean; compact?: boolean; id?: string }
-const { draft = true, compact = false, id = 'red-flags' } = Astro.props;
+interface Props { draft?: boolean; compact?: boolean; id?: string; items?: string[]; title?: string }
+const { draft = true, compact = false, id = 'red-flags', items, title = 'तुरंत अस्पताल / इमरजेंसी जाएँ, अगर…' } = Astro.props;
 ---
 <aside class:list={['rf', { 'rf-compact': compact }]} aria-labelledby={`${id}-h`}>
-  <h2 id={`${id}-h`} class="rf-h"><Icon name="triangle-alert" size={22} /> तुरंत अस्पताल / इमरजेंसी जाएँ, अगर…</h2>
-  <ul>
+  <h2 id={`${id}-h`} class="rf-h"><Icon name="triangle-alert" size={22} /> {title}</h2>
+  {items ? <ul>{items.map((t) => <li>{t}</li>)}</ul> : <ul>
     <li>हादसे के बाद हड्डी त्वचा से बाहर दिखे या गहरा घाव हो</li>
     <li>हाथ-पैर अचानक टेढ़ा दिखे या बिल्कुल हिल न सके</li>
     <li>हाथ या पैर सुन्न, ठंडा या नीला पड़ने लगे</li>
     <li>कमर दर्द के साथ पेशाब या मल पर नियंत्रण न रहे</li>
     {!compact && <li>बुखार के साथ किसी जोड़ में तेज़ सूजन, लाली और गर्मी हो</li>}
     {!compact && <li>सिर या गर्दन में चोट के बाद बेहोशी, उल्टी या कमज़ोरी हो</li>}
-  </ul>
+  </ul>}
   <p class="rf-strong">ऐसी स्थिति में OPD का इंतज़ार न करें। 108 पर कॉल करें या नज़दीकी अस्पताल जाएँ।</p>
   {draft && <p class="rf-draft small">मसौदा: इस सूची की डॉक्टर द्वारा समीक्षा बाकी है।</p>}
 </aside>

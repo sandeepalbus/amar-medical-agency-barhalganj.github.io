@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import Icon from '../../components/Icon.astro';
+import { pharmacyServices } from '../../data/pharmacy';
+import { site, telHref, waHref, mapsSearch } from '../../data/site';
+const addr = `${site.name}, ${site.address.line}, ${site.address.locality}, ${site.address.region} ${site.address.pin}`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Pharmacy', name: site.name, alternateName: site.nameHi, telephone: site.phone.e164,
+  address: { '@type': 'PostalAddress', streetAddress: site.address.line, addressLocality: site.address.locality, addressRegion: site.address.region, postalCode: site.address.pin, addressCountry: 'IN' },
+  url: new URL('/pharmacy/', Astro.site).href,
+};
+---
+<BaseLayout title="अमर मेडिकल एजेंसी दवा दुकान, कॉलेज तिराहा बड़हलगंज | दवाएँ, सर्जिकल सामान, होम डिलीवरी" description="बड़हलगंज, कॉलेज तिराहा पर अमर मेडिकल एजेंसी: पर्ची वाली और सामान्य दवाएँ, सर्जिकल सामान, दवा मँगवाने में मदद और होम डिलीवरी। कॉल/WhatsApp 88875 27372।">
+  <div class="wrap">
+    <PageHeader title="दवा दुकान" intro={`${site.nameHi}, ${site.address.lineHi}, ${site.address.localityHi}। दवा या सामान की उपलब्धता जानने के लिए आने से पहले कॉल या WhatsApp कर सकते हैं।`} crumbs={[{ label: 'दवा दुकान' }]} />
+    <div class="ph-cta">
+      <a class="btn btn-primary" href={telHref}><Icon name="phone" /> कॉल करें <span class="nums">{site.phone.display}</span></a>
+      {site.phone.whatsapp && <a class="btn btn-secondary" href={waHref} rel="noopener"><Icon name="message-circle" /> पर्ची की फ़ोटो WhatsApp करें</a>}
+      <a class="btn btn-secondary" href={mapsSearch(addr)} rel="noopener"><Icon name="navigation" /> रास्ता देखें</a>
+    </div>
+    <section aria-labelledby="sv-h" class="sec">
+      <h2 id="sv-h">हमारी सेवाएँ</h2>
+      <ul class="svc" role="list">
+        {pharmacyServices.map((s) => <li class="card"><span class="ic"><Icon name={s.icon} size={26} /></span><h3>{s.title}</h3><p>{s.long}</p></li>)}
+      </ul>
+    </section>
+    <section aria-labelledby="how-h" class="sec how">
+      <h2 id="how-h">WhatsApp पर दवा कैसे पूछें</h2>
+      <ol>
+        <li>पर्ची की साफ़ फ़ोटो भेजें (पूरा पन्ना, डॉक्टर का नाम और तारीख़ दिखे)।</li>
+        <li>मरीज़ का नाम और आपका इलाका लिखें, अगर होम डिलीवरी चाहिए।</li>
+        <li>हम उपलब्धता बताएँगे। पर्ची वाली दवाएँ देते समय मूल पर्ची दिखानी होगी।</li>
+      </ol>
+      <p class="small muted">पर्ची और आपकी जानकारी सिर्फ़ दवा देने के लिए इस्तेमाल होती है। देखें: <a href="/privacy-policy/">गोपनीयता नीति</a>।</p>
+    </section>
+    <section aria-labelledby="note-h" class="sec note">
+      <h2 id="note-h">ज़रूरी बातें</h2>
+      <ul>
+        <li>दवा की मात्रा (dose) और कितने दिन लेनी है, यह सिर्फ़ डॉक्टर की पर्ची के अनुसार लें।</li>
+        <li>दवा से कोई परेशानी (एलर्जी, चक्कर, पेट दर्द) हो तो दवा लिखने वाले डॉक्टर से संपर्क करें। साँस फूलना, चेहरे पर सूजन जैसे लक्षणों में तुरंत अस्पताल जाएँ।</li>
+        <li>दवा दुकान का समय और डॉक्टर का OPD समय अलग है।{site.storeHours ? ` दुकान: ${site.storeHours}।` : ' दुकान का समय जानने के लिए कॉल करें।'}</li>
+      </ul>
+    </section>
+  </div>
+  <JsonLd data={ld} />
+</BaseLayout>
+<style>
+  .ph-cta { display: grid; gap: var(--s3); margin-bottom: var(--s6); }
+  @media (min-width: 700px) { .ph-cta { display: flex; flex-wrap: wrap; } }
+  .sec { margin-bottom: var(--s7); }
+  .svc { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+  @media (min-width: 640px) { .svc { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .svc { grid-template-columns: repeat(3, 1fr); } }
+  .svc li { padding: var(--s5); }
+  .ic { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--mist); color: var(--blue); margin-bottom: var(--s3); }
+  .svc h3 { margin: 0 0 var(--s2); }
+  .svc p { margin: 0; color: var(--muted); }
+  .how, .note { max-width: var(--measure); }
+  .how ol, .note ul { padding-left: 1.3em; }
+  .how li, .note li { margin-bottom: var(--s2); }
+</style>

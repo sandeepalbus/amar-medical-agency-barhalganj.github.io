@@ -1,15 +1,21 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import DraftNotice from '../../components/DraftNotice.astro';
 import BodyFigure from '../../components/BodyFigure.astro';
 import Icon from '../../components/Icon.astro';
 import { regions } from '../../data/regions';
+import { buildableArticles } from '../../data/queries';
+const arts = await buildableArticles();
+const catFor: Record<string, string> = { knee: 'knee', back: 'spine-back', 'neck-shoulder': 'shoulder', hip: 'hip', 'hand-wrist': 'hand-wrist', 'foot-ankle': 'foot-ankle', fracture: 'fractures-trauma', child: 'paediatric' };
+const extra: Record<string, string[]> = { 'neck-shoulder': ['neck-pain'] };
+const related = (region: string) => {
+  const c = catFor[region];
+  return arts.filter((a) => a.data.category === c || a.data.alsoIn.includes(c as never) || (extra[region] ?? []).includes(a.id));
+};
 ---
 <BaseLayout title="कहाँ तकलीफ़ है? शरीर के हिस्से से समस्या और सही डॉक्टर चुनें | अमर मेडिकल एजेंसी" description="घुटना, कमर, कंधा, कूल्हा, हाथ, पैर, चोट या बच्चों की हड्डी: आम समस्याएँ, कब तुरंत डॉक्टर को दिखाएँ और किस विशेषज्ञ से मिलें।" noindex>
   <div class="wrap">
     <PageHeader title="कहाँ तकलीफ़ है?" intro="शरीर का हिस्सा चुनें। यहाँ बीमारी की पहचान (diagnosis) नहीं होती; यह सिर्फ़ समझने में मदद करता है कि किस डॉक्टर से मिलना ठीक रहेगा और कब देर नहीं करनी चाहिए।" crumbs={[{ label: 'कहाँ तकलीफ़ है?' }]} />
-    <DraftNotice />
     <nav aria-label="शरीर के हिस्से" class="jump">
       <ul role="list">{regions.map((r) => <li><a href={`#${r.region}`}>{r.label}</a></li>)}</ul>
     </nav>
@@ -26,6 +32,12 @@ import { regions } from '../../data/regions';
             <p class="urgent-h"><Icon name="triangle-alert" size={20} /> तुरंत इमरजेंसी जाएँ, अगर…</p>
             <ul>{r.urgent.map((u) => <li>{u}</li>)}</ul>
           </div>
+          {related(r.region).length > 0 && (
+            <div class="rel">
+              <h3>विस्तार से पढ़ें</h3>
+              <ul>{related(r.region).map((a) => <li><a href={`/orthopaedics/${a.id}/`}>{a.data.navTitle}</a></li>)}</ul>
+            </div>
+          )}
           <p class="small"><a href="/opd/">OPD समय देखें</a> · <a href="/emergency/">इमरजेंसी में क्या करें</a></p>
         </div>
       </section>
@@ -44,4 +56,7 @@ import { regions } from '../../data/regions';
   .urgent { border-left: 4px solid var(--red); background: var(--red-tint); padding: var(--s3) var(--s4); border-radius: 0 var(--radius-control) var(--radius-control) 0; margin: var(--s4) 0; }
   .urgent-h { display: flex; gap: var(--s2); align-items: center; color: var(--red); font-weight: 700; margin-bottom: var(--s2); }
   .urgent ul { margin: 0; }
+  .rel ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .rel a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); background: var(--mist); border-radius: 999px; font-weight: 600; text-decoration: none; }
+  .rel a:hover { text-decoration: underline; }
 </style>

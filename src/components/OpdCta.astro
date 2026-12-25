@@ -1,0 +1,41 @@
+---
+// Compact "where to be seen" block for article and category pages. Uses only verified OPD rows.
+import Icon from './Icon.astro';
+import { doctorsWithOpd } from '../data/queries';
+import { daysLabel, time12 } from '../data/format';
+import { site, telHref, waHref } from '../data/site';
+interface Props { heading?: string; id?: string }
+const { heading = 'हड्डी रोग विशेषज्ञ से मिलें', id = 'opd-cta' } = Astro.props;
+const ortho = (await doctorsWithOpd()).filter((d) => d.doctor.data.speciality === 'Orthopaedics' && d.sessions.length > 0);
+---
+{ortho.map(({ doctor, sessions }) => (
+  <aside class="cta" aria-labelledby={`${id}-h`}>
+    <h2 id={`${id}-h`} class="cta-h">{heading}</h2>
+    <p class="cta-doc"><a href={`/doctors/${doctor.id}/`}>{doctor.data.nameHi ?? doctor.data.name}</a><br /><span class="small">{doctor.data.qualifications.join(", ")} · {doctor.data.specialityHi}</span></p>
+    <ul class="cta-s" role="list">
+      {sessions.map((s) => (
+        <li><strong>{s.data.areaHi}</strong><span class="small">{daysLabel(s.data.days)}, {time12(s.data.start)}–{time12(s.data.end)}</span></li>
+      ))}
+    </ul>
+    <div class="cta-btns">
+      <a class="btn btn-primary" href={telHref}><Icon name="phone" size={18} /> कॉल करें</a>
+      {site.phone.whatsapp && <a class="btn btn-secondary" href={waHref}><Icon name="message-circle" size={18} /> WhatsApp</a>}
+    </div>
+    <p class="small cta-note">फ़ीस और नंबर (टोकन) की जानकारी के लिए कॉल करें। <a href="/opd/">पूरा OPD समय</a></p>
+  </aside>
+))}
+<style>
+  .cta { background: var(--deep); color: #fff; border-radius: var(--radius-card); padding: var(--s5); }
+  .cta a:not(.btn) { color: #fff; }
+  .cta-h { font-size: var(--fs-h3); color: var(--sky); margin: 0 0 var(--s3); }
+  .cta-doc { margin: 0 0 var(--s3); font-weight: 700; font-size: 1.125rem; }
+  .cta-doc .small { font-weight: 400; color: var(--sky); }
+  .cta-s { list-style: none; padding: 0; margin: 0 0 var(--s4); display: grid; gap: var(--s2); }
+  .cta-s li { display: flex; flex-direction: column; border-left: 3px solid var(--sky); padding-left: var(--s3); }
+  .cta-s .small { color: #e3edf9; }
+  .cta-btns { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s3); }
+  .cta-btns .btn { flex: 1 1 140px; justify-content: center; }
+  .cta .btn-primary { background: #fff; color: var(--deep); border-color: #fff; }
+  .cta .btn-secondary { background: transparent; color: #fff; border-color: #fff; }
+  .cta-note { margin: 0; color: #e3edf9; }
+</style>

@@ -13,6 +13,8 @@ import ImageSlot from '../components/ImageSlot.astro';
 import KneeFigure from '../components/KneeFigure.astro';
 import VerificationBadge from '../components/VerificationBadge.astro';
 import Icon from '../components/Icon.astro';
+import Illustration from '../components/Illustration.astro';
+const ills = ['knee', 'knee-oa', 'spine-disc', 'neck', 'lifting', 'shoulder', 'hip', 'wrist', 'heel', 'ankle', 'bone-density', 'legs', 'cast'] as const;
 import { telHref, waHref, mapsSearch } from '../data/site';
 
 const doctor = (await getEntry('doctors', 'dr-avinash-singh'))!;
@@ -134,6 +136,11 @@ const swatches = [
         <VerificationBadge confirmedOn={null} />
       </div>
     </section>
+    <section class="ds-sec" aria-labelledby="s-ill">
+      <p class="ds-label">08 · चिकित्सा चित्र</p>
+      <h2 id="s-ill">चित्र</h2>
+      <div class="ill-grid">{ills.map((n) => <div id={`ill-${n}`}><Illustration name={n} /></div>)}</div>
+    </section>
   </div>
 </BaseLayout>
 
@@ -159,5 +166,7 @@ const swatches = [
   .sw { list-style: none; padding: 0; margin: 0 0 var(--s5); display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s3); }
   .sw li { display: flex; gap: var(--s2); align-items: center; font-size: var(--fs-small); line-height: 1.4; }
   .chip { width: 40px; height: 40px; border-radius: var(--radius-control); border: 1px solid var(--rule); flex: none; }
+  .ill-grid { display: grid; gap: var(--s4); }
+  @media (min-width: 960px) { .ill-grid { grid-template-columns: 1fr 1fr; } }
   .type-scale { display: grid; gap: var(--s3); margin-bottom: var(--s4); }
 </style>

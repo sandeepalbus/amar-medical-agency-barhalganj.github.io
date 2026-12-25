@@ -1,10 +1,13 @@
 ---
 // Original educational illustration: knee joint, front view, kneecap omitted for clarity. Not to scale.
+interface Props { bare?: boolean }
+const { bare = false } = Astro.props;
+const Wrap = bare ? 'div' : 'figure';
 ---
-<figure class="kf">
-  <svg viewBox="0 0 384 390" role="img" aria-labelledby="kf-t kf-d">
-    <title id="kf-t">घुटने का जोड़: सामने से (शैक्षिक चित्र)</title>
-    <desc id="kf-d">ऊपर जाँघ की हड्डी फीमर, नीचे पिंडली की हड्डी टिबिया और बगल में पतली फिबुला। दोनों हड्डियों के बीच गद्दी जैसे मेनिस्कस, बीच में क्रॉस करते क्रूसिएट लिगामेंट और दोनों तरफ़ कोलैटरल लिगामेंट।</desc>
+<Wrap class:list={['kf', { 'kf-bare': bare }]}>
+  <svg viewBox="0 0 384 390" role={bare ? undefined : 'img'} aria-hidden={bare ? 'true' : undefined} aria-labelledby={bare ? undefined : 'kf-t kf-d'}>
+    {!bare && <title id="kf-t">घुटने का जोड़: सामने से (शैक्षिक चित्र)</title>}
+    {!bare && <desc id="kf-d">ऊपर जाँघ की हड्डी फीमर, नीचे पिंडली की हड्डी टिबिया और बगल में पतली फिबुला। दोनों हड्डियों के बीच गद्दी जैसे मेनिस्कस, बीच में क्रॉस करते क्रूसिएट लिगामेंट और दोनों तरफ़ कोलैटरल लिगामेंट।</desc>}
     <g transform="translate(40 0)" stroke="#0e2640" stroke-width="2" stroke-linejoin="round">
       <!-- femur -->
       <path d="M130 0 L130 118 C130 148 96 158 96 188 C96 212 118 220 140 214 Q160 200 180 214 C202 220 224 212 224 188 C224 158 190 148 190 118 L190 0 Z" fill="#eef4fb" />
@@ -32,10 +35,12 @@
       <text x="300" y="357" font-weight="600">फिबुला</text>
     </g>
   </svg>
-  <figcaption class="small muted">शैक्षिक चित्र: घुटने की कटोरी (patella) हटाकर दिखाया गया है। अनुपात सटीक नहीं।</figcaption>
-</figure>
+  {!bare && <figcaption class="small muted">शैक्षिक चित्र: घुटने की कटोरी (patella) हटाकर दिखाया गया है। अनुपात सटीक नहीं।</figcaption>}
+</Wrap>
 <style>
   .kf { margin: 0 0 var(--s5); padding: var(--s4); background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius-card); }
   .kf svg { display: block; width: 100%; max-width: 460px; margin-inline: auto; }
   figcaption { margin-top: var(--s3); }
+  .kf-bare { margin: 0; padding: 0; background: none; border: 0; border-radius: 0; }
+  .kf-bare text, .kf-bare path[fill="none"] { display: none; }
 </style>

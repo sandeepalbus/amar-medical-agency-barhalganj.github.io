@@ -1,6 +1,7 @@
 @import '@fontsource/noto-sans-devanagari/400.css';
 @import '@fontsource/noto-sans-devanagari/600.css';
 @import '@fontsource/noto-sans-devanagari/700.css';
+@import '@fontsource/noto-sans-devanagari/800.css';
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -26,8 +27,9 @@ body {
 }
 @media (min-width: 960px) { body { padding-bottom: 0; } }
 
-h1, h2, h3 { line-height: var(--lh-heading); margin: 0 0 var(--s3); text-wrap: balance; font-weight: 700; }
-h1 { font-size: var(--fs-display); }
+h1, h2, h3 { line-height: var(--lh-heading); letter-spacing: -0.005em; margin: 0 0 var(--s3); text-wrap: balance; font-weight: 700; }
+h1 { font-size: var(--fs-display); font-weight: 800; line-height: 1.25; }
+h2 { font-weight: 800; }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); font-weight: 600; }
 p { margin: 0 0 var(--s4); text-wrap: pretty; }
@@ -76,3 +78,23 @@ a:hover { color: var(--blue-press); text-decoration-thickness: 2px; }
 /* Urgent action (emergency call only). White on --red = 6.6:1 */
 .btn-danger { background: var(--red); border-color: var(--red); color: #fff; }
 .btn-danger:hover { background: #8f1c13; border-color: #8f1c13; color: #fff; text-decoration: none; }
+
+/* Section bands: full-bleed colour fields give the page rhythm */
+.band { padding-block: var(--s7); }
+.band-mist { background: var(--mist); }
+.band-deep { background: var(--deep); color: #fff; }
+.band-deep a:not(.btn) { color: #fff; }
+.band-deep .muted { color: var(--sky); }
+@media (min-width: 960px) { .band { padding-block: var(--s8); } }
+.sec-head { max-width: var(--measure); margin-bottom: var(--s5); }
+.sec-head p { color: var(--muted); margin: 0; }
+.band-deep .sec-head p { color: var(--sky); }
+
+.btn-light { background: #fff; color: var(--deep); border-color: #fff; }
+.btn-light:hover { background: var(--mist); border-color: var(--mist); color: var(--deep); text-decoration: none; }
+.btn-ghost-light { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.7); }
+.btn-ghost-light:hover { background: rgb(255 255 255 / 0.12); color: #fff; text-decoration: none; }
+
+.card { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius-card); }
+.link-arrow { font-weight: 700; text-decoration: none; }
+.link-arrow:hover { text-decoration: underline; }

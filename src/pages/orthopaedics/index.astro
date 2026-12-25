@@ -1,48 +1,68 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import DoctorCard from '../../components/DoctorCard.astro';
-import { doctorsWithOpd } from '../../data/queries';
-const ortho = (await doctorsWithOpd()).filter((d) => d.doctor.data.speciality === 'Orthopaedics');
-const cats = [
-  ['घुटना (Knee)', 'घुटने का दर्द, गठिया, ACL व मेनिस्कस चोट, घुटना प्रत्यारोपण की जानकारी'],
-  ['रीढ़ व कमर (Spine & back)', 'कमर व गर्दन दर्द, स्लिप डिस्क, साइटिका, स्पॉन्डिलोसिस'],
-  ['कंधा व बाँह (Shoulder)', 'फ्रोज़न शोल्डर, रोटेटर कफ़ चोट, कंधा उतरना, टेनिस एल्बो'],
-  ['कूल्हा (Hip & pelvis)', 'कूल्हे का दर्द, गठिया, कूल्हे का फ्रैक्चर, AVN'],
-  ['हाथ व कलाई (Hand & wrist)', 'कलाई दर्द, कार्पल टनल, ट्रिगर फ़िंगर'],
-  ['पैर व टखना (Foot & ankle)', 'एड़ी दर्द, प्लांटर फ़ैसाइटिस, मोच, फ़्लैट फ़ुट'],
-  ['फ्रैक्चर व चोट (Fractures & trauma)', 'फ्रैक्चर के प्रकार, हड्डी न जुड़ना, हादसे में प्राथमिक उपचार'],
-  ['हड्डियों की सेहत (Bone health)', 'ऑस्टियोपोरोसिस, विटामिन D, हड्डी में संक्रमण'],
-  ['खेल की चोटें (Sports injuries)', 'मांसपेशी, लिगामेंट व टेंडन की चोट और रिहैबिलिटेशन'],
-  ['बच्चों की हड्डियाँ (Paediatric)', 'क्लबफ़ुट, टेढ़े पैर, ग्रोथ प्लेट चोट'],
-  ['ऑपरेशन व रिहैबिलिटेशन', 'जोड़ प्रत्यारोपण, आर्थ्रोस्कोपी, ऑपरेशन के बाद व्यायाम'],
-];
+import ArticleCard from '../../components/ArticleCard.astro';
+import BodyFigure from '../../components/BodyFigure.astro';
+import OpdCta from '../../components/OpdCta.astro';
+import RedFlagBox from '../../components/RedFlagBox.astro';
+import { buildableArticles } from '../../data/queries';
+import { categories } from '../../data/categories';
+const arts = await buildableArticles();
+const inCat = (c: string) => arts.filter((a) => a.data.category === c || a.data.alsoIn.includes(c as never));
+const cats = categories.map((c) => ({ ...c, n: inCat(c.slug).length }));
+const featured = arts.filter((a) => a.data.featured);
+const indexable = arts.length > 0 && arts.every((a) => a.data.status === 'verified');
 ---
-<BaseLayout title="हड्डी एवं जोड़ रोग (Orthopaedics): जानकारी और विशेषज्ञ | अमर मेडिकल एजेंसी" description="हड्डी, जोड़, रीढ़ और खेल की चोटों की आसान हिंदी जानकारी, और बड़हलगंज में हड्डी रोग विशेषज्ञ का OPD।" noindex>
+<BaseLayout title="हड्डी एवं जोड़ रोग की जानकारी: घुटना, कमर, कंधा, एड़ी, फ्रैक्चर | अमर मेडिकल एजेंसी" description="घुटने का दर्द, गठिया, कमर दर्द, स्लिप डिस्क, सर्वाइकल, फ्रोज़न शोल्डर, एड़ी दर्द, मोच, फ्रैक्चर और ऑस्टियोपोरोसिस की आसान हिंदी जानकारी।" noindex={!indexable}>
   <div class="wrap">
-    <PageHeader title="हड्डी एवं जोड़ रोग (Orthopaedics)" intro="हड्डी, जोड़, मांसपेशी, लिगामेंट और रीढ़ से जुड़ी समस्याओं की जानकारी। हर लेख डॉक्टर की समीक्षा के बाद ही प्रकाशित होगा।" crumbs={[{ label: 'हड्डी रोग जानकारी' }]} />
-    <section aria-labelledby="doc-h" class="sec">
-      <h2 id="doc-h">विशेषज्ञ</h2>
-      <ul class="doc-list" role="list">{ortho.map(({ doctor, sessions }) => <li><DoctorCard doctor={doctor} sessions={sessions} /></li>)}</ul>
-    </section>
-    <section aria-labelledby="cat-h" class="sec">
-      <h2 id="cat-h">विषय</h2>
-      <p class="muted small">लेख तैयार हो रहे हैं। समीक्षा पूरी होते ही हर विषय के लेख यहाँ जुड़ेंगे।</p>
-      <ul class="cats" role="list">
-        {cats.map(([t, d]) => <li><h3>{t}</h3><p class="small muted">{d}</p><p class="small soon">लेख जल्द</p></li>)}
-      </ul>
-    </section>
-    <p><a href="/symptoms/">शरीर के हिस्से से समस्या खोजें</a></p>
+    <PageHeader title="हड्डी एवं जोड़ रोग की जानकारी" intro="हड्डी, जोड़ और रीढ़ की आम समस्याओं पर आसान हिंदी लेख। हर लेख में: छोटा जवाब, कारण, इलाज के विकल्प, घर पर देखभाल, खतरे के लक्षण और किस डॉक्टर को दिखाएँ।" crumbs={[{ label: 'हड्डी रोग जानकारी' }]} />
+    {arts.length === 0 ? (
+      <p class="lead">लेख डॉक्टर की समीक्षा के बाद यहाँ प्रकाशित होंगे। तब तक <a href="/symptoms/">शरीर के हिस्से से समस्या खोजें</a> या <a href="/opd/">OPD समय देखें</a>।</p>
+    ) : (
+      <>
+        <section aria-labelledby="cat-h" class="sec">
+          <h2 id="cat-h">विषय चुनें</h2>
+          <ul class="cats" role="list">
+            {cats.filter((c) => c.n > 0).map((c) => (
+              <li><a class="cat card" href={`/orthopaedics/${c.slug}/`}>
+                <BodyFigure region={c.region} size={48} />
+                <span><strong>{c.title}</strong><br /><span class="small muted">{c.n} लेख · {c.problems.slice(0, 2).join(', ')}</span></span>
+              </a></li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="pop-h" class="sec">
+          <h2 id="pop-h">सबसे ज़्यादा पूछी जाने वाली समस्याएँ</h2>
+          <ul class="grid3" role="list">{featured.map((a) => <li><ArticleCard article={a} /></li>)}</ul>
+        </section>
+        <section aria-labelledby="all-h" class="sec">
+          <h2 id="all-h">सभी लेख</h2>
+          <ul class="all" role="list">{arts.map((a) => <li><a href={`/orthopaedics/${a.id}/`}>{a.data.title}</a></li>)}</ul>
+        </section>
+      </>
+    )}
+    <div class="bottom">
+      <RedFlagBox compact draft={false} id="hub-flags" />
+      <OpdCta id="hub-cta" />
+    </div>
   </div>
 </BaseLayout>
 <style>
-  .sec { margin-bottom: var(--s6); }
-  .doc-list { list-style: none; padding: 0; margin: 0; max-width: 640px; }
+  .sec { margin-bottom: var(--s7); }
+  .lead { font-size: 1.125rem; margin-bottom: var(--s7); }
   .cats { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s3); }
   @media (min-width: 600px) { .cats { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 960px) { .cats { grid-template-columns: repeat(3, 1fr); } }
-  .cats li { border: 1px solid var(--rule); border-radius: var(--radius-card); padding: var(--s4); }
-  .cats h3 { margin-bottom: var(--s1); }
-  .cats p { margin: 0; }
-  .soon { color: var(--blue); font-weight: 600; margin-top: var(--s2) !important; }
+  @media (min-width: 1000px) { .cats { grid-template-columns: repeat(3, 1fr); } }
+  .cat { display: flex; gap: var(--s3); align-items: center; padding: var(--s3) var(--s4); text-decoration: none; color: inherit; height: 100%; }
+  .cat:hover { border-color: var(--blue-soft); }
+  .cat:hover strong { color: var(--blue); text-decoration: underline; }
+  .cat :global(svg) { flex: none; }
+  .grid3 { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+  @media (min-width: 640px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
+  .all { columns: 1; padding-left: 1.2em; }
+  @media (min-width: 900px) { .all { columns: 2; column-gap: var(--s7); } }
+  .all li { margin-bottom: var(--s3); break-inside: avoid; }
+  .bottom { display: grid; gap: var(--s5); margin-bottom: var(--s7); }
+  @media (min-width: 900px) { .bottom { grid-template-columns: 1fr 1fr; align-items: start; } }
 </style>

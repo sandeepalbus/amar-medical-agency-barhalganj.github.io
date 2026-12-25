@@ -10,6 +10,14 @@ const pages = [
   ['/about/', 'हमारे बारे में'], ['/editorial-policy/', 'संपादकीय नीति'], ['/medical-disclaimer/', 'चिकित्सा अस्वीकरण'],
   ['/privacy-policy/', 'गोपनीयता नीति'], ['/corrections-policy/', 'सुधार नीति'], ['/404.html', '404 पेज'],
 ];
+// v2 pages, then every built article/category page (label from its <h1>).
+pages.splice(8, 0, ['/pharmacy/', 'दवा दुकान'], ['/faq/', 'आम सवाल']);
+const orthoDir = path.join(dist, 'orthopaedics');
+const h1 = (r) => (fs.readFileSync(path.join(dist, r, 'index.html'), 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, r])[1].replace(/<[^>]+>/g, '').trim();
+const orthoPages = fs.readdirSync(orthoDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `/orthopaedics/${d.name}/`);
+const isCat = (r) => /class="band band-mist cat-hero"/.test(fs.readFileSync(path.join(dist, r, 'index.html'), 'utf8'));
+for (const r of orthoPages.filter(isCat)) pages.push([r, 'विषय: ' + h1(r)]);
+for (const r of orthoPages.filter((r) => !isCat(r))) pages.push([r, 'लेख: ' + h1(r)]);
 const pid = (r) => 'p-' + (r === '/' ? 'home' : r.replace(/\.html$/, '').replace(/^\/|\/$/g, '').replace(/\//g, '-'));
 const read = (r) => fs.readFileSync(path.join(dist, r.endsWith('.html') ? r : path.join(r, 'index.html')), 'utf8');
 const known = new Set(pages.map(([r]) => r));
@@ -37,7 +45,7 @@ const pick = (html, re) => (html.match(re) || [, ''])[1];
 const header = rewrite(pick(home, /(<header class="hd"[\s\S]*?<\/header>)/));
 const footer = rewrite(pick(home, /(<footer class="ft"[\s\S]*?<\/footer>)/));
 const actionbar = rewrite(pick(home, /(<nav class="mab"[\s\S]*?<\/nav>)/));
-const mains = pages.map(([r]) => rewrite(pick(read(r), /<main id="main" tabindex="-1">([\s\S]*?)<\/main>/)));
+const mains = pages.map(([r]) => rewrite(pick(read(r), /<main id="main" tabindex="-1">([\s\S]*?)<\/main>/)).replace(/<script[^>]*\ssrc="[^"]*"[^>]*><\/script>/g, ''));
 // ids used on more than one page get a per-page suffix (aria-labelledby updated too)
 const seen = new Map();
 mains.forEach((m) => new Set([...m.matchAll(/\sid="([^"]+)"/g)].map((x) => x[1])).forEach((id) => seen.set(id, (seen.get(id) || 0) + 1)));
@@ -45,7 +53,7 @@ const shared = [...seen].filter(([, n]) => n > 1).map(([id]) => id);
 const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const sections = pages.map(([r, label], i) => {
   let main = mains[i];
-  for (const id of shared) main = main.replace(new RegExp(`(id|aria-labelledby)="${esc(id)}"`, 'g'), `$1="${id}--${pid(r)}"`);
+  for (const id of shared) main = main.replace(new RegExp(`(id|aria-labelledby)="${esc(id)}"`, 'g'), `$1="${id}--${pid(r)}"`).replace(new RegExp(`href="#${esc(id)}"`, 'g'), `href="#${id}--${pid(r)}"`);
   const noindex = /<meta name="robots" content="noindex/.test(read(r));
   return `<section class="pg" id="${pid(r)}" aria-label="${label}">
   <p class="pv-url"><span>पेज: <code>${r}</code></span>${noindex ? '<span class="pv-ni">Google में नहीं दिखेगा (समीक्षा बाकी)</span>' : '<span class="pv-ok">Google में दिखेगा</span>'}</p>
@@ -81,7 +89,7 @@ const out = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>पूर्वावलोकन: अमर मेडिकल एजेंसी वेबसाइट (सभी पेज)</title>
-<meta name="claude:search" content="Review preview of a Hindi-first, mobile-first website for a pharmacy and an orthopaedic doctor's OPD. Pick any of its 14 pages from an index: home, OPD timings, doctor profile, symptom finder by body area, emergency guidance, contact and policies. Blue-and-white clinic style with a printed OPD slip.">
+<meta name="claude:search" content="Review preview of a Hindi-first, mobile-first website for a pharmacy and an orthopaedic doctor's OPD. Pick any page from an index: home, OPD timings, doctor profile, pharmacy, FAQ, symptom finder, 14 Hindi orthopaedic articles with illustrations, topic pages, emergency guidance, contact and policies. Blue-and-white clinic style with a printed OPD slip.">
 <style>${allCss}\n${previewCss}</style>
 </head>
 <body>

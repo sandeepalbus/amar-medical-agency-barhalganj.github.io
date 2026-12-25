@@ -1,37 +1,38 @@
 ---
-// Tiny front-view pictogram with the relevant body region marked. Decorative; the tile label carries meaning.
+// Front-view body silhouette with the relevant region highlighted. Decorative: the tile label carries meaning.
 export type Region = 'knee' | 'back' | 'neck-shoulder' | 'hip' | 'hand-wrist' | 'foot-ankle' | 'fracture' | 'child';
 interface Props { region: Region; size?: number }
-const { region, size = 56 } = Astro.props;
+const { region, size = 64 } = Astro.props;
 const marks: Record<Region, [number, number][]> = {
-  knee: [[15.6, 58], [24.4, 58]],
-  back: [[20, 34]],
-  'neck-shoulder': [[20, 13.5], [13, 17]],
-  hip: [[15, 41], [25, 41]],
-  'hand-wrist': [[7.5, 44], [32.5, 44]],
-  'foot-ankle': [[15, 75], [25, 75]],
-  fracture: [[10, 31]],
+  knee: [[24.5, 90], [35.5, 90]],
+  back: [[30, 50]],
+  'neck-shoulder': [[30, 19.5], [15.5, 26]],
+  hip: [[23, 63], [37, 63]],
+  'hand-wrist': [[10.5, 57], [49.5, 57]],
+  'foot-ankle': [[24, 112], [36, 112]],
+  fracture: [[12.5, 45]],
   child: [],
 };
-const scale = region === 'child' ? 0.72 : 1;
+const body = 'M26 18 L34 18 L35 22 Q44 23 47 28 L52 54 Q53 58 50 59 L48 59 L43 34 L42 34 L42 58 Q42 62 41 66 L40 112 Q40 116 36 116 L34 116 L31 68 L29 68 L26 116 L24 116 Q20 116 20 112 L19 66 Q18 62 18 58 L18 34 L17 34 L12 59 L10 59 Q7 58 8 54 L13 28 Q16 23 25 22 Z';
+const child = region === 'child';
 ---
-<svg class="bf" viewBox="0 0 40 80" width={size / 2} height={size} aria-hidden="true" focusable="false">
-  <g transform={`translate(${20 - 20 * scale} ${80 - 80 * scale}) scale(${scale})`} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.38">
-    <circle cx="20" cy="6.5" r="4.5" stroke-width="2.4" />
-    <path d="M13 16 Q20 13.5 27 16 L26 40 L14 40 Z" stroke-width="2.4" />
-    <path d="M13 17 L7.5 44" /><path d="M27 17 L32.5 44" />
-    <path d="M16 41 L15 76" /><path d="M24 41 L25 76" />
+<svg class="bf" viewBox="0 0 60 120" width={size / 2} height={size} aria-hidden="true" focusable="false">
+  <g transform={child ? 'translate(12 33) scale(0.72)' : undefined}>
+    <circle cx="30" cy="9.5" r="7.5" class="bf-body" />
+    <path d={body} class="bf-body" />
   </g>
-  {region === 'child' && (
-    <g fill="none" stroke="currentColor" stroke-width="2" opacity="0.38">
-      <path d="M34 4 v14 M30 8 l4-4 4 4" />
-    </g>
+  {child && (
+    <g class="bf-adult" opacity="0.35"><circle cx="49" cy="9.5" r="4.5" /><path d="M46 15 h6 l3 20 h-3 l-1 30 h-5 l-1-30 h-3 z" /></g>
   )}
+  {child && <circle cx="30" cy="85" r="9" class="bf-glow" />}
   {marks[region].map(([x, y]) => (
-    <circle cx={x} cy={y} r="4" class="bf-mark" />
+    <g><circle cx={x} cy={y} r="8" class="bf-glow" /><circle cx={x} cy={y} r="3.6" class="bf-dot" /></g>
   ))}
 </svg>
 <style>
-  .bf { flex: none; color: var(--ink); }
-  .bf-mark { fill: var(--blue); stroke: var(--paper); stroke-width: 1.5; }
+  .bf { flex: none; }
+  .bf-body { fill: #c9d9ec; }
+  .bf-adult { fill: #c9d9ec; }
+  .bf-glow { fill: var(--blue-soft); opacity: 0.28; }
+  .bf-dot { fill: var(--blue); stroke: #fff; stroke-width: 1.4; }
 </style>

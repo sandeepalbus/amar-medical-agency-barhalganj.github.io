@@ -1,70 +1,221 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OpdCard from '../components/OpdCard.astro';
-import DoctorCard from '../components/DoctorCard.astro';
+import OpdLive from '../components/OpdLive.astro';
 import RegionTile from '../components/RegionTile.astro';
 import RedFlagBox from '../components/RedFlagBox.astro';
 import VenueCard from '../components/VenueCard.astro';
-import { doctorsWithOpd, allVenues } from '../data/queries';
+import ArticleCard from '../components/ArticleCard.astro';
+import Icon from '../components/Icon.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { doctorsWithOpd, allVenues, buildableArticles } from '../data/queries';
 import { regions } from '../data/regions';
-import { site } from '../data/site';
+import { site, telHref, waHref } from '../data/site';
+import { daysLabel, time12 } from '../data/format';
+import { pharmacyServices } from '../data/pharmacy';
+import { homeFaq } from '../data/faq';
 
 const list = await doctorsWithOpd();
 const featured = list.find((d) => d.doctor.id === 'dr-avinash-singh') ?? list[0];
+const doc = featured?.doctor.data;
 const venues = await allVenues();
+const articles = await buildableArticles();
+const picks = articles.filter((a) => a.data.featured).slice(0, 6);
+const brx = featured?.sessions.find((s) => s.data.areaHi === site.townHi);
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <BaseLayout
-  title="अमर मेडिकल एजेंसी, बड़हलगंज | हड्डी रोग OPD, डॉक्टर और स्वास्थ्य जानकारी"
-  description="बड़हलगंज (गोरखपुर) के कॉलेज तिराहा पर डॉ. अविनाश सिंह (MBBS, MS Orthopaedics) का हड्डी रोग OPD हर रविवार 10:30 AM–6:00 PM। OPD समय, पता, कॉल और रास्ता।"
+  title="अमर मेडिकल एजेंसी, बड़हलगंज | हड्डी रोग विशेषज्ञ OPD और दवा दुकान"
+  description="बड़हलगंज (गोरखपुर), कॉलेज तिराहा: हर रविवार 10:30 AM–6:00 PM डॉ. अविनाश सिंह (MS Orthopaedics) का हड्डी एवं जोड़ रोग OPD, और अमर मेडिकल एजेंसी दवा दुकान। कॉल व WhatsApp: 88875 27372।"
 >
-  <section class="wrap hero" aria-labelledby="hero-h">
-    <div class="hero-text">
-      <h1 id="hero-h">डॉक्टर, OPD और स्वास्थ्य की सही जानकारी</h1>
-      <p class="lead">{site.townHi} के कॉलेज तिराहा पर हड्डी रोग विशेषज्ञ का OPD और {site.nameHi} की दवा दुकान। समय, पता और संपर्क, सब एक जगह।</p>
+  <!-- 1. Hero: who, when, where, one tap -->
+  <section class="band band-deep hero" aria-labelledby="hero-h">
+    <div class="wrap hero-in">
+      <div class="hero-text">
+        <p class="eyebrow">कॉलेज तिराहा, {site.townHi} · गोरखपुर</p>
+        <h1 id="hero-h">हड्डी, जोड़ और रीढ़ के दर्द के लिए विशेषज्ञ परामर्श, हर रविवार {site.townHi} में</h1>
+        {doc && <p class="lead">{doc.nameHi}, {doc.qualifications.join(', ')}। {brx && <>{site.nameHi} पर <strong>{daysLabel(brx.data.days)}, {time12(brx.data.start)}–{time12(brx.data.end)}</strong>।</>} सोमवार से शनिवार गोरखपुर क्लिनिक में।</p>}
+        <div class="hero-btns">
+          <a class="btn btn-light" href={telHref}><Icon name="phone" /> कॉल करें <span class="nums">{site.phone.display}</span></a>
+          {site.phone.whatsapp && <a class="btn btn-ghost-light" href={waHref} rel="noopener"><Icon name="message-circle" /> WhatsApp करें</a>}
+        </div>
+        {featured && <OpdLive sessions={featured.sessions} tone="dark" />}
+      </div>
+      {featured && <div class="hero-slip"><OpdCard doctor={featured.doctor} sessions={featured.sessions} /></div>}
     </div>
-    {featured && <OpdCard doctor={featured.doctor} sessions={featured.sessions} />}
   </section>
 
-  <section class="wrap sec" aria-labelledby="regions-h">
-    <h2 id="regions-h">कहाँ तकलीफ़ है?</h2>
-    <p class="muted">हिस्सा चुनें: आम समस्याएँ, कब तुरंत डॉक्टर को दिखाएँ और किस डॉक्टर से मिलें, यह जानकारी मिलेगी।</p>
-    <div class="grid-regions">
-      {regions.map((r) => <RegionTile href={`/symptoms/#${r.region}`} label={r.label} hint={r.hint} region={r.region} />)}
+  <!-- 2. Facts strip: only verifiable facts -->
+  {doc && (
+    <section class="facts-band" aria-label="मुख्य जानकारी">
+      <ul class="wrap facts" role="list">
+        <li><Icon name="graduation-cap" size={22} /><span><strong>MS (Orthopaedics)</strong><br />हड्डी एवं जोड़ रोग विशेषज्ञ</span></li>
+        {doc.designation && <li><Icon name="building-2" size={22} /><span><strong>{doc.designation.split(',')[0]}</strong><br />{doc.institution}</span></li>}
+        <li><Icon name="map-pin" size={22} /><span><strong>2 जगह OPD</strong><br />{site.townHi} (रविवार) · गोरखपुर (सोम–शनि)</span></li>
+        <li><Icon name="pill" size={22} /><span><strong>दवा दुकान उसी जगह</strong><br />पर्ची की दवाएँ और ज़रूरी सामान</span></li>
+      </ul>
+    </section>
+  )}
+
+  <!-- 3. Problems -->
+  <section class="band" aria-labelledby="prob-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="prob-h">किस तकलीफ़ के लिए आए हैं?</h2>
+        <p class="muted">आम समस्याओं की आसान हिंदी जानकारी: कारण, घर पर देखभाल, कब तुरंत डॉक्टर को दिखाएँ।</p>
+      </div>
+      {picks.length > 0 && (
+        <>
+          <ul class="grid3" role="list">{picks.map((a) => <li><ArticleCard article={a} /></li>)}</ul>
+          <p class="more"><a class="link-arrow" href="/orthopaedics/">सभी {articles.length} लेख और विषय देखें →</a></p>
+        </>
+      )}
+      <h3 class="sub">या शरीर का हिस्सा चुनें</h3>
+      <div class="grid-regions">
+        {regions.map((r) => <RegionTile href={`/symptoms/#${r.region}`} label={r.label} hint={r.hint} region={r.region} />)}
+      </div>
     </div>
   </section>
 
-  <section class="wrap sec">
-    <RedFlagBox compact id="home-flags" />
-    <p class="small"><a href="/emergency/">इमरजेंसी में क्या करें: पूरी जानकारी</a></p>
-  </section>
-
-  <section class="wrap sec" aria-labelledby="docs-h">
-    <h2 id="docs-h">हमारे डॉक्टर</h2>
-    <ul class="doc-list" role="list">
-      {list.map(({ doctor, sessions }) => <li><DoctorCard doctor={doctor} sessions={sessions} /></li>)}
-    </ul>
-    <p class="small muted">नए डॉक्टरों की जानकारी उनकी डिग्री और OPD समय की पुष्टि के बाद ही जोड़ी जाती है।</p>
-  </section>
-
-  <section class="wrap sec" aria-labelledby="reach-h">
-    <h2 id="reach-h">कैसे पहुँचें</h2>
-    <div class="venues">
-      {venues.map((v) => <VenueCard venue={v} />)}
+  <!-- 4. How a visit works -->
+  <section class="band band-mist" aria-labelledby="visit-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="visit-h">OPD में दिखाना: 3 आसान कदम</h2></div>
+      <ol class="steps" role="list">
+        <li class="card"><span class="step-n" aria-hidden="true">1</span><h3>कॉल या WhatsApp करें</h3><p>OPD का दिन पक्का करें और फ़ीस व नंबर (टोकन) की जानकारी लें: <a href={telHref} class="nums">{site.phone.display}</a></p></li>
+        <li class="card"><span class="step-n" aria-hidden="true">2</span><h3>पुराने कागज़ साथ लाएँ</h3><p>पुरानी पर्चियाँ, X-ray, MRI या जाँच रिपोर्ट, और चल रही दवाओं के पत्ते।</p></li>
+        <li class="card"><span class="step-n" aria-hidden="true">3</span><h3>जाँच और सलाह</h3><p>डॉक्टर आपकी तकलीफ़ सुनकर जाँच करेंगे, और ज़रूरत हो तो टेस्ट या आगे के इलाज की सलाह देंगे।</p></li>
+      </ol>
     </div>
-    <p class="small muted">{site.storeHours ? `दवा दुकान का समय: ${site.storeHours}।` : ''} दवा दुकान का समय और डॉक्टर का OPD समय अलग-अलग हैं।</p>
   </section>
+
+  <!-- 5. Doctor -->
+  {featured && doc && (
+    <section class="band" aria-labelledby="doc-h">
+      <div class="wrap doc">
+        <div class="doc-id">
+          <div class="mono" aria-hidden="true">{doc.name.replace(/^Dr\.?\s*/, '').split(/\s+/).map((w) => w[0]).join('')}</div>
+          <div>
+            <p class="eyebrow-dark">हमारे विशेषज्ञ</p>
+            <h2 id="doc-h">{doc.nameHi}</h2>
+            <p class="muted">{doc.qualifications.join(', ')} · {doc.specialityHi}<br />{doc.designation}, {doc.institution}</p>
+          </div>
+        </div>
+        <div class="doc-body">
+          <h3>किन समस्याओं में विशेष अनुभव</h3>
+          <ul class="chips" role="list">{doc.interestsHi.map((i) => <li>{i}</li>)}</ul>
+          <h3>पढ़ाई और अनुभव</h3>
+          <ul class="ticks">
+            {doc.education.map((e) => <li><strong>{e.degree}</strong>: {e.institution}</li>)}
+            <li>घुटने की ACL रिकंस्ट्रक्शन और मेनिस्कस रिपेयर पर शोध-अध्ययन</li>
+          </ul>
+          <a class="btn btn-secondary" href={`/doctors/${featured.doctor.id}/`}>पूरी प्रोफ़ाइल देखें</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 6. Emergency -->
+  <section class="band band-tight" aria-label="इमरजेंसी">
+    <div class="wrap">
+      <RedFlagBox compact draft={false} id="home-flags" />
+      <p class="small"><a href="/emergency/">इमरजेंसी में क्या करें: पूरी जानकारी</a></p>
+    </div>
+  </section>
+
+  <!-- 7. Pharmacy -->
+  <section class="band band-mist" aria-labelledby="ph-h">
+    <div class="wrap ph">
+      <div>
+        <p class="eyebrow-dark">उसी जगह, कॉलेज तिराहा पर</p>
+        <h2 id="ph-h">{site.nameHi}: दवा दुकान</h2>
+        <p class="muted">डॉक्टर की पर्ची की दवाएँ, रोज़ की ज़रूरत का स्वास्थ्य सामान, और दवा उपलब्ध न हो तो मँगवाने में मदद।</p>
+        <a class="link-arrow" href="/pharmacy/">दवा दुकान की पूरी जानकारी →</a>
+      </div>
+      <ul class="ph-list" role="list">
+        {pharmacyServices.map((s) => <li class="card"><Icon name={s.icon} size={24} /><span><strong>{s.title}</strong><br /><span class="small muted">{s.short}</span></span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="band" aria-labelledby="faq-h">
+    <div class="wrap faq">
+      <div class="sec-head"><h2 id="faq-h">अक्सर पूछे जाने वाले सवाल</h2></div>
+      {homeFaq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      <p class="more"><a class="link-arrow" href="/faq/">सभी सवाल →</a></p>
+    </div>
+  </section>
+
+  <!-- 9. Location -->
+  <section class="band band-mist" aria-labelledby="reach-h">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="reach-h">कैसे पहुँचें</h2></div>
+      <div class="venues">{venues.map((v) => <VenueCard venue={v} doctorName={doc?.nameHi} />)}</div>
+      <p class="small muted">दवा दुकान का समय और डॉक्टर का OPD समय अलग-अलग हैं।{site.storeHours ? ` दुकान: ${site.storeHours}।` : ' दुकान का समय जानने के लिए कॉल करें।'}</p>
+    </div>
+  </section>
+  <JsonLd data={faqLd} />
 </BaseLayout>
 
 <style>
-  .hero { display: grid; gap: var(--s5); padding-block: var(--s5) var(--s6); }
-  .lead { font-size: 1.0625rem; color: var(--muted); margin: 0; }
-  @media (min-width: 960px) { .hero { grid-template-columns: 1fr 1.05fr; align-items: center; gap: var(--s7); padding-block: var(--s7); } .lead { font-size: 1.25rem; } }
-  .sec { padding-block: var(--s5); }
-  .grid-regions { display: grid; gap: var(--s3); margin-top: var(--s4); }
+  .hero { padding-block: var(--s6) var(--s7); }
+  .hero-in { display: grid; gap: var(--s6); }
+  @media (min-width: 1000px) { .hero-in { grid-template-columns: 1.1fr 1fr; align-items: center; gap: var(--s8); } .hero { padding-block: var(--s8); } }
+  .eyebrow { color: var(--sky); font-weight: 700; margin: 0 0 var(--s2); font-size: var(--fs-small); letter-spacing: .02em; }
+  .hero h1 { color: #fff; margin-bottom: var(--s4); }
+  .lead { color: #e3edf9; font-size: 1.0625rem; margin-bottom: var(--s5); }
+  .lead strong { color: #fff; }
+  @media (min-width: 960px) { .lead { font-size: 1.1875rem; } }
+  .hero-btns { display: grid; gap: var(--s3); margin-bottom: var(--s4); }
+  @media (min-width: 560px) { .hero-btns { display: flex; flex-wrap: wrap; } }
+  .hero-slip { color: var(--ink); }
+  .hero-slip :global(a:not(.btn)) { color: var(--blue); }
+  .hero-slip > :global(*) { box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .5); }
+  .facts-band { background: var(--deep-2); color: #fff; }
+  .facts { list-style: none; margin: 0 auto; padding-block: var(--s5); display: grid; gap: var(--s4); }
+  @media (min-width: 640px) { .facts { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1040px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+  .facts li { display: flex; gap: var(--s3); align-items: flex-start; font-size: var(--fs-small); color: var(--sky); line-height: 1.5; }
+  .facts strong { color: #fff; font-size: 1rem; }
+  .facts :global(svg) { flex: none; color: var(--sky); margin-top: 2px; }
+  .grid3 { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+  @media (min-width: 640px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
+  .more { margin: var(--s4) 0 0; }
+  .sub { margin: var(--s7) 0 var(--s3); }
+  .grid-regions { display: grid; gap: var(--s3); }
   @media (min-width: 600px) { .grid-regions { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 960px) { .grid-regions { grid-template-columns: repeat(4, 1fr); } }
-  .doc-list { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; gap: var(--s3); }
-  @media (min-width: 960px) { .doc-list { grid-template-columns: 1fr 1fr; } }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+  @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .steps li { padding: var(--s5); }
+  .steps h3 { margin: var(--s3) 0 var(--s2); }
+  .steps p { margin: 0; color: var(--muted); }
+  .step-n { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; }
+  .doc { display: grid; gap: var(--s6); }
+  @media (min-width: 960px) { .doc { grid-template-columns: 1fr 1.2fr; align-items: start; } }
+  .doc-id { display: flex; gap: var(--s4); align-items: flex-start; }
+  .doc-id h2 { margin: 0 0 var(--s2); }
+  .mono { flex: none; width: 96px; height: 96px; border-radius: 24px; background: var(--deep); color: #fff; display: grid; place-items: center; font-size: 2rem; font-weight: 800; }
+  .eyebrow-dark { color: var(--blue); font-weight: 700; font-size: var(--fs-small); margin: 0 0 var(--s1); }
+  .doc-body h3 { margin: 0 0 var(--s3); }
+  .chips { list-style: none; padding: 0; margin: 0 0 var(--s5); display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .chips li { background: var(--mist); color: var(--ink); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: var(--fs-small); }
+  .ticks { padding-left: 1.2em; margin-bottom: var(--s5); }
+  .ticks li { margin-bottom: var(--s2); }
+  .band-tight { padding-block: var(--s5); }
+  .ph { display: grid; gap: var(--s5); }
+  @media (min-width: 960px) { .ph { grid-template-columns: 1fr 1.3fr; align-items: center; } }
+  .ph h2 { margin-bottom: var(--s2); }
+  .ph-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
+  @media (min-width: 600px) { .ph-list { grid-template-columns: 1fr 1fr; } }
+  .ph-list li { display: flex; gap: var(--s3); align-items: flex-start; padding: var(--s4); }
+  .ph-list :global(svg) { flex: none; color: var(--blue); }
+  .faq > * { max-width: 800px; }
+  .faq details { border-bottom: 1px solid var(--rule); }
+  .faq summary { cursor: pointer; font-weight: 700; padding: var(--s3) 0; min-height: 44px; margin-left: 1.1em; }
+  .faq details p { margin: 0 0 var(--s4); color: var(--muted); }
   .venues { display: grid; gap: var(--s4); margin-bottom: var(--s3); }
   @media (min-width: 960px) { .venues { grid-template-columns: 1fr 1fr; } }
 </style>

@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { moreFaq } from '../../data/faq';
+import { site, telHref } from '../../data/site';
+const all = moreFaq.flatMap((g) => g.items);
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: all.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<BaseLayout title="आम सवाल: OPD समय, फ़ीस, दवा दुकान, होम डिलीवरी | अमर मेडिकल एजेंसी, बड़हलगंज" description="बड़हलगंज में हड्डी रोग OPD का समय, नंबर और फ़ीस की जानकारी, गोरखपुर क्लिनिक का पता, दवा दुकान और होम डिलीवरी से जुड़े आम सवाल।">
+  <div class="wrap faqp">
+    <PageHeader title="आम सवाल" intro="जवाब न मिले तो सीधे पूछें:" crumbs={[{ label: 'आम सवाल' }]} />
+    <p class="call"><a class="btn btn-primary" href={telHref}>कॉल / WhatsApp: <span class="nums">{site.phone.display}</span></a></p>
+    {moreFaq.map((g, gi) => (
+      <section aria-labelledby={`g${gi}`}>
+        <h2 id={`g${gi}`}>{g.group}</h2>
+        {g.items.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </section>
+    ))}
+  </div>
+  <JsonLd data={ld} />
+</BaseLayout>
+<style>
+  .faqp { max-width: 800px; padding-bottom: var(--s7); }
+  .call { margin-bottom: var(--s6); }
+  section { margin-bottom: var(--s6); }
+  details { border-bottom: 1px solid var(--rule); }
+  summary { cursor: pointer; font-weight: 700; padding: var(--s3) 0; min-height: 44px; margin-left: 1.1em; }
+  details p { margin: 0 0 var(--s4); color: var(--muted); }
+</style>

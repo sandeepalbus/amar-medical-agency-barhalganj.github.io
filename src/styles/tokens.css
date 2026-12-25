@@ -5,6 +5,9 @@
   --blue: #1d4f91;       /* primary actions, links: 8.1:1 */
   --blue-soft: #2b6cc4;  /* focus ring, large text, icons only */
   --blue-press: #163d70;
+  --deep: #10335f;       /* hero / brand band; white text 12.4:1 */
+  --deep-2: #0b2748;
+  --sky: #cfe0f5;        /* light text on deep (9.9:1 on --deep) */
   --mist: #eef4fb;       /* section surfaces, OPD slip */
   --paper: #ffffff;
   --muted: #4a5d73;      /* secondary text: 6.8:1 */
@@ -18,8 +21,8 @@
 
   /* Type */
   --font: 'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif;
-  --fs-display: 1.75rem; /* 28px */
-  --fs-h2: 1.375rem;     /* 22px */
+  --fs-display: 2rem;    /* 32px */
+  --fs-h2: 1.5rem;       /* 24px */
   --fs-h3: 1.1875rem;    /* 19px */
   --fs-body: 1.125rem;   /* 18px */
   --fs-small: 0.9375rem; /* 15px */
@@ -45,8 +48,8 @@
 
 @media (min-width: 960px) {
   :root {
-    --fs-display: 2.5rem;
-    --fs-h2: 1.75rem;
+    --fs-display: 3rem;
+    --fs-h2: 2rem;
     --fs-h3: 1.3125rem;
     --fs-time: 1.625rem;
     --gutter: var(--s6);

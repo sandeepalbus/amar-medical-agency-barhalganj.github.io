@@ -11,7 +11,8 @@
     "check:a11y": "node scripts/check-a11y.cjs",
     "check:site": "node scripts/check-site.cjs",
     "check:journeys": "node scripts/check-journeys.cjs",
-    "preview:file": "node scripts/build-preview.cjs"
+    "preview:file": "INCLUDE_DRAFTS=1 astro build && node scripts/build-preview.cjs",
+    "build:review": "INCLUDE_DRAFTS=1 astro build"
   },
   "dependencies": {
     "@fontsource/noto-sans-devanagari": "6.0.0",
