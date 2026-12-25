@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "check:a11y": "node scripts/check-a11y.cjs"
+    "check:a11y": "node scripts/check-a11y.cjs",
+    "check:site": "node scripts/check-site.cjs",
+    "check:journeys": "node scripts/check-journeys.cjs"
   },
   "dependencies": {
     "@fontsource/noto-sans-devanagari": "6.0.0",

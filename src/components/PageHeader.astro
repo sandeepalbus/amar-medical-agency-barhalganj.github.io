@@ -1,0 +1,21 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import JsonLd from './JsonLd.astro';
+interface Props { title: string; intro?: string; crumbs: { label: string; href?: string }[] }
+const { title, intro, crumbs } = Astro.props;
+const all = [{ label: 'होम', href: '/' }, ...crumbs];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: all.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, ...(c.href ? { item: new URL(c.href, Astro.site).href } : {}) })),
+};
+---
+<div class="ph">
+  <Breadcrumbs items={all} />
+  <h1>{title}</h1>
+  {intro && <p class="ph-intro">{intro}</p>}
+  <JsonLd data={ld} />
+</div>
+<style>
+  .ph { padding-top: var(--s4); margin-bottom: var(--s5); }
+  .ph-intro { font-size: 1.0625rem; color: var(--muted); max-width: var(--measure); }
+</style>

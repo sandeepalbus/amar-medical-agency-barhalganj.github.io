@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import OpdCard from '../../components/OpdCard.astro';
+import RedFlagBox from '../../components/RedFlagBox.astro';
+import { doctorsWithOpd } from '../../data/queries';
+const list = (await doctorsWithOpd()).filter((d) => d.sessions.length > 0);
+---
+<BaseLayout title="OPD समय: डॉक्टरों के परामर्श का दिन और समय | अमर मेडिकल एजेंसी" description="बड़हलगंज और गोरखपुर में डॉ. अविनाश सिंह (हड्डी रोग) के OPD का दिन, समय और पता। हर समय की पुष्टि की तारीख़ के साथ।">
+  <div class="wrap">
+    <PageHeader title="OPD समय" intro="हर डॉक्टर का OPD दिन, समय और जगह। समय बदल सकता है, इसलिए दूर से आ रहे हों तो निकलने से पहले एक बार कॉल कर लें।" crumbs={[{ label: 'OPD समय' }]} />
+    <div class="list">
+      {list.map(({ doctor, sessions }) => <OpdCard doctor={doctor} sessions={sessions} />)}
+    </div>
+    <h2 class="h-how">OPD में दिखाने के लिए</h2>
+    <ul class="how measure">
+      <li>पुरानी पर्चियाँ, X-ray, MRI या जाँच रिपोर्ट साथ लाएँ।</li>
+      <li>जो दवाएँ अभी चल रही हैं, उनकी सूची या पत्ते साथ रखें।</li>
+      <li>नंबर या अपॉइंटमेंट की जानकारी के लिए ऊपर दिए नंबर पर कॉल या WhatsApp करें।</li>
+    </ul>
+    <RedFlagBox compact id="opd-flags" />
+  </div>
+</BaseLayout>
+<style>
+  .list { display: grid; gap: var(--s5); max-width: 640px; }
+  .h-how { margin-top: var(--s6); }
+  .how { padding-left: 1.2em; margin-bottom: var(--s5); }
+  .how li { margin-bottom: var(--s2); }
+</style>

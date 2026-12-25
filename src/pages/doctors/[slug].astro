@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import OpdCard from '../../components/OpdCard.astro';
+import DraftNotice from '../../components/DraftNotice.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { doctorsWithOpd } from '../../data/queries';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('doctors', (d) => d.data.status !== 'retired');
+  return docs.map((d) => ({ params: { slug: d.id } }));
+}
+const { slug } = Astro.params;
+const entry = (await doctorsWithOpd()).find((x) => x.doctor.id === slug)!;
+const { doctor, sessions } = entry;
+const d = doctor.data;
+const verified = d.status === 'verified';
+const initials = d.name.replace(/^Dr\.?\s*/, '').split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
+const ym = (s: string | null) => {
+  if (!s) return 'अब तक';
+  const [y, m] = s.split('-').map(Number);
+  return new Intl.DateTimeFormat('hi-IN', { month: 'short', year: 'numeric' }).format(new Date(y, m - 1, 1));
+};
+const assessed = ['घुटने, कमर, गर्दन और कंधे का दर्द', 'चोट, मोच और फ्रैक्चर', 'खेल में लगी लिगामेंट या मेनिस्कस चोट', 'जोड़ों की घिसावट (गठिया)', 'पुराने फ्रैक्चर जो ठीक से नहीं जुड़े'];
+const ld = verified ? {
+  '@context': 'https://schema.org', '@type': 'Physician', name: d.name, medicalSpecialty: 'https://schema.org/Musculoskeletal',
+  url: new URL(Astro.url.pathname, Astro.site).href,
+} : null;
+---
+<BaseLayout
+  title={`${d.nameHi} (${d.name}): ${d.specialityHi}, ${d.qualifications.join(', ')} | OPD समय`}
+  description={`${d.name}, ${d.qualifications.join(', ')}। ${d.specialityHi} विशेषज्ञ। बड़हलगंज और गोरखपुर में OPD का दिन, समय और पता।`}
+  noindex={!verified}
+>
+  <div class="wrap">
+    <PageHeader title={d.nameHi} crumbs={[{ label: 'डॉक्टर', href: '/doctors/' }, { label: d.nameHi }]} />
+    {!verified && <DraftNotice text="यह प्रोफ़ाइल डॉक्टर की अंतिम पुष्टि के लिए भेजी गई है। पुष्टि से पहले यह सर्च इंजन में नहीं दिखेगी।" />}
+
+    <div class="top">
+      <div class="id">
+        {d.photo ? <Image src={d.photo} alt={`${d.name}, ${d.speciality}`} width={160} height={160} class="photo" loading="eager" /> : <span class="photo mono" aria-hidden="true" lang="en">{initials}</span>}
+        <div>
+          <p class="spec">{d.specialityHi} <span lang="en">({d.speciality})</span></p>
+          <p class="quals" lang="en">{d.qualifications.join(', ')}</p>
+          {d.designation && <p class="desig" lang="en">{d.designation}, {d.institution}</p>}
+          {d.registration?.display && <p class="small muted" lang="en">{d.registration.council}: {d.registration.number}</p>}
+        </div>
+      </div>
+      <OpdCard doctor={doctor} sessions={sessions} headingLevel="h2" showProfileLink={false} compact />
+    </div>
+
+    <div class="cols">
+      <section aria-labelledby="int-h">
+        <h2 id="int-h">रुचि के क्षेत्र</h2>
+        <ul>{d.interestsHi.map((i) => <li>{i}</li>)}</ul>
+        <p class="small muted">OPD में परामर्श (consultation) होता है। ऑपरेशन की ज़रूरत हो तो डॉक्टर जगह और प्रक्रिया अलग से बताएँगे।</p>
+      </section>
+      <section aria-labelledby="ass-h">
+        <h2 id="ass-h">किन समस्याओं में परामर्श ले सकते हैं</h2>
+        <ul>{assessed.map((a) => <li>{a}</li>)}</ul>
+        <p class="small muted">यह सामान्य सूची है। हर समस्या में जाँच के बाद ही इलाज तय होता है।</p>
+      </section>
+      <section aria-labelledby="edu-h">
+        <h2 id="edu-h">शिक्षा</h2>
+        <ul class="tl" role="list">{d.education.map((e) => <li><strong lang="en">{e.degree}</strong><span lang="en">{e.institution}</span><span class="small muted nums">{e.years}</span></li>)}</ul>
+      </section>
+      <section aria-labelledby="exp-h">
+        <h2 id="exp-h">कार्य अनुभव</h2>
+        <ul class="tl" role="list">{d.timeline.map((t) => <li><strong lang="en">{t.role}</strong><span lang="en">{t.org}</span><span class="small muted nums">{ym(t.from)} – {ym(t.to)}</span></li>)}</ul>
+      </section>
+      {d.research.length > 0 && (
+        <section aria-labelledby="res-h">
+          <h2 id="res-h">शोध कार्य (Research work)</h2>
+          <ul lang="en">{d.research.map((r) => <li>{r.title}{r.citation && <span class="small muted"> {r.citation}</span>}</li>)}</ul>
+        </section>
+      )}
+      {d.academic.length > 0 && (
+        <section aria-labelledby="aca-h">
+          <h2 id="aca-h">शैक्षणिक गतिविधियाँ</h2>
+          <ul lang="en">{d.academic.map((a) => <li>{a}</li>)}</ul>
+        </section>
+      )}
+    </div>
+    <p class="small muted src">स्रोत: डॉक्टर का CV। कोई जानकारी गलत लगे तो <a href="/corrections-policy/">हमें बताएँ</a>।</p>
+  </div>
+  {ld && <JsonLd data={ld} />}
+</BaseLayout>
+<style>
+  .top { display: grid; gap: var(--s5); margin-bottom: var(--s6); }
+  @media (min-width: 960px) { .top { grid-template-columns: 1fr 1.1fr; align-items: start; } }
+  .id { display: flex; gap: var(--s4); align-items: flex-start; }
+  .photo { flex: none; width: 112px; height: 112px; border-radius: var(--radius-card); object-fit: cover; }
+  .mono { display: grid; place-items: center; background: var(--mist); color: var(--blue); font-weight: 700; font-size: 2.25rem; border: 1px solid var(--rule); }
+  .spec { font-weight: 700; color: var(--blue); margin-bottom: var(--s1); }
+  .quals { margin-bottom: var(--s1); }
+  .desig { color: var(--muted); font-size: var(--fs-small); line-height: 1.55; margin-bottom: var(--s1); }
+  .cols { display: grid; gap: var(--s5); }
+  @media (min-width: 960px) { .cols { grid-template-columns: 1fr 1fr; column-gap: var(--s7); } }
+  .cols section { border-top: 1px solid var(--rule); padding-top: var(--s4); }
+  .cols ul { padding-left: 1.2em; margin: 0 0 var(--s3); }
+  .cols li { margin-bottom: var(--s2); }
+  .tl { list-style: none; padding: 0 !important; }
+  .tl li { display: grid; padding-left: var(--s4); border-left: 2px solid var(--rule); margin-bottom: var(--s3); line-height: 1.5; }
+  .src { margin-top: var(--s6); }
+</style>

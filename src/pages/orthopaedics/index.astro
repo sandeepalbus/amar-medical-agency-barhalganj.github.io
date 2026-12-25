@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import DoctorCard from '../../components/DoctorCard.astro';
+import { doctorsWithOpd } from '../../data/queries';
+const ortho = (await doctorsWithOpd()).filter((d) => d.doctor.data.speciality === 'Orthopaedics');
+const cats = [
+  ['घुटना (Knee)', 'घुटने का दर्द, गठिया, ACL व मेनिस्कस चोट, घुटना प्रत्यारोपण की जानकारी'],
+  ['रीढ़ व कमर (Spine & back)', 'कमर व गर्दन दर्द, स्लिप डिस्क, साइटिका, स्पॉन्डिलोसिस'],
+  ['कंधा व बाँह (Shoulder)', 'फ्रोज़न शोल्डर, रोटेटर कफ़ चोट, कंधा उतरना, टेनिस एल्बो'],
+  ['कूल्हा (Hip & pelvis)', 'कूल्हे का दर्द, गठिया, कूल्हे का फ्रैक्चर, AVN'],
+  ['हाथ व कलाई (Hand & wrist)', 'कलाई दर्द, कार्पल टनल, ट्रिगर फ़िंगर'],
+  ['पैर व टखना (Foot & ankle)', 'एड़ी दर्द, प्लांटर फ़ैसाइटिस, मोच, फ़्लैट फ़ुट'],
+  ['फ्रैक्चर व चोट (Fractures & trauma)', 'फ्रैक्चर के प्रकार, हड्डी न जुड़ना, हादसे में प्राथमिक उपचार'],
+  ['हड्डियों की सेहत (Bone health)', 'ऑस्टियोपोरोसिस, विटामिन D, हड्डी में संक्रमण'],
+  ['खेल की चोटें (Sports injuries)', 'मांसपेशी, लिगामेंट व टेंडन की चोट और रिहैबिलिटेशन'],
+  ['बच्चों की हड्डियाँ (Paediatric)', 'क्लबफ़ुट, टेढ़े पैर, ग्रोथ प्लेट चोट'],
+  ['ऑपरेशन व रिहैबिलिटेशन', 'जोड़ प्रत्यारोपण, आर्थ्रोस्कोपी, ऑपरेशन के बाद व्यायाम'],
+];
+---
+<BaseLayout title="हड्डी एवं जोड़ रोग (Orthopaedics): जानकारी और विशेषज्ञ | अमर मेडिकल एजेंसी" description="हड्डी, जोड़, रीढ़ और खेल की चोटों की आसान हिंदी जानकारी, और बड़हलगंज में हड्डी रोग विशेषज्ञ का OPD।" noindex>
+  <div class="wrap">
+    <PageHeader title="हड्डी एवं जोड़ रोग (Orthopaedics)" intro="हड्डी, जोड़, मांसपेशी, लिगामेंट और रीढ़ से जुड़ी समस्याओं की जानकारी। हर लेख डॉक्टर की समीक्षा के बाद ही प्रकाशित होगा।" crumbs={[{ label: 'हड्डी रोग जानकारी' }]} />
+    <section aria-labelledby="doc-h" class="sec">
+      <h2 id="doc-h">विशेषज्ञ</h2>
+      <ul class="doc-list" role="list">{ortho.map(({ doctor, sessions }) => <li><DoctorCard doctor={doctor} sessions={sessions} /></li>)}</ul>
+    </section>
+    <section aria-labelledby="cat-h" class="sec">
+      <h2 id="cat-h">विषय</h2>
+      <p class="muted small">लेख तैयार हो रहे हैं। समीक्षा पूरी होते ही हर विषय के लेख यहाँ जुड़ेंगे।</p>
+      <ul class="cats" role="list">
+        {cats.map(([t, d]) => <li><h3>{t}</h3><p class="small muted">{d}</p><p class="small soon">लेख जल्द</p></li>)}
+      </ul>
+    </section>
+    <p><a href="/symptoms/">शरीर के हिस्से से समस्या खोजें</a></p>
+  </div>
+</BaseLayout>
+<style>
+  .sec { margin-bottom: var(--s6); }
+  .doc-list { list-style: none; padding: 0; margin: 0; max-width: 640px; }
+  .cats { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s3); }
+  @media (min-width: 600px) { .cats { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) { .cats { grid-template-columns: repeat(3, 1fr); } }
+  .cats li { border: 1px solid var(--rule); border-radius: var(--radius-card); padding: var(--s4); }
+  .cats h3 { margin-bottom: var(--s1); }
+  .cats p { margin: 0; }
+  .soon { color: var(--blue); font-weight: 600; margin-top: var(--s2) !important; }
+</style>

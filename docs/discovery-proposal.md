@@ -80,7 +80,7 @@ Launch set = **published at launch**, assuming the verification gates pass. Gate
 /orthopaedics/<condition>/          Gated until clinically reviewed (e.g. knee-pain, acl-injury, slip-disc)
 /health-guides/                     Launch (index) · /health-guides/fracture-first-aid/ Gated until reviewed
 /emergency/                         Launch*  — red-flag guide; *wording must be clinician-reviewed
-/pharmacy/                          Launch   — short, factual: what the store is, hours, no medical claims
+/pharmacy/                          Folded into /about/ (Phase 3): a separate page would be thin until shop hours/services are confirmed
 /nursing/                           Gated (Phase 4)
 /about/ /contact/                   Launch
 /editorial-policy/ /medical-disclaimer/ /privacy-policy/ /corrections-policy/   Launch

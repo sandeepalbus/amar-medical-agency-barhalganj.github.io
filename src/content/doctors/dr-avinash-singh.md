@@ -20,6 +20,14 @@ timeline:
   - { role: "Senior Resident", org: "BRD Medical College, Gorakhpur", from: "2022-11", to: "2024-12" }
   - { role: "Senior Resident (Orthopaedic Surgeon)", org: "HIMS, SRHU, Dehradun", from: "2021-07", to: "2022-07" }
   - { role: "Post-graduate (Junior Resident)", org: "HIMS, SRHU, Dehradun", from: "2018-05", to: "2021-05" }
+education:
+  - { degree: "MS (Orthopaedics)", institution: "Himalayan Institute of Medical Sciences, Swami Rama Himalayan University, Dehradun", years: "2018–2021" }
+  - { degree: "MBBS", institution: "Veer Chandra Singh Garhwali Govt. Medical Science & Research Institute, Srinagar (Pauri Garhwal), Uttarakhand", years: "2010–2015" }
+academic:
+  - "Faculty, UPOA Post-graduate Instructional Course Lecture (PGICL) 2026, BRD Medical College"
+  - "Presenter, mid-term symposium, Max Hospital Dehradun (Dec 2021)"
+  - "4th place, Post Graduate Quiz (TYSAORTHO), March 2021"
+  - "Delegate: 48th UPOA Annual Conference, Prayagraj (2024); 47th UPORTHOCON, Gorakhpur (2023); ORTHO Edge 2025 Hip Masterclass"
 research:
   - { title: "Comparative analysis of short-term outcome of ACL reconstruction by tibial attachment preserving versus sacrificing hamstring graft technique", citation: null }
   - { title: "Functional outcome of arthroscopic meniscal repair by all-inside and inside-out technique: a clinical study", citation: null }

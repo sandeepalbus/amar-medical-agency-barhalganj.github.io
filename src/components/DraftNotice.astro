@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+interface Props { text?: string }
+const { text = 'इस पेज की चिकित्सकीय समीक्षा बाकी है। डॉक्टर की मंज़ूरी से पहले यह सर्च इंजन में नहीं दिखेगा।' } = Astro.props;
+---
+<p class="dn small"><Icon name="circle-alert" size={18} /> <span>{text}</span></p>
+<style>
+  .dn { display: flex; gap: var(--s2); align-items: flex-start; background: var(--amber-tint); color: var(--amber); font-weight: 600; padding: var(--s2) var(--s3); border-radius: var(--radius-control); margin-bottom: var(--s5); }
+  .dn :global(svg) { flex: none; margin-top: 3px; }
+</style>

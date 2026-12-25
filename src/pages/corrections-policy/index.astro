@@ -1,0 +1,17 @@
+---
+import PolicyLayout from '../../layouts/PolicyLayout.astro';
+import { site, telHref, waHref } from '../../data/site';
+---
+<PolicyLayout title="सुधार नीति" description="वेबसाइट पर कोई गलत जानकारी दिखे तो कैसे बताएँ और हम उसे कैसे ठीक करते हैं।" updated="2026-12-25">
+  <p>अगर आपको किसी डॉक्टर की जानकारी, OPD समय, पते या किसी स्वास्थ्य लेख में गलती दिखे, तो हमें बताएँ।</p>
+  <ul>
+    <li>फ़ोन: <a href={telHref} class="nums">{site.phone.display}</a></li>
+    <li>WhatsApp: <a href={waHref} rel="noopener">संदेश भेजें</a> (पेज का नाम और गलती लिखें)</li>
+  </ul>
+  <h2>हम क्या करते हैं</h2>
+  <ul>
+    <li>OPD समय या पते की गलती की तुरंत जाँच करके उसे ठीक करते हैं।</li>
+    <li>स्वास्थ्य लेख की गलती डॉक्टर से दोबारा जाँच करवाकर ठीक की जाती है।</li>
+    <li>बड़ा सुधार होने पर लेख की "अपडेट" तारीख़ बदली जाती है।</li>
+  </ul>
+</PolicyLayout>

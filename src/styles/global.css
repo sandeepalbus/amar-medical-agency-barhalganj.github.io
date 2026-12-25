@@ -72,3 +72,7 @@ a:hover { color: var(--blue-press); text-decoration-thickness: 2px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Urgent action (emergency call only). White on --red = 6.6:1 */
+.btn-danger { background: var(--red); border-color: var(--red); color: #fff; }
+.btn-danger:hover { background: #8f1c13; border-color: #8f1c13; color: #fff; text-decoration: none; }

@@ -31,6 +31,10 @@ const doctors = defineCollection({
         timeline: z
           .array(z.object({ role: z.string(), org: z.string(), from: z.string(), to: z.string().nullable() }))
           .default([]),
+        education: z
+          .array(z.object({ degree: z.string(), institution: z.string(), years: z.string() }))
+          .default([]),
+        academic: z.array(z.string()).default([]),
         research: z.array(z.object({ title: z.string(), citation: z.string().nullable() })).default([]),
         photo: image().nullable(),
         photoConsentOn: isoDate.nullable(),

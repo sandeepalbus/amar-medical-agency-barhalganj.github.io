@@ -1,0 +1,17 @@
+---
+import PolicyLayout from '../../layouts/PolicyLayout.astro';
+import { site } from '../../data/site';
+---
+<PolicyLayout title="हमारे बारे में" description="अमर मेडिकल एजेंसी, कॉलेज तिराहा, बड़हलगंज: दवा दुकान और डॉक्टरों के OPD की जानकारी देने वाली वेबसाइट।" updated="2026-12-25">
+  <p><strong>{site.nameHi}</strong> ({site.name}) {site.address.lineHi}, {site.address.localityHi} {site.address.pin} पर स्थित दवा दुकान (pharmacy) है।</p>
+  <p>यहीं हर रविवार हड्डी एवं जोड़ रोग विशेषज्ञ <a href="/doctors/dr-avinash-singh/">डॉ. अविनाश सिंह</a> का OPD लगता है। दवा दुकान और डॉक्टर का परामर्श अलग-अलग सेवाएँ हैं, और दोनों का समय भी अलग है।</p>
+  <h2>यह वेबसाइट क्यों</h2>
+  <ul>
+    <li>सही डॉक्टर, उनकी डिग्री और OPD का पक्का समय एक जगह मिले।</li>
+    <li>हड्डी और जोड़ों की आम समस्याओं की आसान हिंदी में भरोसेमंद जानकारी मिले।</li>
+    <li>कॉल, WhatsApp और रास्ता एक टैप में मिले।</li>
+  </ul>
+  <h2>हम क्या नहीं हैं</h2>
+  <p>हम अस्पताल या इमरजेंसी सेवा नहीं हैं। गंभीर चोट या बीमारी में <a href="/emergency/">नज़दीकी अस्पताल</a> जाएँ।</p>
+  <p>फ़ोन / WhatsApp: <a href={`tel:${site.phone.e164}`} class="nums">{site.phone.display}</a></p>
+</PolicyLayout>

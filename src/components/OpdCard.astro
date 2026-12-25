@@ -11,18 +11,24 @@ interface Props {
   sessions: CollectionEntry<'opd'>[];
   headingLevel?: 'h2' | 'h3';
   showProfileLink?: boolean;
+  /** Hide the name block (used on the doctor's own profile, where the name is the page H1). */
+  compact?: boolean;
 }
-const { doctor, sessions, headingLevel = 'h2', showProfileLink = true } = Astro.props;
+const { doctor, sessions, headingLevel = 'h2', showProfileLink = true, compact = false } = Astro.props;
 const d = doctor.data;
 const H = headingLevel;
 const latest = sessions.map((s) => s.data.confirmedOn).filter(Boolean).sort((a, b) => +b! - +a!)[0] ?? null;
 ---
 <article class="slip" aria-labelledby={`slip-${doctor.id}`}>
-  <header class="slip-head">
-    <p class="slip-tag">OPD पर्ची · {d.specialityHi}</p>
-    <H id={`slip-${doctor.id}`} class="slip-name">{d.nameHi}</H>
-    <p class="slip-quals" lang="en">{d.qualifications.join(', ')}</p>
-  </header>
+  {compact ? (
+    <header class="slip-head"><H id={`slip-${doctor.id}`} class="slip-name">OPD का समय और जगह</H></header>
+  ) : (
+    <header class="slip-head">
+      <p class="slip-tag">OPD पर्ची · {d.specialityHi}</p>
+      <H id={`slip-${doctor.id}`} class="slip-name">{d.nameHi}</H>
+      <p class="slip-quals" lang="en">{d.qualifications.join(', ')}</p>
+    </header>
+  )}
 
   <ul class="slip-rows" role="list">
     {sessions.map((s) => (

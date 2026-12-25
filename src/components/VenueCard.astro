@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { telHref, waHref, mapsSearch, site } from '../data/site';
+import { daysLabel, time12 } from '../data/format';
+interface Props { venue: CollectionEntry<'opd'>; headingLevel?: 'h2' | 'h3'; doctorName?: string }
+const { venue, headingLevel = 'h3', doctorName } = Astro.props;
+const v = venue.data;
+const H = headingLevel;
+---
+<div class="vc" id={`venue-${venue.id}`}>
+  <H class="vc-h">{v.venueHi}, {v.areaHi}</H>
+  <p class="vc-addr">{v.addressHi}</p>
+  <p class="vc-opd small nums">OPD{doctorName ? ` (${doctorName})` : ''}: <strong>{daysLabel(v.days)}, {time12(v.start)} – {time12(v.end)}</strong></p>
+  <div class="vc-actions">
+    <a class="btn btn-primary" href={telHref}><Icon name="phone" /> कॉल करें</a>
+    {site.phone.whatsapp && <a class="btn btn-secondary" href={waHref} rel="noopener"><Icon name="message-circle" /> WhatsApp करें</a>}
+    <a class="btn btn-secondary" href={v.mapUrl ?? mapsSearch(v.address)} rel="noopener"><Icon name="navigation" /> रास्ता देखें</a>
+  </div>
+</div>
+<style>
+  .vc { border: 1px solid var(--rule); border-radius: var(--radius-card); padding: var(--s4); background: var(--paper); scroll-margin-top: var(--s4); }
+  .vc-h { font-size: var(--fs-h3); margin-bottom: var(--s1); }
+  .vc-addr { margin-bottom: var(--s2); }
+  .vc-opd { color: var(--muted); }
+  .vc-actions { display: grid; gap: var(--s3); }
+  @media (min-width: 600px) { .vc-actions { display: flex; flex-wrap: wrap; } }
+</style>

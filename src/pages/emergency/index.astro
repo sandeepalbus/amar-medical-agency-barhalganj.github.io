@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import RedFlagBox from '../../components/RedFlagBox.astro';
+import DraftNotice from '../../components/DraftNotice.astro';
+---
+<BaseLayout title="हड्डी की चोट में इमरजेंसी: कब तुरंत अस्पताल जाएँ | अमर मेडिकल एजेंसी" description="हादसे, फ्रैक्चर या रीढ़ की चोट में कौन-से लक्षण खतरनाक हैं, 108 कब बुलाएँ और अस्पताल पहुँचने तक क्या करें, क्या न करें।" noindex>
+  <div class="wrap measure">
+    <PageHeader title="इमरजेंसी: कब तुरंत अस्पताल जाएँ" crumbs={[{ label: 'इमरजेंसी' }]} />
+    <DraftNotice />
+    <p class="call"><a class="btn btn-danger btn-block" href="tel:108">108 पर कॉल करें (एम्बुलेंस)</a></p>
+    <RedFlagBox id="em-flags" />
+    <h2>अस्पताल पहुँचने तक क्या करें</h2>
+    <ul>
+      <li>घायल व्यक्ति को शांत रखें और जितना हो सके कम हिलाएँ।</li>
+      <li>खून बह रहा हो तो साफ़ कपड़े से घाव पर हल्का दबाव रखें।</li>
+      <li>टूटी लगने वाली हड्डी को उसी हालत में सहारा दें, जैसे गत्ते या लकड़ी की पट्टी और कपड़े से।</li>
+      <li>गर्दन या कमर की चोट की आशंका हो तो व्यक्ति को न उठाएँ, न बैठाएँ; एम्बुलेंस का इंतज़ार करें।</li>
+    </ul>
+    <h2>क्या न करें</h2>
+    <ul>
+      <li>टेढ़ी हड्डी को खुद सीधा करने या खींचने की कोशिश न करें।</li>
+      <li>बाहर निकली हड्डी को अंदर धकेलने की कोशिश न करें।</li>
+      <li>मालिश या तेल लगाकर चोट को “ठीक” करने में समय न गँवाएँ।</li>
+      <li>बेहोश या उल्टी कर रहे व्यक्ति को कुछ खिलाएँ-पिलाएँ नहीं।</li>
+    </ul>
+    <p class="muted small">हमारा OPD इमरजेंसी सेवा नहीं है। गंभीर चोट में सीधे नज़दीकी अस्पताल की इमरजेंसी में जाएँ।</p>
+  </div>
+</BaseLayout>
+<style>
+  .call { margin-bottom: var(--s5); }
+  ul { padding-left: 1.2em; margin-bottom: var(--s5); }
+  li { margin-bottom: var(--s2); }
+  h2 { margin-top: var(--s5); }
+</style>

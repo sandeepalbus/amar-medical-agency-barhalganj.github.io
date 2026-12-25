@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OpdCard from '../components/OpdCard.astro';
+import DoctorCard from '../components/DoctorCard.astro';
+import RegionTile from '../components/RegionTile.astro';
+import RedFlagBox from '../components/RedFlagBox.astro';
+import VenueCard from '../components/VenueCard.astro';
+import { doctorsWithOpd, allVenues } from '../data/queries';
+import { regions } from '../data/regions';
+import { site } from '../data/site';
+
+const list = await doctorsWithOpd();
+const featured = list.find((d) => d.doctor.id === 'dr-avinash-singh') ?? list[0];
+const venues = await allVenues();
+---
+<BaseLayout
+  title="अमर मेडिकल एजेंसी, बड़हलगंज | हड्डी रोग OPD, डॉक्टर और स्वास्थ्य जानकारी"
+  description="बड़हलगंज (गोरखपुर) के कॉलेज तिराहा पर डॉ. अविनाश सिंह (MBBS, MS Orthopaedics) का हड्डी रोग OPD हर रविवार 10:30 AM–6:00 PM। OPD समय, पता, कॉल और रास्ता।"
+>
+  <section class="wrap hero" aria-labelledby="hero-h">
+    <div class="hero-text">
+      <h1 id="hero-h">डॉक्टर, OPD और स्वास्थ्य की सही जानकारी</h1>
+      <p class="lead">{site.townHi} के कॉलेज तिराहा पर हड्डी रोग विशेषज्ञ का OPD और {site.nameHi} की दवा दुकान। समय, पता और संपर्क, सब एक जगह।</p>
+    </div>
+    {featured && <OpdCard doctor={featured.doctor} sessions={featured.sessions} />}
+  </section>
+
+  <section class="wrap sec" aria-labelledby="regions-h">
+    <h2 id="regions-h">कहाँ तकलीफ़ है?</h2>
+    <p class="muted">हिस्सा चुनें: आम समस्याएँ, कब तुरंत डॉक्टर को दिखाएँ और किस डॉक्टर से मिलें, यह जानकारी मिलेगी।</p>
+    <div class="grid-regions">
+      {regions.map((r) => <RegionTile href={`/symptoms/#${r.region}`} label={r.label} hint={r.hint} region={r.region} />)}
+    </div>
+  </section>
+
+  <section class="wrap sec">
+    <RedFlagBox compact id="home-flags" />
+    <p class="small"><a href="/emergency/">इमरजेंसी में क्या करें: पूरी जानकारी</a></p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="docs-h">
+    <h2 id="docs-h">हमारे डॉक्टर</h2>
+    <ul class="doc-list" role="list">
+      {list.map(({ doctor, sessions }) => <li><DoctorCard doctor={doctor} sessions={sessions} /></li>)}
+    </ul>
+    <p class="small muted">नए डॉक्टरों की जानकारी उनकी डिग्री और OPD समय की पुष्टि के बाद ही जोड़ी जाती है।</p>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="reach-h">
+    <h2 id="reach-h">कैसे पहुँचें</h2>
+    <div class="venues">
+      {venues.map((v) => <VenueCard venue={v} />)}
+    </div>
+    <p class="small muted">{site.storeHours ? `दवा दुकान का समय: ${site.storeHours}।` : ''} दवा दुकान का समय और डॉक्टर का OPD समय अलग-अलग हैं।</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { display: grid; gap: var(--s5); padding-block: var(--s5) var(--s6); }
+  .lead { font-size: 1.0625rem; color: var(--muted); margin: 0; }
+  @media (min-width: 960px) { .hero { grid-template-columns: 1fr 1.05fr; align-items: center; gap: var(--s7); padding-block: var(--s7); } .lead { font-size: 1.25rem; } }
+  .sec { padding-block: var(--s5); }
+  .grid-regions { display: grid; gap: var(--s3); margin-top: var(--s4); }
+  @media (min-width: 600px) { .grid-regions { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) { .grid-regions { grid-template-columns: repeat(4, 1fr); } }
+  .doc-list { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; gap: var(--s3); }
+  @media (min-width: 960px) { .doc-list { grid-template-columns: 1fr 1fr; } }
+  .venues { display: grid; gap: var(--s4); margin-bottom: var(--s3); }
+  @media (min-width: 960px) { .venues { grid-template-columns: 1fr 1fr; } }
+</style>
