@@ -1,0 +1,24 @@
+{
+  "name": "amar-medical-agency-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:a11y": "node scripts/check-a11y.cjs"
+  },
+  "dependencies": {
+    "@fontsource/noto-sans-devanagari": "6.0.0",
+    "astro": "7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@types/node": "26.6.12",
+    "lucide-static": "1.96.0",
+    "typescript": "6.0.3"
+  }
+}

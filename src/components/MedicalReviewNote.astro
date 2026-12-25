@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { dateHi } from '../data/format';
+interface Props { author: string; reviewer?: { name: string; href: string; on: Date } | null; updated: Date }
+const { author, reviewer = null, updated } = Astro.props;
+---
+<div class="mrn small">
+  <p>लेखक: {author} · अपडेट: <time datetime={updated.toISOString().slice(0, 10)}>{dateHi(updated)}</time></p>
+  {reviewer ? (
+    <p class="ok"><Icon name="badge-check" size={18} /> चिकित्सकीय समीक्षा: <a href={reviewer.href}>{reviewer.name}</a>, <time datetime={reviewer.on.toISOString().slice(0, 10)}>{dateHi(reviewer.on)}</time></p>
+  ) : (
+    <p class="pending"><Icon name="circle-alert" size={18} /> चिकित्सकीय समीक्षा बाकी: यह पेज प्रकाशित नहीं होगा</p>
+  )}
+</div>
+<style>
+  .mrn { border-top: 1px solid var(--rule); padding-top: var(--s3); color: var(--muted); }
+  .mrn p { margin: 0 0 var(--s1); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+  .ok { color: var(--green); font-weight: 600; }
+  .pending { color: var(--amber); font-weight: 600; }
+</style>

@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import { daysLabel } from '../data/format';
+interface Props { doctor: CollectionEntry<'doctors'>; sessions: CollectionEntry<'opd'>[] }
+const { doctor, sessions } = Astro.props;
+const d = doctor.data;
+const initials = d.name.replace(/^Dr\.?\s*/, '').split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
+---
+<a class="dc" href={`/doctors/${doctor.id}/`}>
+  {d.photo ? (
+    <Image src={d.photo} alt="" width={72} height={72} class="dc-photo" />
+  ) : (
+    <span class="dc-photo dc-mono" aria-hidden="true" lang="en">{initials}</span>
+  )}
+  <span class="dc-body">
+    <span class="dc-name">{d.nameHi}</span>
+    <span class="dc-spec">{d.specialityHi} <span lang="en">({d.speciality})</span></span>
+    <span class="dc-opd small nums">{sessions.map((s) => `${s.data.areaHi}: ${daysLabel(s.data.days)}`).join(' · ')}</span>
+  </span>
+</a>
+<style>
+  .dc { display: flex; gap: var(--s4); align-items: center; padding: var(--s4); text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper); min-height: var(--tap); }
+  .dc:hover { border-color: var(--blue-soft); color: var(--ink); text-decoration: none; }
+  .dc:hover .dc-name { text-decoration: underline; }
+  .dc-photo { flex: none; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+  .dc-mono { display: grid; place-items: center; background: var(--mist); color: var(--blue); font-weight: 700; font-size: 1.5rem; border: 1px solid var(--rule); }
+  .dc-body { display: grid; gap: 2px; min-width: 0; }
+  .dc-name { font-weight: 700; font-size: var(--fs-h3); color: var(--blue); line-height: 1.35; }
+  .dc-spec { line-height: 1.45; }
+  .dc-opd { color: var(--muted); }
+</style>

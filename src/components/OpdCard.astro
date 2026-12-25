@@ -1,0 +1,85 @@
+---
+// The "OPD पर्ची": the site's signature element. One card per doctor, one row per venue.
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import VerificationBadge from './VerificationBadge.astro';
+import { daysLabel, time12 } from '../data/format';
+import { telHref, site } from '../data/site';
+
+interface Props {
+  doctor: CollectionEntry<'doctors'>;
+  sessions: CollectionEntry<'opd'>[];
+  headingLevel?: 'h2' | 'h3';
+  showProfileLink?: boolean;
+}
+const { doctor, sessions, headingLevel = 'h2', showProfileLink = true } = Astro.props;
+const d = doctor.data;
+const H = headingLevel;
+const latest = sessions.map((s) => s.data.confirmedOn).filter(Boolean).sort((a, b) => +b! - +a!)[0] ?? null;
+---
+<article class="slip" aria-labelledby={`slip-${doctor.id}`}>
+  <header class="slip-head">
+    <p class="slip-tag">OPD पर्ची · {d.specialityHi}</p>
+    <H id={`slip-${doctor.id}`} class="slip-name">{d.nameHi}</H>
+    <p class="slip-quals" lang="en">{d.qualifications.join(', ')}</p>
+  </header>
+
+  <ul class="slip-rows" role="list">
+    {sessions.map((s) => (
+      <li class="slip-row">
+        <p class="slip-area">{s.data.areaHi}</p>
+        <p class="slip-when nums">
+          <span class="slip-days">{daysLabel(s.data.days)}</span>
+          <span class="slip-time">{time12(s.data.start)} – {time12(s.data.end)}</span>
+        </p>
+        <p class="slip-venue">
+          <Icon name="map-pin" size={18} />
+          <span><strong>{s.data.venueHi}</strong>, {s.data.addressHi}</span>
+        </p>
+      </li>
+    ))}
+  </ul>
+
+  <footer class="slip-foot">
+    <VerificationBadge confirmedOn={latest} />
+    <p class="slip-note small">केवल परामर्श (consultation)। आपात स्थिति में OPD का इंतज़ार न करें।</p>
+    <div class="slip-actions">
+      <a class="btn btn-primary" href={telHref}><Icon name="phone" /> कॉल करें <span class="nums">{site.phone.display}</span></a>
+      {showProfileLink && <a class="btn btn-secondary" href={`/doctors/${doctor.id}/`}>प्रोफ़ाइल देखें</a>}
+    </div>
+  </footer>
+</article>
+
+<style>
+  .slip {
+    position: relative;
+    background: var(--mist);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-card);
+    padding: var(--s5) var(--s4) var(--s4);
+    box-shadow: var(--shadow);
+  }
+  /* perforated tear-off edge: the slip vernacular, drawn not decorated */
+  .slip::before {
+    content: '';
+    position: absolute; inset: 0 var(--s4) auto;
+    height: 6px;
+    background: radial-gradient(circle at 4px -1px, var(--paper) 3.5px, transparent 4px) 0 0 / 12px 6px repeat-x;
+  }
+  .slip-tag { margin: 0 0 var(--s1); font-size: var(--fs-small); font-weight: 600; color: var(--blue); }
+  .slip-name { margin: 0; font-size: var(--fs-h2); }
+  .slip-quals { margin: 0; color: var(--muted); font-size: var(--fs-small); font-family: var(--font); }
+
+  .slip-rows { list-style: none; margin: var(--s4) 0; padding: 0; border-top: 1px dashed #b9cbe0; }
+  .slip-row { padding: var(--s3) 0; border-bottom: 1px dashed #b9cbe0; }
+  .slip-area { margin: 0; font-size: var(--fs-small); font-weight: 700; color: var(--blue); }
+  .slip-when { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s3); margin: 0; }
+  .slip-days { font-size: var(--fs-time); font-weight: 700; }
+  .slip-time { font-size: var(--fs-time); font-weight: 600; white-space: nowrap; }
+  .slip-venue { display: flex; gap: var(--s2); align-items: flex-start; margin: var(--s1) 0 0; font-size: var(--fs-small); line-height: 1.55; color: var(--ink); }
+  .slip-venue :global(svg) { flex: none; margin-top: 3px; color: var(--blue); }
+
+  .slip-note { margin: var(--s2) 0 var(--s4); color: var(--muted); }
+  .slip-actions { display: grid; gap: var(--s3); }
+  @media (min-width: 600px) { .slip-actions { grid-template-columns: auto auto; justify-content: start; } }
+</style>

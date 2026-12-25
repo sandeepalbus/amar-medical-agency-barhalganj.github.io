@@ -1,0 +1,13 @@
+---
+interface Props { title?: string }
+const { title = 'छोटा जवाब' } = Astro.props;
+---
+<section class="sa" aria-label={title}>
+  <p class="sa-t">{title}</p>
+  <div class="sa-b"><slot /></div>
+</section>
+<style>
+  .sa { border-left: 4px solid var(--blue); background: var(--mist); padding: var(--s4); border-radius: 0 var(--radius-control) var(--radius-control) 0; margin-bottom: var(--s5); }
+  .sa-t { margin: 0 0 var(--s1); font-weight: 700; color: var(--blue); font-size: var(--fs-small); }
+  .sa-b :global(p:last-child) { margin-bottom: 0; }
+</style>

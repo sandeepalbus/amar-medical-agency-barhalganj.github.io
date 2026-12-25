@@ -1,0 +1,27 @@
+---
+import Icon from './Icon.astro';
+interface Props { draft?: boolean; compact?: boolean; id?: string }
+const { draft = true, compact = false, id = 'red-flags' } = Astro.props;
+---
+<aside class:list={['rf', { 'rf-compact': compact }]} aria-labelledby={`${id}-h`}>
+  <h2 id={`${id}-h`} class="rf-h"><Icon name="triangle-alert" size={22} /> तुरंत अस्पताल / इमरजेंसी जाएँ, अगर…</h2>
+  <ul>
+    <li>हादसे के बाद हड्डी त्वचा से बाहर दिखे या गहरा घाव हो</li>
+    <li>हाथ-पैर अचानक टेढ़ा दिखे या बिल्कुल हिल न सके</li>
+    <li>हाथ या पैर सुन्न, ठंडा या नीला पड़ने लगे</li>
+    <li>कमर दर्द के साथ पेशाब या मल पर नियंत्रण न रहे</li>
+    {!compact && <li>बुखार के साथ किसी जोड़ में तेज़ सूजन, लाली और गर्मी हो</li>}
+    {!compact && <li>सिर या गर्दन में चोट के बाद बेहोशी, उल्टी या कमज़ोरी हो</li>}
+  </ul>
+  <p class="rf-strong">ऐसी स्थिति में OPD का इंतज़ार न करें। 108 पर कॉल करें या नज़दीकी अस्पताल जाएँ।</p>
+  {draft && <p class="rf-draft small">मसौदा: इस सूची की डॉक्टर द्वारा समीक्षा बाकी है।</p>}
+</aside>
+<style>
+  .rf { border: 2px solid var(--red); border-radius: var(--radius-card); background: var(--red-tint); padding: var(--s4); }
+  .rf-h { display: flex; gap: var(--s2); align-items: flex-start; font-size: var(--fs-h3); color: var(--red); margin-bottom: var(--s2); }
+  .rf-h :global(svg) { flex: none; margin-top: 4px; }
+  .rf ul { margin: 0 0 var(--s3); padding-left: 1.2em; }
+  .rf li { margin-bottom: var(--s1); }
+  .rf-strong { font-weight: 700; margin: 0; }
+  .rf-draft { margin: var(--s3) 0 0; color: var(--amber); font-weight: 600; }
+</style>

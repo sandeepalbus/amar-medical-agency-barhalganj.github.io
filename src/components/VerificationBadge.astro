@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { dateHi } from '../data/format';
+interface Props { confirmedOn: Date | null; label?: string }
+const { confirmedOn, label = 'समय की पुष्टि' } = Astro.props;
+---
+{confirmedOn ? (
+  <p class="vb vb-ok"><Icon name="circle-check" size={18} /> <span>{label}: <time datetime={confirmedOn.toISOString().slice(0, 10)}>{dateHi(confirmedOn)}</time></span></p>
+) : (
+  <p class="vb vb-pending"><Icon name="circle-alert" size={18} /> <span>पुष्टि बाकी: प्रकाशित नहीं होगा</span></p>
+)}
+<style>
+  .vb { display: flex; align-items: center; gap: var(--s2); margin: 0; font-size: var(--fs-small); line-height: 1.4; font-weight: 600; }
+  .vb-ok { color: var(--green); }
+  .vb-pending { color: var(--amber); }
+</style>

@@ -1,0 +1,16 @@
+---
+// Placeholder until a licensed stock photo or a real (consented) photo is supplied.
+interface Props { want: string; ratio?: string; caption?: string }
+const { want, ratio = '16 / 9', caption } = Astro.props;
+---
+<figure class="is">
+  <div class="is-box" style={`aspect-ratio:${ratio}`} role="img" aria-label={`फ़ोटो की जगह: ${want}`}>
+    <span><strong>स्टॉक फ़ोटो की जगह</strong><br />{want}</span>
+  </div>
+  {caption && <figcaption class="small muted">{caption}</figcaption>}
+</figure>
+<style>
+  .is { margin: 0 0 var(--s4); }
+  .is-box { display: grid; place-items: center; text-align: center; padding: var(--s4); border: 2px dashed #9fb6d1; border-radius: var(--radius-card); background: repeating-linear-gradient(45deg, var(--mist) 0 12px, #e6eef8 12px 24px); color: var(--muted); font-size: var(--fs-small); line-height: 1.5; }
+  figcaption { margin-top: var(--s2); }
+</style>

@@ -1,0 +1,53 @@
+---
+import Icon from './Icon.astro';
+import { site, telHref } from '../data/site';
+const nav = [
+  { href: '/', label: 'होम' },
+  { href: '/opd/', label: 'OPD समय' },
+  { href: '/doctors/', label: 'डॉक्टर' },
+  { href: '/symptoms/', label: 'कहाँ तकलीफ़ है?' },
+  { href: '/orthopaedics/', label: 'हड्डी रोग जानकारी' },
+  { href: '/contact/', label: 'संपर्क व रास्ता' },
+];
+const path = Astro.url.pathname;
+---
+<header class="hd">
+  <div class="wrap hd-in">
+    <a href="/" class="brand">
+      <span class="brand-hi">{site.nameHi}</span>
+      <span class="brand-sub"><span lang="en" translate="no">{site.name}</span> · {site.townHi}</span>
+    </a>
+    <nav aria-label="मुख्य मेन्यू" class="nav-desk">
+      <ul role="list">{nav.slice(1).map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+      <a class="btn btn-primary" href={telHref}><Icon name="phone" /> कॉल करें</a>
+    </nav>
+    <details class="nav-mob">
+      <summary><Icon name="menu" size={22} /> <span>मेन्यू</span></summary>
+      <nav aria-label="मुख्य मेन्यू (मोबाइल)">
+        <ul role="list">{nav.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+      </nav>
+    </details>
+  </div>
+</header>
+<style>
+  .hd { border-bottom: 1px solid var(--rule); background: var(--paper); }
+  .hd-in { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 64px; position: relative; }
+  .brand { display: grid; text-decoration: none; color: var(--ink); padding-block: var(--s2); }
+  .brand-hi { font-weight: 700; font-size: 1.25rem; line-height: 1.3; color: var(--blue); }
+  .brand-sub { font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
+  .nav-desk { display: none; }
+  .nav-mob summary { display: flex; align-items: center; gap: var(--s2); min-height: var(--tap); padding: 0 var(--s3); border: 1px solid var(--rule); border-radius: var(--radius-control); cursor: pointer; font-weight: 600; list-style: none; }
+  .nav-mob summary::-webkit-details-marker { display: none; }
+  .nav-mob[open] summary { background: var(--mist); }
+  .nav-mob nav { position: absolute; left: 0; right: 0; top: 100%; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); box-shadow: 0 8px 16px rgb(14 38 64 / 0.08); }
+  .nav-mob ul { list-style: none; margin: 0; padding: var(--s2) var(--gutter) var(--s4); }
+  .nav-mob a { display: flex; align-items: center; min-height: var(--tap); padding-inline: var(--s2); text-decoration: none; font-weight: 600; border-bottom: 1px solid var(--rule); }
+  [aria-current='page'] { color: var(--ink); }
+  @media (min-width: 960px) {
+    .nav-mob { display: none; }
+    .nav-desk { display: flex; align-items: center; gap: var(--s5); }
+    .nav-desk ul { list-style: none; display: flex; gap: var(--s4); margin: 0; padding: 0; }
+    .nav-desk ul a { font-weight: 600; text-decoration: none; padding-block: var(--s2); }
+    .nav-desk ul a:hover, .nav-desk [aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; }
+  }
+</style>

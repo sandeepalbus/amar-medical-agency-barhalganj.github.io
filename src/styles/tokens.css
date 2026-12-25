@@ -1,0 +1,54 @@
+/* Design tokens: single source. Contrast ratios measured (WCAG 2.x) in docs/discovery-proposal.md §6.2 */
+:root {
+  /* Colour */
+  --ink: #0e2640;        /* text, headings: 15.3:1 on white */
+  --blue: #1d4f91;       /* primary actions, links: 8.1:1 */
+  --blue-soft: #2b6cc4;  /* focus ring, large text, icons only */
+  --blue-press: #163d70;
+  --mist: #eef4fb;       /* section surfaces, OPD slip */
+  --paper: #ffffff;
+  --muted: #4a5d73;      /* secondary text: 6.8:1 */
+  --rule: #d5e1ef;       /* 1px dividers */
+  --red: #b42318;        /* urgency ONLY */
+  --red-tint: #fdf1f0;
+  --green: #17663f;      /* "confirmed" marks */
+  --green-tint: #eef7f2;
+  --amber: #8a4b00;      /* "not yet confirmed" (draft/preview) */
+  --amber-tint: #fff6e8;
+
+  /* Type */
+  --font: 'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif;
+  --fs-display: 1.75rem; /* 28px */
+  --fs-h2: 1.375rem;     /* 22px */
+  --fs-h3: 1.1875rem;    /* 19px */
+  --fs-body: 1.125rem;   /* 18px */
+  --fs-small: 0.9375rem; /* 15px */
+  --fs-time: 1.375rem;   /* 22px */
+  --lh-body: 1.75;
+  --lh-heading: 1.35;
+  --measure: 68ch;
+
+  /* Space (4-based) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+
+  /* Shape */
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --shadow: 0 1px 2px rgb(14 38 64 / 0.08);
+  --tap: 48px;
+
+  /* Layout */
+  --page-max: 1120px;
+  --gutter: var(--s4);
+  --actionbar-h: 64px;
+}
+
+@media (min-width: 960px) {
+  :root {
+    --fs-display: 2.5rem;
+    --fs-h2: 1.75rem;
+    --fs-h3: 1.3125rem;
+    --fs-time: 1.625rem;
+    --gutter: var(--s6);
+  }
+}

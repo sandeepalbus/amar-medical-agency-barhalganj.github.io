@@ -1,0 +1,19 @@
+---
+import BodyFigure, { type Region } from './BodyFigure.astro';
+interface Props { href: string; label: string; hint: string; region: Region }
+const { href, label, hint, region } = Astro.props;
+---
+<a class="rt" href={href}>
+  <BodyFigure region={region} size={48} />
+  <span class="rt-text">
+    <span class="rt-label">{label}</span>
+    <span class="rt-hint">{hint}</span>
+  </span>
+</a>
+<style>
+  .rt { display: flex; align-items: center; gap: var(--s3); min-height: 72px; padding: var(--s3); border: 1px solid var(--rule); border-radius: var(--radius-card); background: var(--paper); color: var(--ink); text-decoration: none; }
+  .rt:hover { border-color: var(--blue-soft); background: var(--mist); color: var(--ink); text-decoration: none; }
+  .rt-text { display: grid; min-width: 0; }
+  .rt-label { font-weight: 700; color: var(--blue); line-height: 1.35; }
+  .rt-hint { font-size: var(--fs-small); line-height: 1.45; color: var(--muted); }
+</style>

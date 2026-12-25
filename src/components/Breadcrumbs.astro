@@ -1,0 +1,17 @@
+---
+interface Props { items: { label: string; href?: string }[] }
+const { items } = Astro.props;
+---
+<nav aria-label="आप यहाँ हैं" class="bc small">
+  <ol>
+    {items.map((it, i) => (
+      <li>{it.href && i < items.length - 1 ? <a href={it.href}>{it.label}</a> : <span aria-current="page">{it.label}</span>}</li>
+    ))}
+  </ol>
+</nav>
+<style>
+  .bc ol { list-style: none; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s2); margin: 0 0 var(--s2); padding: 0; }
+  .bc li:not(:last-child)::after { content: '›'; margin-left: var(--s2); color: var(--muted); }
+  .bc a { display: inline-flex; align-items: center; min-height: 44px; }
+  .bc [aria-current] { color: var(--muted); }
+</style>

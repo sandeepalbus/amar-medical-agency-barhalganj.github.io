@@ -1,0 +1,163 @@
+---
+// Internal review page (Phase 2). noindex, and will be excluded from the sitemap.
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OpdCard from '../components/OpdCard.astro';
+import DoctorCard from '../components/DoctorCard.astro';
+import RegionTile from '../components/RegionTile.astro';
+import RedFlagBox from '../components/RedFlagBox.astro';
+import ShortAnswer from '../components/ShortAnswer.astro';
+import MedicalReviewNote from '../components/MedicalReviewNote.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import KneeFigure from '../components/KneeFigure.astro';
+import VerificationBadge from '../components/VerificationBadge.astro';
+import Icon from '../components/Icon.astro';
+import { telHref, waHref, mapsSearch } from '../data/site';
+
+const doctor = (await getEntry('doctors', 'dr-avinash-singh'))!;
+const sessions = (await getCollection('opd', (s) => s.data.doctor.id === doctor.id)).sort((a, b) => a.data.order - b.data.order);
+
+const regions = [
+  { region: 'knee', label: 'घुटना', hint: 'दर्द, सूजन, लिगामेंट चोट' },
+  { region: 'back', label: 'कमर व पीठ', hint: 'कमर दर्द, स्लिप डिस्क, साइटिका' },
+  { region: 'neck-shoulder', label: 'गर्दन व कंधा', hint: 'जकड़न, फ्रोज़न शोल्डर' },
+  { region: 'hip', label: 'कूल्हा', hint: 'चलने में दर्द, गठिया' },
+  { region: 'hand-wrist', label: 'हाथ व कलाई', hint: 'कलाई दर्द, उँगली अटकना' },
+  { region: 'foot-ankle', label: 'एड़ी व पैर', hint: 'एड़ी दर्द, मोच' },
+  { region: 'fracture', label: 'चोट व फ्रैक्चर', hint: 'हादसा, हड्डी टूटना' },
+  { region: 'child', label: 'बच्चों की हड्डियाँ', hint: 'टेढ़े पैर, चलने में दिक्कत' },
+] as const;
+
+const swatches = [
+  ['--ink', '#0E2640', 'टेक्स्ट'], ['--blue', '#1D4F91', 'बटन, लिंक'], ['--blue-soft', '#2B6CC4', 'फ़ोकस, आइकन'],
+  ['--mist', '#EEF4FB', 'सतह'], ['--muted', '#4A5D73', 'सहायक टेक्स्ट'], ['--red', '#B42318', 'केवल इमरजेंसी'],
+  ['--green', '#17663F', 'पुष्टि'], ['--amber', '#8A4B00', 'पुष्टि बाकी'],
+];
+---
+<BaseLayout title="डिज़ाइन सिस्टम (आंतरिक) | अमर मेडिकल एजेंसी" description="आंतरिक डिज़ाइन समीक्षा पेज" noindex>
+  <div class="wrap ds">
+    <p class="ds-note small">आंतरिक समीक्षा पेज: प्रकाशित नहीं होगा। सभी टेक्स्ट असली है; चिकित्सा सामग्री मसौदा है।</p>
+
+    <section class="ds-sec" aria-labelledby="s-hero">
+      <p class="ds-label" id="s-hero">01 · होम पेज का पहला हिस्सा</p>
+      <div class="hero">
+        <div class="hero-text">
+          <h1>डॉक्टर, OPD और स्वास्थ्य की सही जानकारी</h1>
+          <p class="lead">बड़हलगंज के कॉलेज तिराहा पर हड्डी रोग विशेषज्ञ का OPD और अमर मेडिकल एजेंसी की दवा दुकान।</p>
+        </div>
+        <OpdCard doctor={doctor} sessions={sessions} />
+      </div>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-regions">
+      <p class="ds-label">02 · लक्षण से खोजें</p>
+      <h2 id="s-regions">कहाँ तकलीफ़ है?</h2>
+      <p class="muted small">हिस्सा चुनें: आम समस्याएँ और सही डॉक्टर की जानकारी मिलेगी।</p>
+      <div class="grid-regions">
+        {regions.map((r) => <RegionTile href={`/symptoms/#${r.region}`} label={r.label} hint={r.hint} region={r.region} />)}
+      </div>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-flags">
+      <p class="ds-label">03 · इमरजेंसी पहचान (लाल रंग केवल यहीं)</p>
+      <span id="s-flags" class="visually-hidden">इमरजेंसी बॉक्स</span>
+      <RedFlagBox />
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-docs">
+      <p class="ds-label">04 · डॉक्टर सूची</p>
+      <h2 id="s-docs">हमारे डॉक्टर</h2>
+      <DoctorCard doctor={doctor} sessions={sessions} />
+      <p class="small muted">फ़ोटो की जगह नाम के अक्षर हैं, जब तक डॉक्टर की असली फ़ोटो (अनुमति सहित) नहीं मिलती।</p>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-contact">
+      <p class="ds-label">05 · संपर्क और रास्ता</p>
+      <h2 id="s-contact">कैसे पहुँचें</h2>
+      <div class="venues">
+        {sessions.map((s) => (
+          <div class="venue">
+            <h3>{s.data.venueHi}, {s.data.areaHi}</h3>
+            <p class="small">{s.data.addressHi}</p>
+            <div class="row">
+              <a class="btn btn-primary" href={telHref}><Icon name="phone" /> कॉल करें</a>
+              <a class="btn btn-secondary" href={waHref} rel="noopener"><Icon name="message-circle" /> WhatsApp करें</a>
+              <a class="btn btn-secondary" href={s.data.mapUrl ?? mapsSearch(s.data.address)} rel="noopener"><Icon name="navigation" /> रास्ता देखें</a>
+            </div>
+            {!s.data.mapPinVerified && <p class="small pin-todo">मैप पिन की पुष्टि बाकी: अभी पते से खोज खुलेगी।</p>}
+          </div>
+        ))}
+      </div>
+      <p class="small muted">दुकान का समय: <em>मालिक से जानकारी बाकी</em>। ध्यान दें: दुकान का समय और डॉक्टर का OPD समय अलग हैं।</p>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-article">
+      <p class="ds-label">06 · लेख का टाइपोग्राफ़ी नमूना</p>
+      <article class="article measure">
+        <Breadcrumbs items={[{ label: 'होम', href: '/' }, { label: 'हड्डी रोग', href: '/orthopaedics/' }, { label: 'घुटना', href: '/orthopaedics/knee/' }, { label: 'घुटने में दर्द' }]} />
+        <h1 id="s-article" class="art-h1">घुटने में दर्द: कब घरेलू देखभाल काफ़ी है और कब डॉक्टर को दिखाएँ?</h1>
+        <ShortAnswer>
+          <p>हल्का दर्द जो आराम से कुछ दिनों में ठीक हो जाए, अक्सर गंभीर नहीं होता। पर सूजन बढ़े, घुटना लॉक हो या वज़न न ले पाएँ, तो हड्डी रोग विशेषज्ञ (Orthopaedic) से जाँच कराएँ।</p>
+        </ShortAnswer>
+        <p>सुबह उठते ही घुटने में जकड़न, सीढ़ियाँ चढ़ते समय दर्द, या खेलते हुए अचानक “कट” की आवाज़, ये तीनों अलग-अलग कारणों की ओर इशारा कर सकते हैं। इसलिए दर्द कहाँ है, कब बढ़ता है और कैसे शुरू हुआ, यह बात डॉक्टर के लिए बहुत काम की होती है।</p>
+        <h2>घुटने की बनावट समझें</h2>
+        <KneeFigure />
+        <p>घुटना तीन हड्डियों से बना जोड़ है। इनके बीच मेनिस्कस (meniscus) नाम की गद्दी झटके सोखती है, और लिगामेंट (ligament) यानी मज़बूत पट्टियाँ जोड़ को स्थिर रखती हैं।</p>
+        <ImageSlot want="घुटने का X-ray देखते हुए हाथ, बिना चेहरे के" ratio="3 / 2" caption="स्टॉक फ़ोटो: सांकेतिक। मरीज़ या क्लिनिक की असली तस्वीर नहीं।" />
+        <MedicalReviewNote author="अमर मेडिकल एजेंसी संपादकीय टीम" reviewer={null} updated={new Date('2026-12-25')} />
+      </article>
+    </section>
+
+    <section class="ds-sec" aria-labelledby="s-tokens">
+      <p class="ds-label">07 · रंग, टाइप और बटन</p>
+      <h2 id="s-tokens">डिज़ाइन टोकन</h2>
+      <ul class="sw" role="list">
+        {swatches.map(([t, hex, use]) => (
+          <li><span class="chip" style={`background:var(${t})`}></span><span><code>{t}</code> <span class="nums">{hex}</span><br /><span class="small muted">{use}</span></span></li>
+        ))}
+      </ul>
+      <div class="type-scale">
+        <p style="font-size:var(--fs-display);font-weight:700;line-height:1.3;margin:0">शीर्षक 28/40: हड्डी एवं जोड़ रोग</p>
+        <p style="font-size:var(--fs-h2);font-weight:700;margin:0">उप-शीर्षक 22/28: स्लिप डिस्क (Slip disc)</p>
+        <p style="font-size:var(--fs-h3);font-weight:600;margin:0">छोटा शीर्षक 19/21: क्षतिग्रस्त लिगामेंट, स्पॉन्डिलाइटिस</p>
+        <p style="margin:0">मुख्य टेक्स्ट 18px: संयुक्ताक्षर जाँच: क्षत्रिय, द्वितीय, श्रृंखला, ह्रदय, प्रत्यारोपण, कृत्रिम।</p>
+        <p class="small muted" style="margin:0">छोटा टेक्स्ट 15px: अपडेट की तारीख़, कैप्शन</p>
+      </div>
+      <div class="row">
+        <a class="btn btn-primary" href="#">मुख्य बटन</a>
+        <a class="btn btn-secondary" href="#">दूसरा बटन</a>
+        <a href="#">टेक्स्ट लिंक</a>
+      </div>
+      <div class="row">
+        <VerificationBadge confirmedOn={new Date('2026-12-25')} />
+        <VerificationBadge confirmedOn={null} />
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .ds { padding-top: var(--s5); }
+  .ds-note { background: var(--amber-tint); color: var(--amber); font-weight: 600; padding: var(--s2) var(--s3); border-radius: var(--radius-control); }
+  .ds-sec { padding-block: var(--s6); border-bottom: 1px solid var(--rule); }
+  .ds-label { font-size: 0.8125rem; color: var(--muted); margin-bottom: var(--s3); }
+  .hero { display: grid; gap: var(--s5); }
+  .lead { font-size: 1.0625rem; color: var(--muted); }
+  @media (min-width: 960px) { .hero { grid-template-columns: 1fr 1.05fr; align-items: center; gap: var(--s7); } .lead { font-size: 1.25rem; } }
+  .grid-regions { display: grid; grid-template-columns: 1fr; gap: var(--s3); }
+  @media (min-width: 600px) { .grid-regions { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 960px) { .grid-regions { grid-template-columns: repeat(4, 1fr); } }
+  .venues { display: grid; gap: var(--s4); margin-bottom: var(--s4); }
+  @media (min-width: 960px) { .venues { grid-template-columns: 1fr 1fr; } }
+  .venue { border: 1px solid var(--rule); border-radius: var(--radius-card); padding: var(--s4); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; margin-top: var(--s3); }
+  .venue .row .btn { flex: 1 1 100%; }
+  @media (min-width: 600px) { .venue .row .btn { flex: 0 1 auto; } }
+  .pin-todo { color: var(--amber); font-weight: 600; margin: var(--s3) 0 0; }
+  .art-h1 { font-size: var(--fs-display); }
+  .sw { list-style: none; padding: 0; margin: 0 0 var(--s5); display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s3); }
+  .sw li { display: flex; gap: var(--s2); align-items: center; font-size: var(--fs-small); line-height: 1.4; }
+  .chip { width: 40px; height: 40px; border-radius: var(--radius-control); border: 1px solid var(--rule); flex: none; }
+  .type-scale { display: grid; gap: var(--s3); margin-bottom: var(--s4); }
+</style>

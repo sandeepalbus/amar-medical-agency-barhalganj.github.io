@@ -1,0 +1,13 @@
+doctor: dr-avinash-singh
+venue: "Amar Medical Agency"
+venueHi: "अमर मेडिकल एजेंसी"
+address: "College Tiraha, College Road, Barhalganj, Gorakhpur, Uttar Pradesh 273402"
+addressHi: "कॉलेज तिराहा, कॉलेज रोड, बड़हलगंज, गोरखपुर 273402"
+areaHi: "बड़हलगंज"
+days: [sun]
+start: "10:30"
+end: "18:00"
+mapPinVerified: false
+confirmedOn: 2026-12-25
+order: 1
+status: verified

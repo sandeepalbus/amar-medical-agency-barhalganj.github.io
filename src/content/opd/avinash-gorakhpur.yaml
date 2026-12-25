@@ -1,0 +1,13 @@
+doctor: dr-avinash-singh
+venue: "Dr Avinash Singh Clinic"
+venueHi: "डॉ. अविनाश सिंह क्लिनिक"
+address: "Medical College Road, Rail Vihar Phase-2 Colony, Chargawa, Gorakhpur, Uttar Pradesh 273004"
+addressHi: "मेडिकल कॉलेज रोड, रेल विहार फेज़-2 कॉलोनी, चरगांवा, गोरखपुर 273004"
+areaHi: "गोरखपुर"
+days: [mon, tue, wed, thu, fri, sat]
+start: "14:00"
+end: "19:00"
+mapPinVerified: false
+confirmedOn: 2026-12-25
+order: 2
+status: verified

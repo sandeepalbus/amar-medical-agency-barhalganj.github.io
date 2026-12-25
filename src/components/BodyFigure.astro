@@ -1,0 +1,37 @@
+---
+// Tiny front-view pictogram with the relevant body region marked. Decorative; the tile label carries meaning.
+export type Region = 'knee' | 'back' | 'neck-shoulder' | 'hip' | 'hand-wrist' | 'foot-ankle' | 'fracture' | 'child';
+interface Props { region: Region; size?: number }
+const { region, size = 56 } = Astro.props;
+const marks: Record<Region, [number, number][]> = {
+  knee: [[15.6, 58], [24.4, 58]],
+  back: [[20, 34]],
+  'neck-shoulder': [[20, 13.5], [13, 17]],
+  hip: [[15, 41], [25, 41]],
+  'hand-wrist': [[7.5, 44], [32.5, 44]],
+  'foot-ankle': [[15, 75], [25, 75]],
+  fracture: [[10, 31]],
+  child: [],
+};
+const scale = region === 'child' ? 0.72 : 1;
+---
+<svg class="bf" viewBox="0 0 40 80" width={size / 2} height={size} aria-hidden="true" focusable="false">
+  <g transform={`translate(${20 - 20 * scale} ${80 - 80 * scale}) scale(${scale})`} fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.38">
+    <circle cx="20" cy="6.5" r="4.5" stroke-width="2.4" />
+    <path d="M13 16 Q20 13.5 27 16 L26 40 L14 40 Z" stroke-width="2.4" />
+    <path d="M13 17 L7.5 44" /><path d="M27 17 L32.5 44" />
+    <path d="M16 41 L15 76" /><path d="M24 41 L25 76" />
+  </g>
+  {region === 'child' && (
+    <g fill="none" stroke="currentColor" stroke-width="2" opacity="0.38">
+      <path d="M34 4 v14 M30 8 l4-4 4 4" />
+    </g>
+  )}
+  {marks[region].map(([x, y]) => (
+    <circle cx={x} cy={y} r="4" class="bf-mark" />
+  ))}
+</svg>
+<style>
+  .bf { flex: none; color: var(--ink); }
+  .bf-mark { fill: var(--blue); stroke: var(--paper); stroke-width: 1.5; }
+</style>
