@@ -5,7 +5,7 @@ import DoctorCard from '../../components/DoctorCard.astro';
 import { doctorsWithOpd } from '../../data/queries';
 const list = await doctorsWithOpd();
 ---
-<BaseLayout title="डॉक्टर: विशेषज्ञता, डिग्री और OPD | अमर मेडिकल एजेंसी, बड़हलगंज" description="अमर मेडिकल एजेंसी से जुड़े डॉक्टरों की सूची: विशेषज्ञता, डिग्री और OPD का दिन।">
+<BaseLayout title="डॉक्टर: विशेषज्ञता, डिग्री और OPD | डॉ. अविनाश सिंह, हड्डी रोग विशेषज्ञ" description="अमर मेडिकल एजेंसी से जुड़े डॉक्टरों की सूची: विशेषज्ञता, डिग्री और OPD का दिन।">
   <div class="wrap">
     <PageHeader title="डॉक्टर" intro="डॉक्टरों की डिग्री और OPD समय की पुष्टि के बाद ही उनकी जानकारी यहाँ जोड़ी जाती है।" crumbs={[{ label: 'डॉक्टर' }]} />
     <ul class="doc-list" role="list">

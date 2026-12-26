@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import { site, telHref, waHref } from '../data/site';
+---
+<div class="cta">
+  <p class="cta-t"><Icon name="calendar-days" size={40} /><span>अपनी समस्या के लिए डॉक्टर से परामर्श लें</span></p>
+  <div class="cta-b">
+    {site.phone.whatsapp && <a class="btn btn-wa" href={waHref} rel="noopener"><Icon name="message-circle" size={22} /> WhatsApp पर संपर्क करें</a>}
+    <a class="btn btn-orange" href={telHref}><Icon name="phone" size={22} /> कॉल करें <span class="nums">{site.phone.display}</span></a>
+  </div>
+</div>
+<style>
+  .cta { display: grid; gap: var(--s4); align-items: center; background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; padding: var(--s5); box-shadow: var(--shadow-card); }
+  .cta-t { display: flex; gap: var(--s3); align-items: center; margin: 0; font-weight: 800; font-size: 1.25rem; line-height: 1.4; color: var(--deep); }
+  .cta-t :global(svg) { flex: none; color: var(--blue); }
+  .cta-b { display: grid; gap: var(--s3); }
+  .cta-b .btn { justify-content: center; font-size: 1.0625rem; min-height: 52px; }
+  @media (min-width: 860px) { .cta { grid-template-columns: 1fr auto; padding: var(--s5) var(--s6); } .cta-b { grid-auto-flow: column; } }
+</style>

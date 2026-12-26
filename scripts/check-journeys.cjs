@@ -9,32 +9,34 @@ const check = (name, ok, info = '') => results.push([ok, name, info]);
   const p = await ctx.newPage();
 
   await p.goto(base + '/');
-  const slip = p.locator('.slip').first();
-  check('Home: OPD slip visible in first screen', (await slip.boundingBox()).y < 740);
-  const slipText = (await slip.innerText()).replace(/\u00a0/g, ' ');
-  check('Home: Sunday Barhalganj timing shown', slipText.includes('हर रविवार') && slipText.includes('10:30 AM') && slipText.includes('6:00 PM'));
-  check('Home: Mon–Sat Gorakhpur timing shown', slipText.includes('सोम–शनि') && slipText.includes('2:00 PM') && slipText.includes('7:00 PM'));
+  const card = p.locator('.cc').first();
+  check('Home: first clinic card starts in first screen', (await card.boundingBox()).y < 740);
+  const cards = (await p.locator('.clinics').innerText()).replace(/\u00a0/g, ' ');
+  check('Home: Sunday Barhalganj timing shown', cards.includes('प्रत्येक रविवार') && cards.includes('10:30 AM') && cards.includes('6:00 PM'));
+  check('Home: Mon–Sat Gorakhpur timing shown', cards.includes('सोमवार – शनिवार') && cards.includes('2:00 PM') && cards.includes('7:00 PM'));
+  check('Header call button visible on mobile', await p.locator('.mob-tel').isVisible());
   const tels = await p.$$eval('a[href^="tel:"]', (as) => [...new Set(as.map((a) => a.getAttribute('href')))]);
   check('All call links use +918887527372', tels.length === 1 && tels[0] === 'tel:+918887527372', tels.join(','));
   const was = await p.$$eval('a[href*="wa.me"]', (as) => [...new Set(as.map((a) => a.getAttribute('href')))]);
   check('WhatsApp links use 918887527372', was.length === 1 && was[0] === 'https://wa.me/918887527372', was.join(','));
   const bar = await p.locator('.mab').boundingBox();
-  check('Mobile action bar pinned to bottom', bar && Math.round(bar.y + bar.height) === 740);
+  check('Bottom tab bar pinned to bottom', bar && Math.round(bar.y + bar.height) === 740);
+  check('Home tab marked current', (await p.locator('.mab a[aria-current="page"]').getAttribute('href')) === '/');
 
   // Menu works without JS (<details>)
   await p.click('.nav-mob summary');
-  check('Menu opens without JavaScript', await p.locator('.nav-mob nav a[href="/opd/"]').isVisible());
+  check('Menu opens without JavaScript', await p.locator('.nav-mob nav a[href="/contact/"]').isVisible());
 
-  // Symptom tile → region section
+  // Problem tile leads to a page about that problem
   await p.goto(base + '/');
-  await p.click('a[href="/symptoms/#knee"]');
-  check('Symptom tile leads to knee section', p.url().endsWith('/symptoms/#knee') && await p.locator('#knee h2').isVisible());
+  await p.locator('.pt-a').first().click();
+  check('Problem tile opens knee page', /\/orthopaedics\/knee-pain\/$|\/symptoms\/#knee$/.test(p.url()), p.url());
 
-  // Directions from action bar → venues on contact page, both venues with map links
+  // Clinic tab → clinics page, both venues with map links
   await p.goto(base + '/');
-  await p.click('.mab a[href="/contact/#venues"]');
-  const maps = await p.$$eval('.vc a[href*="google.com/maps"]', (as) => as.length);
-  check('Contact: both venues have directions links', maps === 2, `found ${maps}`);
+  await p.click('.mab a[href="/contact/"]');
+  const maps = await p.$$eval('.cc a[href*="google.com/maps"]', (as) => as.length);
+  check('Clinics page: both venues have directions links', maps === 2, `found ${maps}`);
 
   // Content end of page not hidden behind action bar
   await p.goto(base + '/');

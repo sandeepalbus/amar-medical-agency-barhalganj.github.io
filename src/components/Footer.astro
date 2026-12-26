@@ -6,7 +6,7 @@ import { daysLabel, time12 } from '../data/format';
 const venues = await allVenues();
 const cols = [
   { h: 'जानकारी', links: [['/orthopaedics/', 'हड्डी रोग जानकारी'], ['/symptoms/', 'कहाँ तकलीफ़ है?'], ['/emergency/', 'इमरजेंसी में क्या करें'], ['/faq/', 'आम सवाल']] },
-  { h: 'हमारे बारे में', links: [['/doctors/dr-avinash-singh/', 'डॉ. अविनाश सिंह'], ['/pharmacy/', 'दवा दुकान'], ['/about/', 'हमारे बारे में'], ['/contact/', 'संपर्क व रास्ता']] },
+  { h: 'हमारे बारे में', links: [['/doctors/dr-avinash-singh/', 'डॉ. अविनाश सिंह'], ['/services/', 'सेवाएँ व विशेषज्ञता'], ['/contact/', 'क्लिनिक व रास्ता'], ['/pharmacy/', 'दवा दुकान (अमर मेडिकल एजेंसी)'], ['/about/', 'हमारे बारे में']] },
   { h: 'नीतियाँ', links: [['/editorial-policy/', 'संपादकीय नीति'], ['/medical-disclaimer/', 'चिकित्सा अस्वीकरण'], ['/privacy-policy/', 'गोपनीयता नीति'], ['/corrections-policy/', 'सुधार नीति']] },
 ];
 ---
@@ -15,10 +15,9 @@ const cols = [
     <div class="ft-top">
       <div class="ft-id">
         <Logo light />
-        <p class="small">{site.address.lineHi}, {site.address.localityHi} {site.address.pin}</p>
         <p class="ft-phone"><a href={telHref} class="nums">{site.phone.display}</a> <span class="small">(कॉल / <a href={waHref} rel="noopener">WhatsApp</a>)</span></p>
         <ul class="ft-opd small" role="list">
-          {venues.map((v) => <li><strong>{v.data.areaHi}:</strong> <span class="nums">{daysLabel(v.data.days)}, {time12(v.data.start)}–{time12(v.data.end)}</span></li>)}
+          {venues.map((v) => <li><strong>{v.data.venueHi}, {v.data.areaHi}:</strong> <span class="nums">{daysLabel(v.data.days)}, {time12(v.data.start)}–{time12(v.data.end)}</span><br /><span class="ft-addr">{v.data.addressHi}</span></li>)}
         </ul>
       </div>
       {cols.map((c) => (
@@ -28,7 +27,7 @@ const cols = [
         </nav>
       ))}
     </div>
-    <p class="small ft-disc">यह वेबसाइट सामान्य स्वास्थ्य जानकारी देती है; यह डॉक्टर की सलाह, जाँच या इलाज का विकल्प नहीं है। इमरजेंसी में 108 पर कॉल करें। © 2026 <span lang="en" translate="no">{site.name}</span></p>
+    <p class="small ft-disc">यह वेबसाइट सामान्य स्वास्थ्य जानकारी देती है; यह डॉक्टर की सलाह, जाँच या इलाज का विकल्प नहीं है। इमरजेंसी में 108 पर कॉल करें। © 2026 डॉ. अविनाश सिंह · <span lang="en" translate="no">{site.name}</span></p>
   </div>
 </footer>
 <style>
@@ -38,6 +37,8 @@ const cols = [
   @media (min-width: 720px) { .ft-top { grid-template-columns: 1fr 1fr; } }
   @media (min-width: 1040px) { .ft-top { grid-template-columns: 1.6fr 1fr 1fr 1fr; } }
   .ft-id p { margin: var(--s3) 0 0; }
+  .ft-addr { color: var(--sky); }
+  .ft-opd li { margin-bottom: var(--s2); }
   .ft-phone { font-size: 1.375rem; font-weight: 800; }
   .ft-phone a { text-decoration: none; }
   .ft-opd { list-style: none; padding: 0; margin: var(--s3) 0 0; color: var(--sky); }

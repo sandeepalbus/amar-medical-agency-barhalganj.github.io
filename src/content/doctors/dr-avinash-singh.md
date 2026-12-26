@@ -7,6 +7,8 @@ specialityHi: "हड्डी एवं जोड़ रोग"
 qualifications: ["MBBS", "MS (Orthopaedics)"]
 designation: "Assistant Professor, Orthopaedics"
 institution: "BRD Medical College, Gorakhpur"
+designationHi: "सहायक आचार्य (Assistant Professor)"
+institutionHi: "BRD मेडिकल कॉलेज, गोरखपुर"
 designationVerifiedOn: null
 registration:
   council: "Delhi Medical Council"

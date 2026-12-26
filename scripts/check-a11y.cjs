@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 const { AxeBuilder } = require('@axe-core/playwright');
 const base = process.argv[2] || 'http://localhost:4321';
-const routes = ['/', '/opd/', '/doctors/', '/doctors/dr-avinash-singh/', '/contact/', '/symptoms/', '/orthopaedics/', '/emergency/', '/about/', '/editorial-policy/', '/medical-disclaimer/', '/privacy-policy/', '/corrections-policy/', '/design-system/', '/404.html', '/pharmacy/', '/faq/', '/orthopaedics/knee-pain/', '/orthopaedics/slip-disc-sciatica/', '/orthopaedics/plaster-care/', '/orthopaedics/bow-legs-knock-knees/', '/orthopaedics/knee/', '/orthopaedics/foot-ankle/'];
+const routes = ['/', '/opd/', '/doctors/', '/doctors/dr-avinash-singh/', '/contact/', '/symptoms/', '/orthopaedics/', '/emergency/', '/about/', '/editorial-policy/', '/medical-disclaimer/', '/privacy-policy/', '/corrections-policy/', '/design-system/', '/404.html', '/pharmacy/', '/faq/', '/services/', '/orthopaedics/knee-pain/', '/orthopaedics/slip-disc-sciatica/', '/orthopaedics/plaster-care/', '/orthopaedics/bow-legs-knock-knees/', '/orthopaedics/knee/', '/orthopaedics/foot-ankle/'];
 (async () => {
   const b = await chromium.launch();
   let failed = 0;

@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './Icon.astro';
+import { telHref, waHref, mapsSearch, site } from '../data/site';
+import { daysLong, time12 } from '../data/format';
+interface Props { venue: CollectionEntry<'opd'>; tone?: 'teal' | 'orange'; headingLevel?: 'h2' | 'h3' }
+const { venue, tone = 'teal', headingLevel = 'h3' } = Astro.props;
+const v = venue.data;
+const H = headingLevel;
+const isShop = /एजेंसी|Agency/.test(v.venueHi + v.venue);
+---
+<article class:list={['cc', `cc-${tone}`]} id={`venue-${venue.id}`}>
+  <div class="cc-main">
+    <span class="cc-ico" aria-hidden="true"><Icon name={isShop ? 'store' : 'hospital'} size={34} /></span>
+    <div class="cc-id">
+      <p class="cc-tag">{v.areaHi} क्लिनिक</p>
+      <H class="cc-name">{v.venueHi}</H>
+      <p class="cc-addr"><Icon name="map-pin" size={18} /> <span>{v.addressHi}</span></p>
+    </div>
+    <div class="cc-time">
+      <p class="cc-days"><Icon name="calendar-days" size={22} /> {daysLong(v.days)}</p>
+      <p class="cc-hours"><Icon name="clock" size={22} /> <span class="pill nums">{time12(v.start)} – {time12(v.end)}</span></p>
+    </div>
+  </div>
+  <div class="cc-btns">
+    {site.phone.whatsapp && <a class="btn btn-wa" href={waHref} rel="noopener"><Icon name="message-circle" /> WhatsApp पर संपर्क करें</a>}
+    <a class="btn btn-secondary" href={telHref}><Icon name="phone" /> कॉल करें</a>
+    <a class="btn btn-secondary" href={v.mapUrl ?? mapsSearch(v.address)} rel="noopener"><Icon name="map-pin" /> लोकेशन / Maps देखें</a>
+  </div>
+</article>
+<style>
+  .cc { background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; padding: var(--s4); box-shadow: var(--shadow-card); scroll-margin-top: var(--s4); }
+  .cc-main { display: grid; grid-template-columns: auto 1fr; gap: var(--s3) var(--s4); align-items: start; }
+  .cc-ico { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; background: var(--mist); color: var(--blue); }
+  .cc-orange .cc-ico { background: var(--orange-tint); color: var(--orange); }
+  .cc-tag { display: inline-block; margin: 0 0 var(--s1); padding: 2px 14px; border-radius: 999px; background: var(--deep); color: #fff; font-weight: 700; font-size: var(--fs-small); }
+  .cc-orange .cc-tag { background: var(--orange); }
+  .cc-name { font-size: 1.25rem; margin: 0 0 var(--s1); }
+  .cc-addr { display: flex; gap: var(--s1); align-items: flex-start; margin: 0; font-size: var(--fs-small); color: var(--muted); line-height: 1.55; }
+  .cc-addr :global(svg) { flex: none; color: var(--orange); margin-top: 3px; }
+  .cc-time { grid-column: 1 / -1; display: grid; gap: var(--s2); padding-top: var(--s3); border-top: 1px dashed var(--rule); }
+  .cc-time p { display: flex; align-items: center; gap: var(--s2); margin: 0; font-weight: 800; font-size: 1.1875rem; color: var(--ink); }
+  .cc-time :global(svg) { flex: none; color: var(--blue); }
+  .pill { background: var(--orange); color: #fff; border-radius: 999px; padding: 4px 16px; font-size: 1.125rem; font-weight: 800; }
+  .cc-btns { display: grid; gap: var(--s2); margin-top: var(--s4); }
+  .cc-btns .btn { justify-content: center; }
+  @media (min-width: 720px) {
+    .cc { padding: var(--s5); }
+    .cc-main { grid-template-columns: auto 1fr auto; }
+    .cc-time { grid-column: auto; border-top: 0; border-left: 1px solid var(--rule); padding: 0 0 0 var(--s5); align-self: center; }
+    .cc-btns { grid-template-columns: 1.3fr 1fr 1.3fr; }
+  }
+</style>

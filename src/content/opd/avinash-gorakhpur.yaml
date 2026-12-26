@@ -9,5 +9,5 @@ start: "14:00"
 end: "19:00"
 mapPinVerified: false
 confirmedOn: 2026-12-25
-order: 2
+order: 1
 status: verified

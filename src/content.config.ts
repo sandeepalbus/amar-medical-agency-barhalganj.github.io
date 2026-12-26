@@ -15,6 +15,8 @@ const doctors = defineCollection({
         speciality: z.string(),
         specialityHi: z.string(),
         qualifications: z.array(z.string()).min(1),
+        designationHi: z.string().nullable().default(null),
+        institutionHi: z.string().nullable().default(null),
         designation: z.string().nullable(),
         institution: z.string().nullable(),
         designationVerifiedOn: isoDate.nullable(),

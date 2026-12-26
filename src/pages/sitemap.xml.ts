@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 
 // Only canonical, indexable, published pages. Draft/noindex pages are never listed.
 // Add a path here only after its content is verified (and its page drops `noindex`).
-const staticIndexable = ['/', '/opd/', '/doctors/', '/contact/', '/about/', '/editorial-policy/', '/medical-disclaimer/', '/privacy-policy/', '/corrections-policy/', '/pharmacy/', '/faq/'];
+const staticIndexable = ['/', '/opd/', '/doctors/', '/contact/', '/about/', '/editorial-policy/', '/medical-disclaimer/', '/privacy-policy/', '/corrections-policy/', '/pharmacy/', '/faq/', '/services/'];
 
 export const GET: APIRoute = async ({ site }) => {
   const doctors = await getCollection('doctors', (d) => d.data.status === 'verified');

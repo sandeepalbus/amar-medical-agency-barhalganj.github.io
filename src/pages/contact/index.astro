@@ -1,21 +1,24 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import VenueCard from '../../components/VenueCard.astro';
+import ClinicCard from '../../components/ClinicCard.astro';
+import OpdLive from '../../components/OpdLive.astro';
+import { doctorsWithOpd } from '../../data/queries';
 import JsonLd from '../../components/JsonLd.astro';
 import Icon from '../../components/Icon.astro';
 import { allVenues } from '../../data/queries';
 import { site, telHref, waHref } from '../../data/site';
 const venues = await allVenues();
+const sessions = (await doctorsWithOpd()).flatMap((d) => d.sessions);
 const ld = {
   '@context': 'https://schema.org', '@type': 'Pharmacy', name: site.name, telephone: site.phone.e164,
   address: { '@type': 'PostalAddress', streetAddress: site.address.line, addressLocality: site.address.locality, addressRegion: site.address.region, postalCode: site.address.pin, addressCountry: 'IN' },
   url: new URL('/', Astro.site).href,
 };
 ---
-<BaseLayout title="संपर्क और रास्ता: कॉल, WhatsApp और पता | अमर मेडिकल एजेंसी, बड़हलगंज" description={`अमर मेडिकल एजेंसी, कॉलेज तिराहा, बड़हलगंज (गोरखपुर) ${site.address.pin}। फ़ोन व WhatsApp ${site.phone.display}। डॉ. अविनाश सिंह क्लिनिक, गोरखपुर का पता भी।`}>
+<BaseLayout title="क्लिनिक, OPD समय और रास्ता: कॉल, WhatsApp और पता | डॉ. अविनाश सिंह, हड्डी रोग विशेषज्ञ" description={`अमर मेडिकल एजेंसी, कॉलेज तिराहा, बड़हलगंज (गोरखपुर) ${site.address.pin}। फ़ोन व WhatsApp ${site.phone.display}। डॉ. अविनाश सिंह क्लिनिक, गोरखपुर का पता भी।`}>
   <div class="wrap">
-    <PageHeader title="संपर्क और रास्ता" crumbs={[{ label: 'संपर्क' }]} />
+    <PageHeader title="क्लिनिक, OPD समय और रास्ता" crumbs={[{ label: 'क्लिनिक' }]} />
     <div class="quick">
       <p class="num">फ़ोन / WhatsApp: <a href={telHref} class="nums">{site.phone.display}</a></p>
       <div class="row">
@@ -23,8 +26,9 @@ const ld = {
         {site.phone.whatsapp && <a class="btn btn-secondary" href={waHref} rel="noopener"><Icon name="message-circle" /> WhatsApp करें</a>}
       </div>
     </div>
-    <h2 id="venues">दोनों जगहों का पता</h2>
-    <div class="venues">{venues.map((v) => <VenueCard venue={v} doctorName="डॉ. अविनाश सिंह" />)}</div>
+    <h2 id="venues">डॉ. अविनाश सिंह के दो क्लिनिक</h2>
+    <div class="live"><OpdLive sessions={sessions} /></div>
+    <div class="venues">{venues.map((v, i) => <ClinicCard venue={v} tone={i % 2 ? 'orange' : 'teal'} />)}</div>
     <p class="small muted">दवा दुकान का समय और डॉक्टर का OPD समय अलग-अलग हैं। {site.storeHours ? `दुकान: ${site.storeHours}।` : ''}</p>
   </div>
   <JsonLd data={ld} />
@@ -36,5 +40,5 @@ const ld = {
   @media (min-width: 600px) { .row { display: flex; } }
   #venues { scroll-margin-top: var(--s4); }
   .venues { display: grid; gap: var(--s4); margin-bottom: var(--s4); }
-  @media (min-width: 960px) { .venues { grid-template-columns: 1fr 1fr; } }
+  .live { margin-bottom: var(--s4); }
 </style>

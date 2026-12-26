@@ -11,7 +11,7 @@ const pages = [
   ['/privacy-policy/', 'गोपनीयता नीति'], ['/corrections-policy/', 'सुधार नीति'], ['/404.html', '404 पेज'],
 ];
 // v2 pages, then every built article/category page (label from its <h1>).
-pages.splice(8, 0, ['/pharmacy/', 'दवा दुकान'], ['/faq/', 'आम सवाल']);
+pages.splice(1, 0, ['/services/', 'सेवाएँ व विशेषज्ञता']); pages.splice(9, 0, ['/pharmacy/', 'दवा दुकान'], ['/faq/', 'आम सवाल']);
 const orthoDir = path.join(dist, 'orthopaedics');
 const h1 = (r) => (fs.readFileSync(path.join(dist, r, 'index.html'), 'utf8').match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [, r])[1].replace(/<[^>]+>/g, '').trim();
 const orthoPages = fs.readdirSync(orthoDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `/orthopaedics/${d.name}/`);
@@ -88,8 +88,8 @@ const out = `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>पूर्वावलोकन: अमर मेडिकल एजेंसी वेबसाइट (सभी पेज)</title>
-<meta name="claude:search" content="Review preview of a Hindi-first, mobile-first website for a pharmacy and an orthopaedic doctor's OPD. Pick any page from an index: home, OPD timings, doctor profile, pharmacy, FAQ, symptom finder, 14 Hindi orthopaedic articles with illustrations, topic pages, emergency guidance, contact and policies. Blue-and-white clinic style with a printed OPD slip.">
+<title>पूर्वावलोकन: डॉ. अविनाश सिंह वेबसाइट (सभी पेज)</title>
+<meta name="claude:search" content="Review preview of a Hindi-first, mobile-first website for a pharmacy and an orthopaedic doctor's OPD. Pick any page from an index: home, OPD timings, doctor profile, pharmacy, FAQ, symptom finder, 14 Hindi orthopaedic articles with illustrations, topic pages, emergency guidance, contact and policies. Teal-and-orange doctor-first design with clinic cards.">
 <style>${allCss}\n${previewCss}</style>
 </head>
 <body>

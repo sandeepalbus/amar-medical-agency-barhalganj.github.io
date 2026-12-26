@@ -26,3 +26,12 @@ export function time12(hhmm: string): string {
 export function dateHi(d: Date): string {
   return new Intl.DateTimeFormat('hi-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(d);
 }
+
+/** Long form for headings: "प्रत्येक रविवार" or "सोमवार – शनिवार". */
+export function daysLong(days: string[]): string {
+  if (days.length === 1) return `प्रत्येक ${dayHi[days[0]]}`;
+  const idx = days.map((d) => order.indexOf(d)).sort((a, b) => a - b);
+  const contiguous = idx.every((v, i) => i === 0 || v === idx[i - 1] + 1);
+  if (contiguous) return `${dayHi[order[idx[0]]]} – ${dayHi[order[idx[idx.length - 1]]]}`;
+  return idx.map((i) => dayHi[order[i]]).join(', ');
+}

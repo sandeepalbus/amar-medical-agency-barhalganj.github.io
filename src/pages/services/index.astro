@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProblemTiles from '../../components/ProblemTiles.astro';
+import ConsultCta from '../../components/ConsultCta.astro';
+import Icon from '../../components/Icon.astro';
+import { expertise } from '../../data/services';
+import { buildableArticles } from '../../data/queries';
+const ids = new Set((await buildableArticles()).map((a) => a.id));
+---
+<BaseLayout title="सेवाएँ व विशेषज्ञता: जोड़ प्रत्यारोपण, आर्थ्रोस्कोपी, फ्रैक्चर, खेल की चोटें | डॉ. अविनाश सिंह" description="डॉ. अविनाश सिंह (MS Orthopaedics) की विशेषज्ञता: जोड़ प्रत्यारोपण, आर्थ्रोस्कोपी, ट्रॉमा व फ्रैक्चर, खेल की चोटें और रीढ़ से जुड़ी समस्याओं में परामर्श।">
+  <div class="wrap">
+    <PageHeader title="सेवाएँ व विशेषज्ञता" intro="इन समस्याओं में डॉ. अविनाश सिंह से OPD में परामर्श ले सकते हैं। जाँच के बाद ही तय होता है कि दवा, व्यायाम, प्लास्टर या ऑपरेशन में से क्या ठीक रहेगा।" crumbs={[{ label: 'सेवाएँ' }]} />
+    <ul class="ex" role="list">
+      {expertise.map((e) => {
+        const href = e.article && ids.has(e.article) ? `/orthopaedics/${e.article}/` : ('href' in e && e.href) || null;
+        return (
+          <li class="card">
+            <span class="ic"><Icon name={e.icon} size={30} /></span>
+            <h2>{e.title} <span lang="en">({e.en})</span></h2>
+            <p>{e.text}</p>
+            {href && <a class="link-arrow" href={href}>{href === '/emergency/' ? 'इमरजेंसी में क्या करें →' : 'जानकारी पढ़ें →'}</a>}
+          </li>
+        );
+      })}
+    </ul>
+    <p class="small muted note">OPD में परामर्श होता है। ऑपरेशन या कोई प्रक्रिया ज़रूरी हो, तो वह कहाँ और कैसे होगी, यह डॉक्टर OPD में बताएँगे।</p>
+    <h2 class="h2">किन समस्याओं में परामर्श लें?</h2>
+    <ProblemTiles />
+    <div class="cta"><ConsultCta /></div>
+  </div>
+</BaseLayout>
+<style>
+  .ex { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+  @media (min-width: 700px) { .ex { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1040px) { .ex { grid-template-columns: repeat(3, 1fr); } }
+  .ex li { padding: var(--s5); display: flex; flex-direction: column; border-radius: 16px; }
+  .ic { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--mist); color: var(--blue); margin-bottom: var(--s3); }
+  .ex h2 { font-size: var(--fs-h3); margin: 0 0 var(--s2); }
+  .ex h2 span { font-weight: 600; color: var(--muted); font-size: 0.85em; }
+  .ex p { color: var(--muted); flex: 1; }
+  .note { margin: var(--s4) 0 var(--s7); }
+  .h2 { margin-bottom: var(--s4); }
+  .cta { margin: var(--s6) 0 var(--s7); }
+</style>

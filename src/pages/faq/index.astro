@@ -7,7 +7,7 @@ import { site, telHref } from '../../data/site';
 const all = moreFaq.flatMap((g) => g.items);
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: all.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
-<BaseLayout title="आम सवाल: OPD समय, फ़ीस, दवा दुकान, होम डिलीवरी | अमर मेडिकल एजेंसी, बड़हलगंज" description="बड़हलगंज में हड्डी रोग OPD का समय, नंबर और फ़ीस की जानकारी, गोरखपुर क्लिनिक का पता, दवा दुकान और होम डिलीवरी से जुड़े आम सवाल।">
+<BaseLayout title="आम सवाल: OPD समय, फ़ीस, दवा दुकान, होम डिलीवरी | डॉ. अविनाश सिंह, हड्डी रोग विशेषज्ञ" description="बड़हलगंज में हड्डी रोग OPD का समय, नंबर और फ़ीस की जानकारी, गोरखपुर क्लिनिक का पता, दवा दुकान और होम डिलीवरी से जुड़े आम सवाल।">
   <div class="wrap faqp">
     <PageHeader title="आम सवाल" intro="जवाब न मिले तो सीधे पूछें:" crumbs={[{ label: 'आम सवाल' }]} />
     <p class="call"><a class="btn btn-primary" href={telHref}>कॉल / WhatsApp: <span class="nums">{site.phone.display}</span></a></p>

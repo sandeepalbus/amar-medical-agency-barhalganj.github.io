@@ -6,7 +6,7 @@ import RedFlagBox from '../../components/RedFlagBox.astro';
 import { doctorsWithOpd } from '../../data/queries';
 const list = (await doctorsWithOpd()).filter((d) => d.sessions.length > 0);
 ---
-<BaseLayout title="OPD समय: डॉक्टरों के परामर्श का दिन और समय | अमर मेडिकल एजेंसी" description="बड़हलगंज और गोरखपुर में डॉ. अविनाश सिंह (हड्डी रोग) के OPD का दिन, समय और पता। हर समय की पुष्टि की तारीख़ के साथ।">
+<BaseLayout title="OPD समय: डॉक्टरों के परामर्श का दिन और समय | डॉ. अविनाश सिंह" description="बड़हलगंज और गोरखपुर में डॉ. अविनाश सिंह (हड्डी रोग) के OPD का दिन, समय और पता। हर समय की पुष्टि की तारीख़ के साथ।">
   <div class="wrap">
     <PageHeader title="OPD समय" intro="हर डॉक्टर का OPD दिन, समय और जगह। समय बदल सकता है, इसलिए दूर से आ रहे हों तो निकलने से पहले एक बार कॉल कर लें।" crumbs={[{ label: 'OPD समय' }]} />
     <div class="list">

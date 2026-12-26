@@ -55,7 +55,7 @@ const articleLd = art && art.reviewer ? {
 const indexable = p.kind === 'article' ? p.article.data.status === 'verified' : p.list.every((a) => a.data.status === 'verified');
 ---
 {p.kind === 'article' && art ? (
-<BaseLayout title={`${art.a.title} | अमर मेडिकल एजेंसी`} description={art.a.description} noindex={!indexable}>
+<BaseLayout title={`${art.a.title} | डॉ. अविनाश सिंह`} description={art.a.description} noindex={!indexable}>
   <JsonLd data={crumbLd} />
   {articleLd && <JsonLd data={articleLd} />}
   <div class="wrap art-wrap">
@@ -106,7 +106,7 @@ const indexable = p.kind === 'article' ? p.article.data.status === 'verified' : 
   </div>
 </BaseLayout>
 ) : p.kind === 'category' ? (
-<BaseLayout title={`${p.category.title} (${p.category.titleEn}) की समस्याएँ: आसान हिंदी जानकारी | अमर मेडिकल एजेंसी`} description={`${p.category.title} से जुड़ी आम समस्याएँ, कारण, घर पर देखभाल, खतरे के लक्षण और हड्डी रोग विशेषज्ञ को कब दिखाएँ।`} noindex={!indexable}>
+<BaseLayout title={`${p.category.title} (${p.category.titleEn}) की समस्याएँ: आसान हिंदी जानकारी | डॉ. अविनाश सिंह`} description={`${p.category.title} से जुड़ी आम समस्याएँ, कारण, घर पर देखभाल, खतरे के लक्षण और हड्डी रोग विशेषज्ञ को कब दिखाएँ।`} noindex={!indexable}>
   <JsonLd data={crumbLd} />
   <section class="band band-mist cat-hero">
     <div class="wrap cat-hero-in">

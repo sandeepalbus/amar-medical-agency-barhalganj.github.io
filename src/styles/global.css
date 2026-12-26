@@ -95,6 +95,10 @@ a:hover { color: var(--blue-press); text-decoration-thickness: 2px; }
 .btn-ghost-light { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.7); }
 .btn-ghost-light:hover { background: rgb(255 255 255 / 0.12); color: #fff; text-decoration: none; }
 
+.btn-wa { background: var(--wa); color: #fff; border-color: var(--wa); }
+.btn-wa:hover { background: var(--wa-press); border-color: var(--wa-press); color: #fff; text-decoration: none; }
+.btn-orange { background: var(--orange); color: #fff; border-color: var(--orange); }
+.btn-orange:hover { background: var(--orange-press); border-color: var(--orange-press); color: #fff; text-decoration: none; }
 .card { background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius-card); }
 .link-arrow { font-weight: 700; text-decoration: none; }
 .link-arrow:hover { text-decoration: underline; }

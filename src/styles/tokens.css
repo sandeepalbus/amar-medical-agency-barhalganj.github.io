@@ -1,20 +1,25 @@
 /* Design tokens: single source. Contrast ratios measured (WCAG 2.x) in docs/discovery-proposal.md §6.2 */
 :root {
   /* Colour */
-  --ink: #0e2640;        /* text, headings: 15.3:1 on white */
-  --blue: #1d4f91;       /* primary actions, links: 8.1:1 */
-  --blue-soft: #2b6cc4;  /* focus ring, large text, icons only */
-  --blue-press: #163d70;
-  --deep: #10335f;       /* hero / brand band; white text 12.4:1 */
-  --deep-2: #0b2748;
-  --sky: #cfe0f5;        /* light text on deep (9.9:1 on --deep) */
-  --mist: #eef4fb;       /* section surfaces, OPD slip */
+  --ink: #13302e;        /* text, headings: 14.1:1 on white */
+  --blue: #0f6e66;       /* (teal) primary actions, links: 6.1:1; 5.5:1 on --mist */
+  --blue-soft: #14897e;  /* focus ring, large text, icons only */
+  --blue-press: #0b5c56;
+  --deep: #0d4a47;       /* hero / brand band; white text 10.1:1 */
+  --deep-2: #083b38;     /* white 12.4:1 */
+  --sky: #cdeee6;        /* light text on deep (8.1:1 on --deep) */
+  --mist: #e9f6f3;       /* section surfaces, OPD slip */
   --paper: #ffffff;
-  --muted: #4a5d73;      /* secondary text: 6.8:1 */
-  --rule: #d5e1ef;       /* 1px dividers */
+  --muted: #4d6462;      /* secondary text: 6.3:1 */
+  --rule: #d3e6e1;       /* 1px dividers */
   --red: #b42318;        /* urgency ONLY */
   --red-tint: #fdf1f0;
   --green: #17663f;      /* "confirmed" marks */
+  --wa: #15803d;         /* WhatsApp buttons: white 5.0:1 */
+  --wa-press: #166534;
+  --orange: #c2410c;     /* accent: time pills, call CTA; white 5.2:1 */
+  --orange-press: #9a3412;
+  --orange-tint: #fff1e8;
   --green-tint: #eef7f2;
   --amber: #8a4b00;      /* "not yet confirmed" (draft/preview) */
   --amber-tint: #fff6e8;
@@ -37,7 +42,8 @@
   /* Shape */
   --radius-control: 8px;
   --radius-card: 12px;
-  --shadow: 0 1px 2px rgb(14 38 64 / 0.08);
+  --shadow: 0 1px 2px rgb(19 48 46 / 0.08);
+  --shadow-card: 0 6px 20px -8px rgb(13 74 71 / 0.25);
   --tap: 48px;
 
   /* Layout */

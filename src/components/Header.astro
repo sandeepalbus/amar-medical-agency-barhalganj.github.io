@@ -4,22 +4,23 @@ import Logo from './Logo.astro';
 import { telHref, site } from '../data/site';
 const nav = [
   { href: '/', label: 'होम' },
-  { href: '/opd/', label: 'OPD समय' },
   { href: '/doctors/dr-avinash-singh/', label: 'डॉक्टर' },
-  { href: '/orthopaedics/', label: 'हड्डी रोग जानकारी' },
+  { href: '/services/', label: 'सेवाएँ' },
+  { href: '/orthopaedics/', label: 'हेल्थ जानकारी' },
+  { href: '/contact/', label: 'क्लिनिक व OPD' },
   { href: '/pharmacy/', label: 'दवा दुकान' },
-  { href: '/contact/', label: 'संपर्क' },
 ];
 const path = Astro.url.pathname;
 const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined;
 ---
 <header class="hd">
   <div class="wrap hd-in">
-    <a href="/" class="brand" aria-label="अमर मेडिकल एजेंसी: होम"><Logo /></a>
+    <a href="/" class="brand" aria-label="डॉ. अविनाश सिंह: होम"><Logo /></a>
     <nav aria-label="मुख्य मेन्यू" class="nav-desk">
       <ul role="list">{nav.slice(1).map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}</ul>
       <a class="btn btn-primary" href={telHref}><Icon name="phone" /> <span class="nums">{site.phone.display}</span></a>
     </nav>
+    <a class="mob-tel" href={telHref} aria-label={`कॉल करें: ${site.phone.display}`}><Icon name="phone" size={22} /></a>
     <details class="nav-mob">
       <summary><Icon name="menu" size={22} /> <span>मेन्यू</span></summary>
       <nav aria-label="मुख्य मेन्यू (मोबाइल)">
@@ -31,9 +32,11 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
 </header>
 <style>
   .hd { background: var(--paper); border-bottom: 1px solid var(--rule); }
-  .hd-in { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); min-height: 68px; position: relative; }
+  .hd-in { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 68px; position: relative; }
   .brand { text-decoration: none; padding-block: var(--s2); }
   .nav-desk { display: none; }
+  .mob-tel { margin-left: auto; display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: 50%; background: var(--orange); color: #fff; }
+  .mob-tel:hover { background: var(--orange-press); color: #fff; }
   .nav-mob summary { display: flex; align-items: center; gap: var(--s2); min-height: var(--tap); padding: 0 var(--s3); border: 1px solid var(--rule); border-radius: var(--radius-control); cursor: pointer; font-weight: 700; list-style: none; color: var(--deep); }
   .nav-mob summary::-webkit-details-marker { display: none; }
   .nav-mob[open] summary { background: var(--mist); }
@@ -43,7 +46,7 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
   .mob-call { padding: var(--s4) var(--gutter); margin: 0; }
   [aria-current='page'] { color: var(--ink) !important; }
   @media (min-width: 1040px) {
-    .nav-mob { display: none; }
+    .nav-mob, .mob-tel { display: none; }
     .nav-desk { display: flex; align-items: center; gap: var(--s5); }
     .nav-desk ul { list-style: none; display: flex; gap: var(--s4); margin: 0; padding: 0; }
     .nav-desk ul a { font-weight: 700; text-decoration: none; padding-block: var(--s2); }
