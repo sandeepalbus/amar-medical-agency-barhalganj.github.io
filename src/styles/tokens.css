@@ -20,12 +20,15 @@
   --orange: #c2410c;     /* accent: time pills, call CTA; white 5.2:1 */
   --orange-press: #9a3412;
   --orange-tint: #fff1e8;
+  --orange-big: #e65b07; /* design orange: ONLY for bold text >= 19px (3.5:1, WCAG large text) */
+  --wa-design: #02851b;  /* white 4.9:1 */
+  --teal-ink: #064444;   /* design teal: white 10.4:1 */
   --green-tint: #eef7f2;
   --amber: #8a4b00;      /* "not yet confirmed" (draft/preview) */
   --amber-tint: #fff6e8;
 
   /* Type */
-  --font: 'Noto Sans Devanagari', 'Noto Sans', system-ui, sans-serif;
+  --font: 'Poppins', system-ui, sans-serif; /* Poppins covers Devanagari + Latin (matches owner's design) */
   --fs-display: 2rem;    /* 32px */
   --fs-h2: 1.5rem;       /* 24px */
   --fs-h3: 1.1875rem;    /* 19px */
@@ -49,7 +52,7 @@
   /* Layout */
   --page-max: 1120px;
   --gutter: var(--s4);
-  --actionbar-h: 64px;
+  --actionbar-h: 76px;
 }
 
 @media (min-width: 960px) {

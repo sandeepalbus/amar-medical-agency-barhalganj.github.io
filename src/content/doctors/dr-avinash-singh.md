@@ -34,8 +34,10 @@ research:
   - { title: "Comparative analysis of short-term outcome of ACL reconstruction by tibial attachment preserving versus sacrificing hamstring graft technique", citation: null }
   - { title: "Functional outcome of arthroscopic meniscal repair by all-inside and inside-out technique: a clinical study", citation: null }
   - { title: "Assessment of functional outcome of PHN in proximal humerus fracture: a clinical study", citation: null }
-photo: null
-photoConsentOn: null
+# Temporary: cropped from the owner's homepage design; owner confirmed (26 Dec 2026) it is a real photo with consent.
+# Replace with the original high-resolution file when supplied.
+photo: "../../assets/doctors/dr-avinash-singh.jpg"
+photoConsentOn: 2026-12-26
 source: "CV PDF supplied by owner, 25 Dec 2026"
 status: "draft"
 ---

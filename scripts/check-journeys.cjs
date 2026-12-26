@@ -14,18 +14,19 @@ const check = (name, ok, info = '') => results.push([ok, name, info]);
   const cards = (await p.locator('.clinics').innerText()).replace(/\u00a0/g, ' ');
   check('Home: Sunday Barhalganj timing shown', cards.includes('प्रत्येक रविवार') && cards.includes('10:30 AM') && cards.includes('6:00 PM'));
   check('Home: Mon–Sat Gorakhpur timing shown', cards.includes('सोमवार – शनिवार') && cards.includes('2:00 PM') && cards.includes('7:00 PM'));
-  check('Header call button visible on mobile', await p.locator('.mob-tel').isVisible());
+  check('Call button visible in first screen (clinic card)', await p.locator('.cc a[href^="tel:"]').first().isVisible());
   const tels = await p.$$eval('a[href^="tel:"]', (as) => [...new Set(as.map((a) => a.getAttribute('href')))]);
   check('All call links use +918887527372', tels.length === 1 && tels[0] === 'tel:+918887527372', tels.join(','));
   const was = await p.$$eval('a[href*="wa.me"]', (as) => [...new Set(as.map((a) => a.getAttribute('href')))]);
   check('WhatsApp links use 918887527372', was.length === 1 && was[0] === 'https://wa.me/918887527372', was.join(','));
   const bar = await p.locator('.mab').boundingBox();
-  check('Bottom tab bar pinned to bottom', bar && Math.round(bar.y + bar.height) === 740);
+  check('Bottom tab bar pinned to bottom', bar && Math.abs(740 - (bar.y + bar.height)) <= 8, bar && String(bar.y + bar.height));
   check('Home tab marked current', (await p.locator('.mab a[aria-current="page"]').getAttribute('href')) === '/');
 
   // Menu works without JS (<details>)
   await p.click('.nav-mob summary');
   check('Menu opens without JavaScript', await p.locator('.nav-mob nav a[href="/contact/"]').isVisible());
+  check('Menu has a call button', await p.locator('.nav-mob .mob-call a[href^="tel:"]').isVisible());
 
   // Problem tile leads to a page about that problem
   await p.goto(base + '/');

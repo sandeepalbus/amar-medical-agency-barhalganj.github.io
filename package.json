@@ -15,7 +15,7 @@
     "build:review": "INCLUDE_DRAFTS=1 astro build"
   },
   "dependencies": {
-    "@fontsource/noto-sans-devanagari": "6.0.0",
+    "@fontsource/poppins": "6.0.0",
     "astro": "7.5.3"
   },
   "devDependencies": {

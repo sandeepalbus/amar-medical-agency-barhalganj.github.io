@@ -1,27 +1,17 @@
 ---
+// Homepage: owner's design (26 Dec 2026), section for section.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DoctorHero from '../components/DoctorHero.astro';
 import ClinicCard from '../components/ClinicCard.astro';
-import OpdLive from '../components/OpdLive.astro';
+import ServiceGrid from '../components/ServiceGrid.astro';
 import ProblemTiles from '../components/ProblemTiles.astro';
 import ConsultCta from '../components/ConsultCta.astro';
-import RedFlagBox from '../components/RedFlagBox.astro';
-import ArticleCard from '../components/ArticleCard.astro';
 import Icon from '../components/Icon.astro';
-import JsonLd from '../components/JsonLd.astro';
-import { doctorsWithOpd, allVenues, buildableArticles } from '../data/queries';
-import { site, telHref } from '../data/site';
-import { pharmacyServices } from '../data/pharmacy';
-import { expertise } from '../data/services';
-import { homeFaq } from '../data/faq';
+import { doctorsWithOpd, allVenues } from '../data/queries';
 
 const list = await doctorsWithOpd();
 const featured = list.find((d) => d.doctor.id === 'dr-avinash-singh') ?? list[0];
 const venues = await allVenues();
-const articles = await buildableArticles();
-const ids = new Set(articles.map((a) => a.id));
-const picks = articles.filter((a) => a.data.featured).slice(0, 3);
-const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <BaseLayout
   title="डॉ. अविनाश सिंह | हड्डी, जोड़ एवं ट्रॉमा विशेषज्ञ, गोरखपुर व बड़हलगंज OPD"
@@ -29,134 +19,54 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 >
   {featured && <DoctorHero doctor={featured.doctor} />}
 
-  <section class="sec" aria-labelledby="cl-h">
-    <div class="wrap">
-      <h2 id="cl-h" class="h-ico"><Icon name="map-pin" size={30} /> परामर्श (OPD) के लिए हमारे दो क्लिनिक</h2>
-      {featured && <div class="live"><OpdLive sessions={featured.sessions} /></div>}
+  <div class="page">
+    <section aria-labelledby="cl-h">
+      <h2 id="cl-h" class="h-pin"><Icon name="x-pin" size={36} /> परामर्श (OPD) के लिए हमारे दो क्लिनिक</h2>
       <div class="clinics">{venues.map((v, i) => <ClinicCard venue={v} tone={i % 2 ? 'orange' : 'teal'} />)}</div>
-      <p class="small muted note">OPD में परामर्श (consultation) होता है। फ़ीस और नंबर (टोकन) की जानकारी के लिए कॉल करें। गंभीर चोट में OPD का इंतज़ार न करें, 108 पर कॉल करें।</p>
-    </div>
-  </section>
-
-  <section class="sec sec-tint" aria-labelledby="sv-h">
-    <div class="wrap">
-      <div class="head-row">
-        <h2 id="sv-h" class="h-line">हमारी प्रमुख विशेषज्ञता</h2>
-        <a class="link-arrow" href="/services/">सभी सेवाएँ देखें →</a>
-      </div>
-      <ul class="sv" role="list">
-        {expertise.map((e) => {
-          const href = e.article && ids.has(e.article) ? `/orthopaedics/${e.article}/` : ('href' in e && e.href) || '/services/';
-          return <li><a class="sv-a" href={href}><Icon name={e.icon} size={34} /><span><strong>{e.title}</strong><span class="sv-en" lang="en">({e.en})</span></span></a></li>;
-        })}
-      </ul>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="pr-h">
-    <div class="wrap">
-      <h2 id="pr-h" class="h-line">किन समस्याओं में परामर्श लें?</h2>
-      <ProblemTiles />
-      <div class="cta-wrap"><ConsultCta /></div>
-    </div>
-  </section>
-
-  <section class="sec sec-tint" aria-labelledby="visit-h">
-    <div class="wrap">
-      <h2 id="visit-h" class="h-line">OPD में दिखाना: 3 आसान कदम</h2>
-      <ol class="steps" role="list">
-        <li><span class="step-n" aria-hidden="true">1</span><div><h3>कॉल या WhatsApp करें</h3><p>दिन पक्का करें, फ़ीस व नंबर (टोकन) पूछें: <a href={telHref} class="nums">{site.phone.display}</a></p></div></li>
-        <li><span class="step-n" aria-hidden="true">2</span><div><h3>पुराने कागज़ साथ लाएँ</h3><p>पुरानी पर्चियाँ, X-ray, MRI, जाँच रिपोर्ट और चल रही दवाओं के पत्ते।</p></div></li>
-        <li><span class="step-n" aria-hidden="true">3</span><div><h3>जाँच और सलाह</h3><p>डॉक्टर जाँच करके ज़रूरत हो तो टेस्ट या आगे के इलाज की सलाह देंगे।</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="sec" aria-label="इमरजेंसी">
-    <div class="wrap">
-      <RedFlagBox compact draft={false} id="home-flags" />
-      <p class="small"><a href="/emergency/">इमरजेंसी में क्या करें: पूरी जानकारी</a></p>
-    </div>
-  </section>
-
-  {picks.length > 0 && (
-    <section class="sec sec-tint" aria-labelledby="hl-h">
-      <div class="wrap">
-        <div class="head-row">
-          <h2 id="hl-h" class="h-line">हेल्थ जानकारी</h2>
-          <a class="link-arrow" href="/orthopaedics/">सभी {articles.length} लेख →</a>
-        </div>
-        <ul class="grid3" role="list">{picks.map((a) => <li><ArticleCard article={a} /></li>)}</ul>
-      </div>
     </section>
-  )}
 
-  <section class="sec" aria-labelledby="ph-h">
-    <div class="wrap ph">
-      <div>
-        <p class="eyebrow">बड़हलगंज क्लिनिक, कॉलेज तिराहा</p>
-        <h2 id="ph-h">{site.nameHi}: दवा दुकान</h2>
-        <p class="muted">डॉक्टर की पर्ची की दवाएँ, सर्जिकल सामान, दवा मँगवाने में मदद और होम डिलीवरी।</p>
-        <a class="link-arrow" href="/pharmacy/">दवा दुकान की पूरी जानकारी →</a>
+    <section aria-labelledby="sv-h" class="blk">
+      <div class="head-row">
+        <h2 id="sv-h" class="h-u"><span>हमारी</span> प्रमुख विशेषज्ञता</h2>
+        <a class="all" href="/services/">सभी सेवाएँ देखें <Icon name="arrow-right" size={22} stroke={2.5} /></a>
       </div>
-      <ul class="ph-list" role="list">
-        {pharmacyServices.map((s) => <li><Icon name={s.icon} size={24} /><span><strong>{s.title}</strong><br /><span class="small muted">{s.short}</span></span></li>)}
-      </ul>
-    </div>
-  </section>
+      <ServiceGrid />
+    </section>
 
-  <section class="sec sec-tint" aria-labelledby="faq-h">
-    <div class="wrap faq">
-      <h2 id="faq-h" class="h-line">अक्सर पूछे जाने वाले सवाल</h2>
-      {homeFaq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
-      <p class="more"><a class="link-arrow" href="/faq/">सभी सवाल →</a></p>
-    </div>
-  </section>
-  <JsonLd data={faqLd} />
+    <section aria-labelledby="pr-h" class="blk">
+      <h2 id="pr-h" class="h-u"><span>किन</span> समस्याओं में परामर्श लें?</h2>
+      <ProblemTiles />
+    </section>
+
+    <div class="blk"><ConsultCta /></div>
+
+    <p class="note">OPD में परामर्श (consultation) होता है; ऑपरेशन की ज़रूरत हो तो डॉक्टर जगह बताएँगे। फ़ीस व नंबर के लिए कॉल करें। <strong>गंभीर चोट या हादसे में OPD का इंतज़ार न करें, 108 पर कॉल करें।</strong></p>
+  </div>
 </BaseLayout>
 
 <style>
-  .sec { padding-block: var(--s6); }
-  @media (min-width: 960px) { .sec { padding-block: var(--s7); } }
-  .sec-tint { background: linear-gradient(180deg, #f3faf8, var(--mist)); }
-  .h-ico { display: flex; align-items: center; gap: var(--s2); }
-  .h-ico :global(svg) { flex: none; color: var(--orange); }
-  .h-line { position: relative; padding-bottom: var(--s2); margin-bottom: var(--s5); }
-  .h-line::after { content: ''; position: absolute; left: 0; bottom: 0; width: 56px; height: 4px; border-radius: 4px; background: var(--orange); }
-  .head-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s4); }
-  .head-row .link-arrow { margin-bottom: var(--s5); }
-  .live { margin-bottom: var(--s4); }
-  .clinics { display: grid; gap: var(--s4); }
-  .note { margin: var(--s4) 0 0; }
-  .sv { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
-  @media (max-width: 759px) { .sv-a { flex-direction: column; text-align: center; justify-content: center; padding: var(--s4) var(--s2); } }
-  @media (min-width: 760px) { .sv { grid-template-columns: repeat(3, 1fr); } }
-  .sv-a { display: flex; align-items: center; gap: var(--s3); height: 100%; padding: var(--s3) var(--s4); background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; text-decoration: none; color: var(--ink); }
-  .sv-a :global(svg) { flex: none; color: var(--blue); }
-  .sv-a strong { display: block; font-size: 1.0625rem; line-height: 1.35; }
-  .sv-en { display: block; font-size: 0.8125rem; color: var(--muted); }
-  .sv-a:hover { border-color: var(--orange); }
-  .sv-a:hover :global(svg) { color: var(--orange); }
-  .cta-wrap { margin-top: var(--s6); }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
-  @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); gap: var(--s4); } }
-  .steps li { display: flex; gap: var(--s3); background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: var(--s4); }
-  .steps h3 { margin: 0 0 var(--s1); }
-  .steps p { margin: 0; color: var(--muted); font-size: var(--fs-small); }
-  .step-n { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--orange); color: #fff; font-weight: 800; }
-  .grid3 { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
-  @media (min-width: 640px) { .grid3 { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1000px) { .grid3 { grid-template-columns: repeat(3, 1fr); } }
-  .eyebrow { color: var(--orange); font-weight: 800; font-size: var(--fs-small); margin: 0 0 var(--s1); }
-  .ph { display: grid; gap: var(--s5); }
-  @media (min-width: 960px) { .ph { grid-template-columns: 1fr 1.3fr; align-items: center; } }
-  .ph-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); }
-  @media (min-width: 600px) { .ph-list { grid-template-columns: 1fr 1fr; } }
-  .ph-list li { display: flex; gap: var(--s3); align-items: flex-start; padding: var(--s3) var(--s4); background: var(--mist); border-radius: 14px; }
-  .ph-list :global(svg) { flex: none; color: var(--blue); margin-top: 2px; }
-  .faq > * { max-width: 800px; }
-  .faq details { border-bottom: 1px solid var(--rule); }
-  .faq summary { cursor: pointer; font-weight: 700; padding: var(--s3) 0; min-height: 44px; margin-left: 1.1em; }
-  .faq details p { margin: 0 0 var(--s4); color: var(--muted); }
-  .more { margin-top: var(--s4); }
+  .page { max-width: 1280px; margin-inline: auto; padding: 18px 12px 28px; }
+  h2 { color: #042b29; font-weight: 800; letter-spacing: -0.01em; }
+  .h-pin { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; margin: 0 0 14px; }
+  .h-pin :global(svg) { flex: none; width: 28px; height: 28px; color: var(--orange-big); }
+  .clinics { display: grid; gap: 14px; }
+  .blk { margin-top: 24px; }
+  .head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .h-u { font-size: 1.3125rem; margin: 0 0 14px; }
+  .h-u span { box-shadow: inset 0 -4px 0 var(--orange-big); padding-bottom: 2px; }
+  .all { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: #064444; text-decoration: none; font-size: 0.875rem; white-space: nowrap; }
+  .all:hover { text-decoration: underline; }
+  .note { margin: 18px 0 0; font-size: 0.8125rem; color: #4d6462; line-height: 1.6; }
+  .note strong { color: #9f1c12; }
+  @media (min-width: 760px) {
+    .page { padding: 22px 24px 36px; }
+    .h-pin { font-size: 2rem; gap: 12px; }
+    .h-pin :global(svg) { width: 40px; height: 40px; }
+    .clinics { gap: 20px; }
+    .blk { margin-top: 30px; }
+    .h-u { font-size: 2.125rem; margin-bottom: 18px; }
+    .h-u span { box-shadow: inset 0 -5px 0 var(--orange-big); }
+    .all { font-size: 1.25rem; }
+    .note { font-size: 0.9375rem; }
+  }
 </style>

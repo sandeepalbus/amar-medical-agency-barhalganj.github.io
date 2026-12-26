@@ -1,7 +1,8 @@
-@import '@fontsource/noto-sans-devanagari/400.css';
-@import '@fontsource/noto-sans-devanagari/600.css';
-@import '@fontsource/noto-sans-devanagari/700.css';
-@import '@fontsource/noto-sans-devanagari/800.css';
+@import '@fontsource/poppins/400.css';
+@import '@fontsource/poppins/500.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+@import '@fontsource/poppins/800.css';
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -25,11 +26,11 @@ body {
   /* room for the mobile action bar so it never hides content */
   padding-bottom: calc(var(--actionbar-h) + env(safe-area-inset-bottom));
 }
-@media (min-width: 960px) { body { padding-bottom: 0; } }
+@media (min-width: 1100px) { body { padding-bottom: 0; } }
 
 h1, h2, h3 { line-height: var(--lh-heading); letter-spacing: -0.005em; margin: 0 0 var(--s3); text-wrap: balance; font-weight: 700; }
-h1 { font-size: var(--fs-display); font-weight: 800; line-height: 1.25; }
-h2 { font-weight: 800; }
+h1 { font-size: var(--fs-display); font-weight: 700; line-height: 1.25; }
+h2 { font-weight: 700; }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); font-weight: 600; }
 p { margin: 0 0 var(--s4); text-wrap: pretty; }

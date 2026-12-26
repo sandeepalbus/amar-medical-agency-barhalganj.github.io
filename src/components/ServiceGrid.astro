@@ -1,0 +1,31 @@
+---
+// "हमारी प्रमुख सेवाएँ" grid per owner's design. Icons taken from the design.
+import { Image } from 'astro:assets';
+import { expertise } from '../data/services';
+import { buildableArticles } from '../data/queries';
+const icons = import.meta.glob<{ default: ImageMetadata }>('../assets/design/sv*.png', { eager: true });
+const icon = (i: number) => icons[`../assets/design/sv${i + 1}.png`].default;
+const ids = new Set((await buildableArticles()).map((a) => a.id));
+---
+<ul class="sg" role="list">
+  {expertise.map((e, i) => {
+    const href = e.article && ids.has(e.article) ? `/orthopaedics/${e.article}/` : ('href' in e && e.href) || '/services/';
+    return <li><a class="sg-a" href={href}><Image src={icon(i)} alt="" widths={[48, 96]} sizes="48px" class="sg-i" /><span class="sg-t"><strong>{e.title}</strong><span lang="en">({e.en})</span></span></a></li>;
+  })}
+</ul>
+<style>
+  .sg { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .sg-a { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; padding: 12px 6px; text-align: center; background: linear-gradient(180deg, #eef7f4, #e2f0ec); border-radius: 18px; text-decoration: none; color: #042b29; }
+  .sg-a:hover { box-shadow: inset 0 0 0 2px #064444; }
+  .sg-a :global(.sg-i) { width: 40px; height: 40px; object-fit: contain; }
+  .sg-t { display: grid; line-height: 1.3; }
+  .sg-t strong { font-size: 0.875rem; font-weight: 800; }
+  .sg-t span { font-size: 0.6875rem; color: #1f3a38; }
+  @media (min-width: 760px) {
+    .sg { gap: 14px 18px; }
+    .sg-a { flex-direction: row; text-align: left; gap: 18px; padding: 12px 22px; }
+    .sg-a :global(.sg-i) { width: 52px; height: 52px; }
+    .sg-t strong { font-size: 1.3125rem; }
+    .sg-t span { font-size: 1rem; }
+  }
+</style>

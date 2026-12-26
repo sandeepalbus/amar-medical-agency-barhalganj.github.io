@@ -1,14 +1,17 @@
 ---
-import Icon from './Icon.astro';
+// Header per owner's design: logo + name, thin divider, hamburger menu (all widths).
 import Logo from './Logo.astro';
+import Icon from './Icon.astro';
 import { telHref, site } from '../data/site';
 const nav = [
   { href: '/', label: 'होम' },
   { href: '/doctors/dr-avinash-singh/', label: 'डॉक्टर' },
   { href: '/services/', label: 'सेवाएँ' },
   { href: '/orthopaedics/', label: 'हेल्थ जानकारी' },
-  { href: '/contact/', label: 'क्लिनिक व OPD' },
+  { href: '/contact/', label: 'क्लिनिक व OPD समय' },
   { href: '/pharmacy/', label: 'दवा दुकान' },
+  { href: '/faq/', label: 'आम सवाल' },
+  { href: '/emergency/', label: 'इमरजेंसी' },
 ];
 const path = Astro.url.pathname;
 const current = (href: string) => (href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined;
@@ -16,40 +19,32 @@ const current = (href: string) => (href === '/' ? path === '/' : path.startsWith
 <header class="hd">
   <div class="wrap hd-in">
     <a href="/" class="brand" aria-label="डॉ. अविनाश सिंह: होम"><Logo /></a>
-    <nav aria-label="मुख्य मेन्यू" class="nav-desk">
-      <ul role="list">{nav.slice(1).map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}</ul>
-      <a class="btn btn-primary" href={telHref}><Icon name="phone" /> <span class="nums">{site.phone.display}</span></a>
-    </nav>
-    <a class="mob-tel" href={telHref} aria-label={`कॉल करें: ${site.phone.display}`}><Icon name="phone" size={22} /></a>
+    <span class="hd-div" aria-hidden="true"></span>
     <details class="nav-mob">
-      <summary><Icon name="menu" size={22} /> <span>मेन्यू</span></summary>
-      <nav aria-label="मुख्य मेन्यू (मोबाइल)">
+      <summary aria-label="मेन्यू"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <nav aria-label="मुख्य मेन्यू">
         <ul role="list">{nav.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}</ul>
-        <p class="mob-call"><a class="btn btn-primary btn-block" href={telHref}><Icon name="phone" /> कॉल करें: <span class="nums">{site.phone.display}</span></a></p>
+        <p class="mob-call"><a class="btn btn-orange btn-block" href={telHref}><Icon name="x-phone" size={20} /> कॉल करें: <span class="nums">{site.phone.display}</span></a></p>
       </nav>
     </details>
   </div>
 </header>
 <style>
-  .hd { background: var(--paper); border-bottom: 1px solid var(--rule); }
-  .hd-in { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 68px; position: relative; }
+  .hd { background: #fff; position: relative; z-index: 40; }
+  .hd-in { display: flex; align-items: center; gap: var(--s3); min-height: 72px; position: relative; }
   .brand { text-decoration: none; padding-block: var(--s2); }
-  .nav-desk { display: none; }
-  .mob-tel { margin-left: auto; display: grid; place-items: center; width: var(--tap); height: var(--tap); border-radius: 50%; background: var(--orange); color: #fff; }
-  .mob-tel:hover { background: var(--orange-press); color: #fff; }
-  .nav-mob summary { display: flex; align-items: center; gap: var(--s2); min-height: var(--tap); padding: 0 var(--s3); border: 1px solid var(--rule); border-radius: var(--radius-control); cursor: pointer; font-weight: 700; list-style: none; color: var(--deep); }
+  .hd-div { width: 2px; height: 44px; background: #064444; opacity: .8; margin-left: var(--s3); display: none; }
+  .nav-mob { margin-left: auto; }
+  .nav-mob summary { display: grid; place-items: center; width: 52px; height: 52px; cursor: pointer; list-style: none; border-radius: 12px; }
   .nav-mob summary::-webkit-details-marker { display: none; }
   .nav-mob[open] summary { background: var(--mist); }
-  .nav-mob nav { position: absolute; left: 0; right: 0; top: 100%; z-index: 40; background: var(--paper); border-bottom: 1px solid var(--rule); box-shadow: 0 12px 24px rgb(14 38 64 / 0.12); }
-  .nav-mob ul { list-style: none; margin: 0; padding: var(--s2) var(--gutter) 0; }
-  .nav-mob a:not(.btn) { display: flex; align-items: center; min-height: 52px; padding-inline: var(--s2); text-decoration: none; font-weight: 700; font-size: 1.125rem; border-bottom: 1px solid var(--rule); }
-  .mob-call { padding: var(--s4) var(--gutter); margin: 0; }
-  [aria-current='page'] { color: var(--ink) !important; }
-  @media (min-width: 1040px) {
-    .nav-mob, .mob-tel { display: none; }
-    .nav-desk { display: flex; align-items: center; gap: var(--s5); }
-    .nav-desk ul { list-style: none; display: flex; gap: var(--s4); margin: 0; padding: 0; }
-    .nav-desk ul a { font-weight: 700; text-decoration: none; padding-block: var(--s2); }
-    .nav-desk ul a:hover, .nav-desk [aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
-  }
+  .burger { display: grid; gap: 7px; width: 34px; }
+  .burger i { display: block; height: 4px; border-radius: 4px; background: #064444; }
+  .nav-mob nav { position: absolute; right: var(--gutter); top: 100%; width: min(340px, calc(100vw - 2 * var(--gutter))); background: #fff; border: 1px solid var(--rule); border-radius: 18px; box-shadow: 0 18px 40px -12px rgb(6 68 68 / .35); overflow: hidden; }
+  .nav-mob ul { list-style: none; margin: 0; padding: var(--s2) var(--s4) 0; }
+  .nav-mob a:not(.btn) { display: flex; align-items: center; min-height: 50px; padding-inline: var(--s2); text-decoration: none; font-weight: 600; font-size: 1.0625rem; color: #064444; border-bottom: 1px solid var(--rule); }
+  .nav-mob a[aria-current='page'] { color: #e65b07; }
+  .mob-call { padding: var(--s4); margin: 0; }
+  @media (min-width: 600px) { .hd-div { display: block; } }
+  @media (min-width: 900px) { .hd-in { min-height: 96px; } .hd-div { height: 64px; margin-left: var(--s6); } .burger { width: 44px; gap: 9px; } .burger i { height: 5px; } .nav-mob summary { width: 64px; height: 64px; } }
 </style>

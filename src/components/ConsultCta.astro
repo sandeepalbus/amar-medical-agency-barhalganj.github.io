@@ -1,19 +1,37 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import cal from '../assets/design/calendar.png';
 import { site, telHref, waHref } from '../data/site';
 ---
 <div class="cta">
-  <p class="cta-t"><Icon name="calendar-days" size={40} /><span>अपनी समस्या के लिए डॉक्टर से परामर्श लें</span></p>
-  <div class="cta-b">
-    {site.phone.whatsapp && <a class="btn btn-wa" href={waHref} rel="noopener"><Icon name="message-circle" size={22} /> WhatsApp पर संपर्क करें</a>}
-    <a class="btn btn-orange" href={telHref}><Icon name="phone" size={22} /> कॉल करें <span class="nums">{site.phone.display}</span></a>
-  </div>
+  <p class="cta-t"><Image src={cal} alt="" widths={[64, 128]} sizes="64px" class="cta-i" /><span><span class="nw">अपनी समस्या के लिए</span><br /><span class="nw">डॉक्टर से परामर्श लें</span></span></p>
+  <span class="cta-div" aria-hidden="true"></span>
+  {site.phone.whatsapp && <a class="cb cb-wa" href={waHref} rel="noopener"><Icon name="x-whatsapp" size={40} /><span><span class="nw">WhatsApp पर</span><br /><span class="nw">संपर्क करें</span></span></a>}
+  <a class="cb cb-call" href={telHref}><Icon name="x-phone" size={34} /> कॉल करें</a>
 </div>
 <style>
-  .cta { display: grid; gap: var(--s4); align-items: center; background: var(--paper); border: 1px solid var(--rule); border-radius: 18px; padding: var(--s5); box-shadow: var(--shadow-card); }
-  .cta-t { display: flex; gap: var(--s3); align-items: center; margin: 0; font-weight: 800; font-size: 1.25rem; line-height: 1.4; color: var(--deep); }
-  .cta-t :global(svg) { flex: none; color: var(--blue); }
-  .cta-b { display: grid; gap: var(--s3); }
-  .cta-b .btn { justify-content: center; font-size: 1.0625rem; min-height: 52px; }
-  @media (min-width: 860px) { .cta { grid-template-columns: 1fr auto; padding: var(--s5) var(--s6); } .cta-b { grid-auto-flow: column; } }
+  .cta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: center; background: #fff; border: 2px solid #e1efec; border-radius: 22px; padding: 14px; box-shadow: 0 10px 24px -14px rgb(6 68 68 / .35); }
+  .cta-t { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; margin: 0; font-weight: 800; font-size: 1.1875rem; line-height: 1.35; color: #042b29; }
+  .cta-t :global(.cta-i) { flex: none; width: 48px; height: 48px; object-fit: contain; }
+  .cta-div { display: none; }
+  .nw { white-space: nowrap; }
+  .cb { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; border-radius: 18px; padding: 6px 12px; color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 8px 16px -8px rgb(0 0 0 / .35); }
+  .cb-wa { background: var(--wa-design); font-size: 0.875rem; line-height: 1.25; gap: 8px; padding: 6px 8px; }
+  .cb-wa :global(svg) { width: 26px; height: 26px; flex: none; }
+  .cb-call { background: var(--orange-big); font-size: 1.3125rem; border-radius: 999px; }
+  .cb-call :global(svg) { width: 26px; height: 26px; }
+  .cb-wa:hover { background: #016a15; color: #fff; }
+  .cb-call:hover { background: var(--orange-press); color: #fff; }
+  @media (min-width: 860px) {
+    .cta { grid-template-columns: auto 2px auto auto; justify-content: space-between; gap: 22px; padding: 16px 28px; border-radius: 26px; }
+    .cta-t { grid-column: auto; font-size: 1.625rem; gap: 22px; }
+    .cta-t :global(.cta-i) { width: 64px; height: 64px; }
+    .cta-div { display: block; width: 2px; height: 64px; background: #cfe3df; }
+    .cb { min-height: 64px; padding: 8px 28px; }
+    .cb-wa { font-size: 1.1875rem; }
+    .cb-wa :global(svg) { width: 40px; height: 40px; }
+    .cb-call { font-size: 1.75rem; padding: 8px 40px; }
+    .cb-call :global(svg) { width: 34px; height: 34px; }
+  }
 </style>
